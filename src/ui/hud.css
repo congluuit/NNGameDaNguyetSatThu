@@ -1,0 +1,467 @@
+/*
+ * HUD NANO Sát Thủ. Bản sắc: mực tàu, ấn triện đỏ thẫm, bạc, nền tối.
+ * Mọi thứ nằm trong #ui-root (pointer-events: none). Phần tử bấm được tự bật lại.
+ *
+ * Thứ bậc thông tin (quyết định chỗ đứng và độ to):
+ * - Sống còn, luôn hiện: máu (góc trái trên, thêm thanh dưới chân khi vừa mất máu), lần lướt, hồi chiêu,
+ *   trăng chiêu cuối (cụm nút góc phải dưới, src/ui/dock.css). Máu thấp thì viền mép màn đập.
+ * - Chiến thuật, hiện khi có: combo (dưới khung máu), phòng và đợt (góc phải trên), thanh boss (giữa trên).
+ * - Tra cứu, chỉ khi người chơi mở: ân thưởng đã nhặt, cài đặt.
+ * Chữ giữa trận không nhỏ hơn 12px, số không nhỏ hơn 13px. Chữ nhỏ không giãn rộng (dấu tiếng Việt rời ra).
+ */
+.nst-hud {
+  --ink: #0b0d14;
+  --ink-2: #161923;
+  --crimson: #b3122a;
+  --crimson-hi: #e0384a;
+  --blood: #5c0914;
+  --silver: #c9ccd3;
+  --silver-dim: #7d808a;
+  --paper: #ece4d4;
+  --gold: #e9b65a;
+  /* Khung máu: vị trí, cỡ ấn và thanh. Nút cài đặt (cuối file) tính chỗ đứng từ các biến này. */
+  --st-top: 12px;
+  --st-left: 14px;
+  --crest: 38px;
+  --hp-w: 180px;
+  --hp-h: 18px;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: var(--paper);
+  font-family: var(--title);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.nst-safe {
+  position: absolute;
+  top: env(safe-area-inset-top, 0px);
+  right: env(safe-area-inset-right, 0px);
+  bottom: env(safe-area-inset-bottom, 0px);
+  left: env(safe-area-inset-left, 0px);
+  pointer-events: none;
+}
+.nst-float {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ---------------- Khung máu góc trái trên ---------------- */
+.nst-status {
+  position: absolute;
+  top: var(--st-top);
+  left: var(--st-left);
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+/* Ấn tròn: ảnh đại diện Dạ Liêm (src/ui/storyText.ts mountHeroAvatar), ảnh lỗi thì hiện chữ. */
+.nst-crest {
+  position: relative;
+  width: var(--crest);
+  height: var(--crest);
+  flex: none;
+  border-radius: 50%;
+  background: var(--crimson);
+  box-shadow: inset 0 0 0 2px var(--blood), inset 0 0 0 4px #e8c9c0aa, 0 2px 6px #000a;
+  color: var(--paper);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.05;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.nst-crest.has-avatar { overflow: hidden; background: #1a0a0e; }
+.nst-crest.has-avatar .nst-crest-text { display: none; }
+/* Phóng ảnh lên quanh đầu để mặt và tóc bạc rõ ở cỡ nhỏ, bỏ bớt phần vai. */
+.nst-crest .nst-avatar {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.4);
+  transform-origin: 48% 36%;
+}
+.nst-crest.has-avatar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--crimson), inset 0 0 0 3.5px #e8c9c0aa;
+  pointer-events: none;
+}
+.nst-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  /* Thanh máu nằm ngang tâm ấn. */
+  padding-top: calc((var(--crest) - var(--hp-h)) / 2);
+}
+.nst-hp {
+  position: relative;
+  width: var(--hp-w);
+  height: var(--hp-h);
+  background: #07080cdd;
+  border: 1px solid var(--silver-dim);
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px #000c;
+}
+.nst-hp > i {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform-origin: left center;
+}
+.nst-hp-lag { background: #f2d7c8; }
+/*
+ * Vệt Huyết Ảnh: phần máu đánh trả để lấy lại được (src/data/recovery.ts). Sọc chéo đỏ sẫm, thở nhẹ,
+ * khác hẳn vệt trễ màu giấy (chỉ là dư ảnh của cú mất máu) để người chơi biết đoạn này còn giành lại được.
+ */
+.nst-hp-rally {
+  transform: scaleX(0);
+  background: repeating-linear-gradient(-45deg, #d0283f 0 3px, #6e0a1a 3px 6px);
+  opacity: 0.85;
+  animation: nst-rally 0.8s ease-in-out infinite alternate;
+}
+@keyframes nst-rally { from { opacity: 0.55; } to { opacity: 0.95; } }
+.nst-hp-fill { background: linear-gradient(180deg, #e0384a, #8e0d20 70%, #5c0914); }
+/* Số máu giữa thanh, viền tối tám hướng để đọc được trên cả phần đỏ lẫn phần nền tối. */
+.nst-hp-text {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 800 13.5px/1 var(--num);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: #fff;
+  -webkit-text-stroke: 3px #000;
+  paint-order: stroke fill;
+  text-shadow: 0 0 3px #000;
+  pointer-events: none;
+}
+.nst-hp.low { border-color: var(--crimson-hi); }
+/* Đang hồi lẻ (hồi dần, nghỉ chân, Huyết Ảnh): viền ánh xanh nhạt, cùng màu hạt hồi máu trên người. */
+.nst-hp { transition: border-color 0.25s, box-shadow 0.25s; }
+.nst-hp.mend { border-color: #9be39b; box-shadow: 0 1px 4px #000c, 0 0 9px #6fdc6f99; }
+.nst-hp.low .nst-hp-fill { animation: nst-pulse 0.55s ease-in-out infinite alternate; }
+@keyframes nst-pulse { to { filter: brightness(1.6); } }
+.nst-wave {
+  font: 13px/1.2 var(--body);
+  color: var(--silver);
+  text-shadow: 0 1px 3px #000;
+}
+.nst-wave:empty { display: none; }
+.nst-wave b { color: var(--paper); font-family: var(--num); font-size: 15px; }
+
+/* ---------------- Combo ---------------- */
+.nst-combo {
+  position: absolute;
+  left: 18px;
+  top: 74px;
+  transform-origin: left center;
+  transition: opacity 0.4s;
+  opacity: 0;
+}
+.nst-combo.on { opacity: 1; }
+.nst-combo-num {
+  font: 800 48px/1 var(--num);
+  color: var(--tier-color, #e8e8ee);
+  -webkit-text-stroke: var(--ink-stroke) #000;
+  paint-order: stroke fill;
+  text-shadow: 0 3px 0 #000, 0 0 14px var(--tier-glow, transparent);
+  display: inline-block;
+  transform-origin: left bottom;
+}
+.nst-combo-label {
+  font: 800 14px var(--title);
+  letter-spacing: 0.03em;
+  color: var(--silver);
+  margin-left: 6px;
+  text-shadow: 0 1px 2px #000;
+}
+.nst-combo-tier {
+  display: block;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--tier-color, #e8e8ee);
+  text-shadow: 0 1px 3px #000;
+  min-height: 18px;
+}
+/* Hệ số của mốc combo: chỉ hiện từ mốc 1. Phần nạp trăng cùng màu đỏ với trăng chiêu cuối. */
+.nst-combo-mult {
+  display: flex;
+  gap: 10px;
+  font: 700 12.5px/1.3 var(--num);
+  color: var(--silver);
+  text-shadow: 0 1px 2px #000, 0 0 4px #000;
+}
+.nst-combo-mult:empty { display: none; }
+.nst-combo-mult .moon { color: #ff7a86; }
+.nst-combo-timer {
+  width: 120px;
+  height: 3px;
+  margin-top: 4px;
+  background: #0009;
+}
+.nst-combo-timer > i {
+  display: block;
+  height: 100%;
+  background: var(--tier-color, #e8e8ee);
+  transform-origin: left center;
+}
+
+/* ---------------- Biểu ngữ giữa trên ---------------- */
+.nst-banner {
+  position: absolute;
+  left: 50%;
+  top: 16%;
+  transform: translateX(-50%);
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0;
+}
+.nst-banner-title {
+  font-size: clamp(28px, 5vw, 46px);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--paper);
+  text-shadow: 0 2px 0 #000, 0 0 18px #000;
+}
+.nst-banner-sub {
+  font: 700 15px var(--title);
+  letter-spacing: 0.02em;
+  color: var(--silver);
+  text-shadow: 0 1px 2px #000;
+}
+.nst-banner::before {
+  content: "";
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  top: 18%;
+  bottom: 18%;
+  background: linear-gradient(90deg, transparent, #000a 20%, #000a 80%, transparent);
+  z-index: -1;
+}
+.nst-banner.eclipse .nst-banner-title { color: var(--crimson-hi); }
+
+/*
+ * Đếm ngược và lớp phủ Huyết Nguyệt: tắt. Thời gian còn lại đã nằm trên nút chiêu cuối, lớp phủ đỏ do vfx lo.
+ * Giữ phần tử (overlays.ts EclipseTimer) để bật lại dễ nếu cần.
+ */
+.nst-eclipse-timer,
+.nst-eclipse-tint { display: none; }
+
+/* ---------------- Viền mép màn: trúng đòn và máu thấp ---------------- */
+.nst-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse at center, transparent 55%, #b3122a88 100%);
+}
+.nst-lowhp {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+  background: radial-gradient(ellipse at center, transparent 58%, #8e0d2055 80%, #5c0914cc 100%);
+}
+/* Hai nhịp như tim đập, nghỉ, rồi lặp. */
+.nst-lowhp.on { opacity: 1; animation: nst-heartbeat 1.05s ease-in-out infinite; }
+@keyframes nst-heartbeat {
+  0%, 100% { opacity: 0.5; }
+  12% { opacity: 1; }
+  26% { opacity: 0.6; }
+  40% { opacity: 0.92; }
+  60% { opacity: 0.5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nst-lowhp.on { animation: none; opacity: 0.8; }
+  .nst-hp.low .nst-hp-fill { animation: none; filter: brightness(1.3); }
+  .nst-hp-rally { animation: none; }
+}
+
+/* ---------------- Màn chết, dọn sân (sân thử) ---------------- */
+.nst-modal {
+  position: absolute;
+  inset: 0;
+  display: none;
+  place-items: center;
+  background: radial-gradient(ellipse at center, #0b0d14bb, #000000ee);
+  pointer-events: auto;
+  z-index: 5;
+}
+.nst-modal.on { display: grid; animation: nst-fade-in 0.5s ease-out; }
+.nst-modal.death { background: radial-gradient(ellipse at center, #2a0610cc, #000000f0); }
+@keyframes nst-fade-in { from { opacity: 0; } }
+.nst-modal-box { text-align: center; padding: 0 20px; }
+.nst-modal-title {
+  font-size: clamp(36px, 8vw, 66px);
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--paper);
+  text-shadow: 0 3px 0 #000;
+}
+.nst-modal.death .nst-modal-title { color: var(--crimson-hi); }
+.nst-modal-sub { margin: 6px 0 14px; color: var(--silver); letter-spacing: 0.04em; font-size: 15px; }
+.nst-modal-note:empty { display: none; }
+.nst-modal-note { margin-bottom: 18px; }
+.nst-btn {
+  font: 800 18px var(--title);
+  letter-spacing: 0.02em;
+  color: var(--paper);
+  background: var(--crimson);
+  border: 0;
+  padding: 12px 34px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 2px var(--blood), inset 0 0 0 4px #e8c9c088, 0 4px 14px #000c;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.nst-btn:hover { background: #c81a33; }
+.nst-btn:focus-visible { outline: 2px solid var(--silver); outline-offset: 3px; }
+.nst-modal-key { display: block; margin-top: 10px; font: 12px var(--body); color: var(--silver-dim); }
+html.nst-touch .nst-modal-key { display: none; }
+
+/*
+ * Gục dưới tay ai, kèm mẹo trong codex (src/ui/lastHit.ts). Dùng ở màn chết sân thử và màn kết quả khi thua:
+ * thất bại phải cho người chơi biết chuyện gì xảy ra, vì sao, và lần sau nên làm gì.
+ */
+.nst-fell { max-width: min(520px, 88vw); margin: 0 auto; }
+.nst-fell-cause { font: 500 15px/1.3 var(--body); color: var(--silver); }
+.nst-fell-cause b { font-weight: 700; color: var(--paper); }
+.nst-fell-tip {
+  margin: 4px 0 0;
+  font: 400 13px/1.45 var(--body);
+  color: var(--paper);
+  text-wrap: balance;
+}
+.nst-fell-tip b { font-weight: 700; color: var(--crimson-hi); margin-right: 6px; }
+
+/* ---------------- Gợi ý phím (bố cục máy tính) ---------------- */
+.nst-keys {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  font: 12px/1.55 var(--body);
+  color: #c9ccd3bb;
+  text-shadow: 0 1px 2px #000;
+  transition: opacity 0.6s;
+}
+.nst-keys.off { opacity: 0; }
+.nst-keys kbd {
+  font: 700 11px var(--body);
+  color: var(--paper);
+  border: 1px solid #7d808a99;
+  border-radius: 3px;
+  padding: 0 4px;
+  margin-right: 2px;
+  background: #0008;
+}
+html.nst-touch .nst-keys { display: none; }
+@media (pointer: coarse) { .nst-keys { display: none; } }
+
+/* ---------------- Màn thấp (điện thoại ngang) ---------------- */
+@media (max-height: 520px) {
+  .nst-banner { top: 14%; }
+  .nst-banner-title { font-size: 26px; }
+  .nst-banner-sub { font-size: 12px; }
+}
+@media (max-height: 460px) {
+  .nst-hud { --st-top: 8px; --st-left: 10px; --hp-h: 17px; }
+  .nst-combo { top: 58px; left: 12px; }
+  .nst-combo-num { font-size: 36px; }
+  .nst-combo-tier { font-size: 14px; min-height: 16px; }
+  .nst-banner { top: 12%; }
+  .nst-fell-cause { font-size: 14px; }
+  .nst-fell-tip { font-size: 12.5px; line-height: 1.4; }
+}
+/* Màn dọc: biểu ngữ xuống thấp hơn để không đè combo */
+@media (orientation: portrait) {
+  .nst-banner { top: 24%; }
+}
+
+/* ---------------- Màn chờ nạp model: trăng đỏ thở nhẹ trên nền tối ---------------- */
+.nst-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  background: #07080d;
+  transition: opacity 0.45s;
+}
+.nst-loading.done { opacity: 0; }
+.nst-loading-moon {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 62% 42%, #07080d 46%, #c8243a 48%, #8e0d20 70%);
+  box-shadow: 0 0 24px #c8243a66;
+  animation: nst-loading-pulse 1.2s ease-in-out infinite alternate;
+}
+.nst-loading-text { font: 800 15px var(--title); letter-spacing: 0.02em; color: #c9ccd3; -webkit-text-stroke: var(--ink-stroke) #000; paint-order: stroke fill; }
+@keyframes nst-loading-pulse { from { opacity: 0.55; } to { opacity: 1; } }
+
+/*
+ * Đổi màn theo ctx.app.mode (src/ui/index.ts đặt lớp lên <html>). Ở trại lửa và lúc nạp: ẩn toàn bộ HUD
+ * chiến đấu, cần ảo và cụm nút chiêu (chỉ ẩn, không hủy, vì TouchSource dùng chung).
+ */
+html.nst-mode-camp .nst-hud,
+html.nst-mode-loading .nst-hud { display: none; }
+html.nst-mode-camp .nst-dock,
+html.nst-mode-camp .nst-stick-zone,
+html.nst-mode-loading .nst-dock,
+html.nst-mode-loading .nst-stick-zone { display: none !important; }
+
+/*
+ * Nút tròn cài đặt trong lượt chơi (mở là dừng trận), đứng ngay sau thanh máu, ngang tâm ấn.
+ * Vùng chạm 44px, đĩa 34px. z-index 3 để nằm trên cụm nút chiêu (.nst-dock, z-index 2): vùng cần ảo
+ * nằm trong cụm đó và phủ cả nửa trái màn hình, thấp hơn thì chạm vào nút sẽ thành kéo cần.
+ */
+.nst-run-gear {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--st-top) + var(--crest) / 2 - 22px);
+  left: calc(var(--st-left) + var(--crest) + 8px + var(--hp-w) + 4px);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  pointer-events: auto;
+  color: var(--silver);
+}
+.nst-run-gear > span {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #0b0d14b8;
+  box-shadow: inset 0 0 0 1.5px #c9ccd344, 0 2px 6px #000a;
+}
+.nst-run-gear svg { width: 19px; height: 19px; }
+.nst-run-gear:hover { color: #fff; }
+.nst-run-gear:focus-visible { outline: none; }
+.nst-run-gear:focus-visible > span { outline: 2px solid var(--silver); outline-offset: 2px; }
+.nst-run-set { z-index: 8; }

@@ -1,0 +1,106 @@
+/* Màn cài đặt: hai cột thẻ. Phần xuất, nhập file lưu thay chỗ hai cột khi mở. */
+.nst-set .nst-camp-body { flex-direction: column; }
+/* Vùng cuộn dọc chứa hai cột: màn thấp (điện thoại ngang) vẫn kéo xuống được tới thẻ cuối. */
+.nst-set-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 6px;
+}
+.nst-set-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.nst-set-fpsdesc { min-height: 0; color: var(--silver); }
+.nst-set-card { display: flex; flex-direction: column; gap: 4px; }
+.nst-set-card .nst-camp-label { margin-top: 4px; }
+.nst-set-row { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.nst-set-name { flex: none; width: 76px; font: 600 13px/1.25 var(--body); color: var(--paper); }
+.nst-set-toggle .nst-set-name { flex: 1; width: auto; }
+.nst-set-slider b { flex: none; width: 30px; text-align: right; font: 700 13px/1 var(--num); color: var(--paper); font-variant-numeric: tabular-nums; }
+.nst-set-note { font: 400 12px/1.4 var(--body); color: var(--silver); }
+.nst-set-slider + .nst-set-note { margin: -8px 0 0 86px; }
+.nst-set-qdesc { min-height: 34px; font: 400 12.5px/1.4 var(--body); color: var(--paper); }
+.nst-set .nst-camp-seg { align-self: flex-start; max-width: 100%; }
+.nst-set-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.nst-set-btns .nst-camp-btn { flex: 1 1 auto; }
+
+/* Thanh trượt tròn: rãnh đỏ thẫm, núm bạc. Vùng chạm cao 44px. */
+.nst-set input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  --fill: 50%;
+}
+.nst-set input[type="range"]::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--crimson) var(--fill), #07080c var(--fill));
+  box-shadow: inset 0 0 0 1px var(--line-hi);
+}
+.nst-set input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #fff, var(--silver) 60%, #8a8d96);
+  box-shadow: 0 0 0 3px var(--ink), 0 2px 6px #000;
+}
+.nst-set input[type="range"]::-moz-range-track { height: 8px; border-radius: 999px; background: #07080c; box-shadow: inset 0 0 0 1px var(--line-hi); }
+.nst-set input[type="range"]::-moz-range-progress { height: 8px; border-radius: 999px; background: var(--crimson); }
+.nst-set input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 50%; background: var(--silver); box-shadow: 0 0 0 3px var(--ink); }
+.nst-set input[type="range"]:focus-visible { outline: none; }
+.nst-set input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--ink), 0 0 0 5px var(--silver); }
+
+/* Trong lượt chơi: thẻ về trại. */
+.nst-set-leave { gap: 8px; }
+.nst-set-leave .nst-camp-btn { align-self: flex-start; }
+
+/* Phần xuất, nhập file lưu. */
+.nst-set-sub { display: none; flex: 1; min-height: 0; flex-direction: column; gap: 6px; }
+.nst-set.sub .nst-set-main { display: none; }
+.nst-set.sub .nst-set-sub { display: flex; }
+.nst-set-text {
+  flex: 1;
+  min-height: 60px;
+  width: 100%;
+  resize: none;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 14px;
+  background: #07080c;
+  box-shadow: inset 0 0 0 1px var(--line-hi);
+  color: var(--paper);
+  font: 400 12px/1.4 ui-monospace, Consolas, monospace;
+  word-break: break-all;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.nst-set-text:focus { outline: none; box-shadow: inset 0 0 0 1.5px var(--silver); }
+.nst-set-suberr { min-height: 0; font: 600 12.5px/1.3 var(--body); color: var(--crimson-hi); }
+.nst-set-suberr:empty { display: none; }
+.nst-set .nst-set-sub .nst-set-btns .nst-camp-btn { flex: 0 1 auto; min-width: 120px; }
+.nst-set[data-view="export"] [data-act="doImport"],
+.nst-set[data-view="import"] [data-act="copy"] { display: none; }
+
+@media (max-height: 400px) {
+  .nst-set-main { gap: 8px; }
+  .nst-set-col { gap: 6px; }
+  .nst-set .nst-camp-card { padding: 8px 10px; }
+  .nst-set-row { min-height: 40px; }
+  .nst-set input[type="range"] { height: 40px; }
+  .nst-set-slider + .nst-set-note { margin-top: -7px; }
+  .nst-set-name { font-size: 12px; }
+  .nst-set-qdesc { font-size: 12px; min-height: 32px; }
+  .nst-set .nst-camp-seg button { min-height: 36px; }
+}
+.nst-set.no-leave .nst-set-leave { display: none; }

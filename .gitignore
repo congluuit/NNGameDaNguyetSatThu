@@ -1,0 +1,11 @@
+node_modules
+dist
+*.log
+
+# Công cụ cục bộ, không đưa lên repo
+.claude/
+.wrangler/
+meshy_output
+
+# Model gốc tải từ Meshy (rất nặng), chỉ để tham chiếu khi chạy tools/model
+/Meshy_AI_*.glb

@@ -1,0 +1,19 @@
+/* Bảng phần thưởng, phần diễn (rewardPanel.ts): lá bay vào do Web Animations điều khiển, bảng hiếm có vệt sáng. */
+/* Bỏ keyframes CSS cũ (nst-card-in) để không chạy hai lần cùng hoạt ảnh lá bay vào. */
+.nst-reward .nst-rw-card { animation: none; }
+/* Đang rút bảng sau khi chọn: không bắt chạm nữa để game nhận điều khiển ngay. */
+.nst-reward.leaving,
+.nst-reward.leaving .nst-rw-card { pointer-events: none; }
+
+/* Bảng hiếm (phòng tinh anh): viền lá thở ánh hổ phách, vệt sáng lướt trên lá. */
+.nst-reward.rare .nst-rw-card { animation: nst-rw-rare 2.4s ease-in-out infinite; }
+@keyframes nst-rw-rare {
+  50% { box-shadow: inset 0 0 0 1.5px var(--cat), inset 0 0 22px #00000080, 0 0 18px #e9a13a66, 0 6px 18px #000c; }
+}
+.nst-reward.locked .nst-rw-card { animation: none; }
+.nst-rw-card .nst-shine { z-index: 0; }
+.nst-reward.rare .nst-reward-title { text-shadow: 0 1px 2px #000, 0 0 18px #e9a13a88; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nst-reward.rare .nst-rw-card { animation: none; }
+}

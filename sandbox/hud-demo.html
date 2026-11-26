@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <base href="/" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Thử HUD NANO Sát Thủ</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        overscroll-behavior: none;
+        background: #0b0d14;
+        touch-action: none;
+      }
+      #game-canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        outline: none;
+        touch-action: none;
+      }
+      #ui-root {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+      }
+      #demo {
+        position: fixed;
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 6px);
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 50;
+        font: 12px system-ui, sans-serif;
+        color: #e8e2d6;
+      }
+      #demo {
+        display: flex;
+        flex-direction: column-reverse;
+        align-items: center;
+      }
+      #demo .box {
+        display: none;
+        margin-bottom: 4px;
+        width: 260px;
+        max-height: 70vh;
+        overflow-y: auto;
+        background: #0d0f16ee;
+        border: 1px solid #3a2a2c;
+        border-radius: 6px;
+        padding: 8px;
+      }
+      #demo.open .box {
+        display: block;
+      }
+      #demo button {
+        font: 600 12px system-ui, sans-serif;
+        color: #e8e2d6;
+        background: #20222b;
+        border: 1px solid #343744;
+        border-radius: 4px;
+        padding: 4px 8px;
+        margin: 2px;
+        cursor: pointer;
+      }
+      #demo label {
+        display: block;
+        margin: 4px 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="game-canvas" tabindex="0"></canvas>
+    <div id="ui-root"></div>
+    <div id="demo"></div>
+    <script type="module" src="/src/ui/hudDemo.ts"></script>
+  </body>
+</html>

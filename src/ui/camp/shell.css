@@ -1,0 +1,184 @@
+/* Vỏ trại lửa: chỉ hiện khi html có lớp nst-mode-camp (src/ui/index.ts đặt theo ctx.app.mode). */
+.nst-camp {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: none;
+  z-index: 4;
+}
+html.nst-mode-camp .nst-camp { display: block; animation: nst-camp-in 0.4s ease-out; }
+
+.nst-camp-shell {
+  position: absolute;
+  top: calc(var(--safe-t) + 10px);
+  right: calc(var(--safe-r) + 14px);
+  bottom: calc(var(--safe-b) + 10px);
+  left: calc(var(--safe-l) + 14px);
+  pointer-events: none;
+  transition: opacity 0.18s, visibility 0.18s;
+}
+.nst-camp.screen-open .nst-camp-shell { opacity: 0; visibility: hidden; }
+
+/* ---------------- Góc trái trên: tên, lực chiến, tài nguyên ---------------- */
+.nst-camp-id {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: flex-start;
+}
+.nst-camp-name { display: flex; align-items: center; gap: 8px; }
+.nst-camp-seal {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--crimson);
+  color: var(--paper);
+  box-shadow: inset 0 0 0 2px var(--blood), inset 0 0 0 3.5px #e8c9c088, 0 2px 8px #000c;
+}
+.nst-camp-seal svg { width: 22px; height: 22px; }
+/* Có ảnh đại diện Dạ Liêm (src/ui/storyText.ts mountHeroAvatar): ảnh tròn trong vòng ấn đỏ, to hơn dấu ấn. */
+.nst-camp-seal.has-avatar { position: relative; width: 44px; height: 44px; overflow: hidden; box-shadow: 0 2px 8px #000c; }
+.nst-camp-seal.has-avatar svg { display: none; }
+.nst-camp-seal .nst-avatar { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.3); transform-origin: 48% 36%; }
+.nst-camp-seal.has-avatar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--crimson), inset 0 0 0 3.5px #e8c9c088;
+  pointer-events: none;
+}
+.nst-camp-hero {
+  font: 800 22px/1.1 var(--title);
+  letter-spacing: 0.02em;
+  color: var(--paper);
+  text-shadow: 0 2px 0 #000, 0 0 12px #000;
+}
+.nst-camp-power {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 12px 0 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5c0914cc, #0b0d1499);
+  box-shadow: inset 0 0 0 1px #e0384a55;
+  font: 700 12px/1 var(--title);
+  color: var(--silver);
+  text-shadow: 0 1px 2px #000;
+}
+.nst-camp-power-icon { width: 16px; height: 16px; color: var(--crimson-hi); }
+.nst-camp-power-icon svg { width: 16px; height: 16px; }
+.nst-camp-power b { font: 800 14px/1 var(--num); color: var(--paper); font-variant-numeric: tabular-nums; }
+.nst-camp-id .nst-camp-pills { margin-top: 1px; }
+
+/* ---------------- Góc phải trên: Đồng hành và cài đặt ---------------- */
+.nst-camp-top { position: absolute; top: 0; right: 0; display: flex; gap: 10px; align-items: flex-start; }
+.nst-camp-gear .nst-camp-rbtn-disc,
+.nst-camp-coopbtn .nst-camp-rbtn-disc { --sz: 44px; }
+/* Đang trong phòng co-op: viền đĩa đỏ, số người ở góc. */
+.nst-camp-coopbtn.in-room .nst-camp-rbtn-disc { box-shadow: inset 0 0 0 1.5px var(--crimson-hi), inset 0 0 0 4px #00000066, 0 0 12px #b3122a66, 0 3px 10px #000c; color: #ffd9dc; }
+.nst-coop-badge {
+  position: absolute;
+  top: -3px;
+  right: 2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  display: none;
+  place-items: center;
+  background: var(--crimson);
+  box-shadow: 0 0 0 2px var(--ink), 0 0 8px #e0384a99;
+  font: 800 11px/1 var(--num);
+  color: var(--paper);
+}
+.nst-coop-badge.on { display: grid; }
+/* Dải thành viên co-op ngay dưới hai nút góc phải trên: chấm màu ấn, tên, nhãn. Không bấm được. */
+.nst-coop-strip {
+  position: absolute;
+  top: 70px;
+  right: 0;
+  display: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  max-width: 190px;
+  pointer-events: none;
+}
+.nst-coop-strip.on { display: flex; }
+.nst-coop-strip-row {
+  --pc: var(--silver);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  height: 22px;
+  padding: 0 9px 0 6px;
+  border-radius: 999px;
+  background: #07080cb8;
+  box-shadow: inset 0 0 0 1px var(--line);
+  font: 700 12px/1 var(--title);
+  color: var(--paper);
+  text-shadow: 0 1px 2px #000;
+}
+.nst-coop-strip-row i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--pc); box-shadow: 0 0 6px var(--pc); }
+.nst-coop-strip-row span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nst-coop-strip-row em { flex: none; font: 600 11px/1 var(--body); font-style: normal; color: var(--silver-dim); }
+.nst-coop-strip-row.local { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pc) 60%, transparent); }
+/* Khách trong phòng: Xuất chinh mờ, không thở (chủ phòng chọn ải). */
+.nst-camp-actions .nst-camp-sortie.nst-coop-locked .nst-camp-rbtn-disc { animation: none; filter: grayscale(0.75) brightness(0.7); }
+.nst-camp-sortie.nst-coop-locked .nst-camp-rbtn-label { font-size: 13px; letter-spacing: 0.02em; color: var(--silver); }
+
+/* ---------------- Góc phải dưới: Xuất chinh và bốn nút theo cung ---------------- */
+/* Tâm đĩa Xuất chinh cách mép phải 49px, mép dưới 67px. Bốn nút nhỏ nằm trên cung bán kính 150px
+   ở các góc 180, 150, 120, 90 độ, để nhãn không chạm đĩa bên cạnh. */
+.nst-camp-actions {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 232px;
+  height: 246px;
+  pointer-events: none;
+}
+.nst-camp-actions .nst-camp-rbtn { position: absolute; min-width: 60px; }
+.nst-camp-actions .nst-camp-rbtn-disc { --sz: 52px; }
+.nst-camp-actions [data-open="equip"] { right: 169px; bottom: 23px; }
+.nst-camp-actions [data-open="sigil"] { right: 149px; bottom: 98px; }
+.nst-camp-actions [data-open="chest"] { right: 94px; bottom: 153px; }
+.nst-camp-actions [data-open="codex"] { right: 19px; bottom: 173px; }
+.nst-camp-sortie { right: 0; bottom: 0; }
+.nst-camp-actions .nst-camp-sortie .nst-camp-rbtn-disc {
+  --sz: 98px;
+  background: radial-gradient(circle at 50% 38%, #d21f3a, #8e0d20 62%, #4a0710);
+  box-shadow: inset 0 0 0 2.5px var(--blood), inset 0 0 0 5px #e8c9c077, 0 0 26px #b3122a88, 0 4px 14px #000c;
+  animation: nst-camp-breathe 2.8s ease-in-out infinite;
+}
+.nst-camp-sortie .nst-camp-rbtn-disc svg { width: 52%; height: 52%; }
+.nst-camp-sortie .nst-camp-rbtn-label { font-size: 16px; font-weight: 800; letter-spacing: 0.02em; }
+.nst-camp-sortie:hover .nst-camp-rbtn-disc { box-shadow: inset 0 0 0 2.5px var(--blood), inset 0 0 0 5px #f5dcd4aa, 0 0 34px #e0384aaa, 0 4px 14px #000c; }
+@keyframes nst-camp-breathe { 50% { box-shadow: inset 0 0 0 2.5px var(--blood), inset 0 0 0 5px #e8c9c077, 0 0 38px #e0384aaa, 0 4px 14px #000c; } }
+.nst-camp-actions .nst-camp-dot { top: 0; right: 6px; }
+
+@media (max-height: 400px) {
+  .nst-camp-shell { top: calc(var(--safe-t) + 8px); bottom: calc(var(--safe-b) + 8px); }
+  .nst-camp-hero { font-size: 19px; }
+  .nst-camp-seal { width: 30px; height: 30px; }
+  .nst-camp-seal.has-avatar { width: 40px; height: 40px; }
+  /* Tâm Xuất chinh cách phải 44px, dưới 62px; cung bán kính 138px. */
+  .nst-camp-actions { width: 214px; height: 226px; }
+  .nst-camp-actions .nst-camp-sortie .nst-camp-rbtn-disc { --sz: 88px; }
+  .nst-camp-actions .nst-camp-rbtn-disc { --sz: 48px; }
+  .nst-camp-actions [data-open="equip"] { right: 152px; bottom: 20px; }
+  .nst-camp-actions [data-open="sigil"] { right: 134px; bottom: 89px; }
+  .nst-camp-actions [data-open="chest"] { right: 83px; bottom: 139px; }
+  .nst-camp-actions [data-open="codex"] { right: 14px; bottom: 158px; }
+  .nst-camp-coopbtn .nst-camp-rbtn-disc, .nst-camp-gear .nst-camp-rbtn-disc { --sz: 40px; }
+  .nst-coop-strip { top: 62px; }
+  .nst-coop-strip-row { height: 20px; }
+}

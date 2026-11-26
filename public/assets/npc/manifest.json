@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "npcs": {
+    "smith": {
+      "file": "smith.glb",
+      "height": 1.7
+    },
+    "keeper": {
+      "file": "keeper.glb",
+      "height": 1.7
+    },
+    "merchant": {
+      "file": "merchant.glb",
+      "height": 1.7
+    }
+  }
+}

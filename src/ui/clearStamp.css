@@ -1,0 +1,50 @@
+/* Con dấu "Phòng Sạch" (clearStamp.ts). Nằm trong .nst-hud, dưới bảng phần thưởng (z 6), không bắt chạm. */
+.nst-clear {
+  position: absolute;
+  left: 50%;
+  top: 32%;
+  z-index: 4;
+  display: none;
+  isolation: isolate;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+}
+.nst-clear.on { display: block; }
+.nst-clear-ink {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: -1;
+  width: 420px;
+  height: 160px;
+  margin: -80px 0 0 -210px;
+  color: #9a0f22;
+  opacity: 0;
+  filter: drop-shadow(0 0 10px #0009);
+}
+.nst-clear-ink svg { width: 100%; height: 100%; display: block; }
+.nst-clear.elite .nst-clear-ink { color: #9a5a10; }
+.nst-clear-title {
+  font: 800 40px/1.1 var(--title, serif);
+  white-space: nowrap;
+  color: #f7dcc6;
+  -webkit-text-stroke: var(--ink-stroke, 0.2em) #000;
+  paint-order: stroke fill;
+  text-shadow: 0 0.06em 0 #000, 0 0 22px #e0384a88;
+}
+.nst-clear.elite .nst-clear-title { color: #ffe2a8; text-shadow: 0 0.06em 0 #000, 0 0 22px #e9a13a99; }
+.nst-clear-sub {
+  margin-top: 4px;
+  font: 700 11px/1.2 var(--body, sans-serif);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #e8dccb;
+  text-shadow: 0 1px 0 #000, 0 0 8px #000;
+}
+@media (max-height: 430px) {
+  .nst-clear { top: 30%; }
+  .nst-clear-title { font-size: 32px; }
+  .nst-clear-ink { width: 340px; height: 130px; margin: -65px 0 0 -170px; }
+}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <base href="/" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Thử Đồng hành</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        overscroll-behavior: none;
+        background: #0b0d14;
+        touch-action: none;
+      }
+      #game-canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        outline: none;
+        touch-action: none;
+      }
+      #ui-root {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+      }
+      /* Nút thử: giữa, sát mép trên trái của vùng giữa, nhỏ để không che giao diện cần xem. */
+      #demo-bar {
+        position: fixed;
+        left: 50%;
+        top: calc(env(safe-area-inset-top, 0px) + 54px);
+        transform: translateX(-50%);
+        z-index: 50;
+        display: flex;
+        gap: 4px;
+        opacity: 0.55;
+        font: 600 11px system-ui, sans-serif;
+      }
+      #demo-bar:hover { opacity: 1; }
+      #demo-bar button {
+        padding: 4px 8px;
+        border: 0;
+        border-radius: 999px;
+        background: #0b0d14cc;
+        box-shadow: inset 0 0 0 1px #c9ccd355;
+        color: #ece4d4;
+        font: inherit;
+        cursor: pointer;
+      }
+      .shot #demo-bar { display: none; }
+    </style>
+  </head>
+  <body>
+    <canvas id="game-canvas" tabindex="0"></canvas>
+    <div id="ui-root"></div>
+    <div id="demo-bar"></div>
+    <script>
+      if (new URLSearchParams(location.search).has("shot")) document.documentElement.classList.add("shot");
+    </script>
+    <script type="module" src="/src/ui/coop/demo/coopDemo.ts"></script>
+  </body>
+</html>

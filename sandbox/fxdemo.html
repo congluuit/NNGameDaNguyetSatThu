@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thử hiệu ứng</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0d14; color: #e8e2d6; font: 13px system-ui, sans-serif; }
+      #wrap { position: relative; width: 100%; height: 100%; }
+      #view { display: block; width: 100%; height: 100%; outline: none; touch-action: none; }
+      #ui-root { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+      #panel { position: fixed; top: 10px; left: 10px; width: 210px; max-height: calc(100% - 20px); overflow: auto; background: rgba(12, 13, 18, 0.86); border: 1px solid #3a2a2c; border-radius: 8px; padding: 8px; z-index: 2; }
+      #panel h1 { font-size: 14px; margin: 0 0 6px; color: #d8424a; }
+      #panel button { display: block; width: 100%; margin: 2px 0; padding: 5px 7px; text-align: left; background: #20222b; color: inherit; border: 1px solid #343744; border-radius: 5px; cursor: pointer; }
+      #panel button:hover { border-color: #d8424a; }
+      #sound { background: #3a1c20 !important; }
+      label { display: block; margin: 6px 0; }
+    </style>
+  </head>
+  <body>
+    <div id="wrap">
+      <canvas id="view" tabindex="0"></canvas>
+      <div id="ui-root"></div>
+    </div>
+    <div id="panel">
+      <h1>Thử hiệu ứng</h1>
+      <div id="stats"></div>
+      <button id="sound">Bật tiếng</button>
+      <label><input id="slow" type="checkbox" /> Chạy chậm 4 lần</label>
+      <div id="buttons"></div>
+      <h1>Lượt chơi (Phase 2)</h1>
+      <div id="buttons2"></div>
+      <h1>Bẫy, đạn, quái (Phase 4)</h1>
+      <div id="buttons4"></div>
+    </div>
+    <script type="module" src="/src/vfx/fxDemo.ts"></script>
+  </body>
+</html>

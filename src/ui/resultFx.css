@@ -1,0 +1,48 @@
+/* Màn kết quả, phần diễn (resultScreen.ts intro): tiêu đề đóng dấu trên vết mực, tia sáng xoay, trăng đập xuống. */
+.nst-result-head { position: relative; isolation: isolate; margin: 0 0 2px; }
+.nst-result-ink,
+.nst-result-rays {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  pointer-events: none;
+}
+.nst-result-ink {
+  z-index: -1;
+  width: 420px;
+  height: 120px;
+  margin: -60px 0 0 -210px;
+  color: #7a0b18;
+}
+.nst-result-ink svg { width: 100%; height: 100%; display: block; }
+.nst-result.defeat .nst-result-ink { color: #24070d; }
+.nst-result-rays {
+  z-index: -2;
+  width: 420px;
+  height: 420px;
+  margin: -210px 0 0 -210px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, #f0c06040 0deg 5deg, transparent 5deg 16deg);
+  -webkit-mask: radial-gradient(circle, #000 0 14%, #0008 30%, transparent 62%);
+  mask: radial-gradient(circle, #000 0 14%, #0008 30%, transparent 62%);
+  animation: nst-rays-spin 26s linear infinite;
+}
+.nst-result-head .nst-result-title {
+  position: relative;
+  font-family: var(--title, serif);
+  color: #f7dcc6;
+  -webkit-text-stroke: var(--ink-stroke, 0.2em) #000;
+  paint-order: stroke fill;
+  text-shadow: 0 0.06em 0 #000, 0 0 26px #e0384a99;
+}
+.nst-result.defeat .nst-result-head .nst-result-title { color: var(--crimson-hi, #e0384a); text-shadow: 0 0.06em 0 #000; }
+/* Trăng khuyết do intro điều khiển bằng Web Animations, bỏ keyframes CSS cũ để không chạy hai lần. */
+.nst-result .nst-star.on svg { animation: none; }
+
+@media (max-height: 430px) {
+  .nst-result-ink { width: 320px; height: 90px; margin: -45px 0 0 -160px; }
+  .nst-result-rays { width: 300px; height: 300px; margin: -150px 0 0 -150px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nst-result-rays { animation: none; }
+}

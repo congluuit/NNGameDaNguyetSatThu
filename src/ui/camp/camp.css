@@ -1,0 +1,408 @@
+/*
+ * Trại lửa và các màn phủ ngoài trận. Lớp dùng chung (tiền tố nst-camp-) cho mọi màn trại:
+ * token màu, khung màn phủ, tiêu đề, nút đóng tròn, viên thuốc tài nguyên, nút tròn, chấm báo,
+ * thẻ nền mực, nút viên thuốc, màu độ hiếm, ô chọn kiểu viên thuốc. Nhánh "ui trang bị" dùng lại.
+ *
+ * Chữ: vai trò và token font ở src/ui/typography.css (--title tiêu đề, nút, nhãn ngắn; --num con số; --body chữ đọc).
+ * Cỡ chữ đọc tối thiểu 12px (11px khi màn thấp hơn 400px). Vùng chạm tối thiểu 44px.
+ */
+
+/* ---------------- Token (đặt lớp này lên gốc của vỏ trại và lớp phủ cài đặt trong lượt chơi) ---------------- */
+.nst-camp-theme {
+  --ink: #0b0d14;
+  --ink-2: #141720;
+  --ink-3: #1d2130;
+  --crimson: #b3122a;
+  --crimson-hi: #e0384a;
+  --blood: #5c0914;
+  --silver: #c9ccd3;
+  --silver-dim: #a2a5ae;
+  --paper: #ece4d4;
+  --gold: #e9b65a;
+  --crystal: #86d4ea;
+  --shard: #ff6b7a;
+  --line: #c9ccd326;
+  --line-hi: #c9ccd355;
+  /* Màu độ hiếm, khớp RARITY trong src/data/equipment.ts. */
+  --r-common: #aeb2bb;
+  --r-fine: #6dbb73;
+  --r-rare: #52a6ea;
+  --r-epic: #b77be6;
+  --r-legend: #e9a13a;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  color: var(--paper);
+  font-family: var(--body);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.nst-camp-theme *,
+.nst-camp-theme *::before,
+.nst-camp-theme *::after { box-sizing: border-box; }
+/* Nút mặc định dùng chữ đọc. :where để lớp riêng của từng nút (nút viết tay) luôn thắng. */
+:where(.nst-camp-theme button) { font-family: var(--body); color: inherit; }
+.nst-camp-theme svg { display: block; }
+
+/* ---------------- Khung màn phủ ---------------- */
+/* host do vỏ trại đưa cho từng màn: phủ kín vùng ui. Màn tự đặt .nst-camp-screen làm gốc. */
+.nst-camp-host {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+.nst-camp-screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  padding: calc(var(--safe-t) + 8px) calc(var(--safe-r) + 10px) calc(var(--safe-b) + 8px) calc(var(--safe-l) + 10px);
+  background:
+    radial-gradient(ellipse at 20% 0%, #5c091433, transparent 55%),
+    radial-gradient(ellipse at 50% 120%, #00000099, transparent 70%),
+    linear-gradient(180deg, #0b0d14f2, #07080cf6);
+  pointer-events: auto;
+  touch-action: manipulation;
+  overflow: hidden;
+}
+.nst-camp-screen.on { display: flex; animation: nst-camp-in 0.22s ease-out; }
+@keyframes nst-camp-in { from { opacity: 0; transform: translateY(6px); } }
+
+/* Hàng tiêu đề: tiêu đề bên trái, phần phụ ở giữa, nút đóng bên phải. */
+.nst-camp-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-bottom: 6px;
+}
+.nst-camp-head-text { min-width: 0; flex: 1; }
+.nst-camp-kicker {
+  font: 700 12px/1.2 var(--title);
+  letter-spacing: 0.04em;
+  color: var(--silver-dim);
+  text-transform: uppercase;
+}
+.nst-camp-title {
+  font: 800 21px/1.2 var(--title);
+  letter-spacing: 0.02em;
+  color: var(--paper);
+  text-shadow: 0 2px 0 #000;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nst-camp-sub {
+  font: 400 12.5px/1.4 var(--body);
+  color: var(--silver);
+}
+.nst-camp-body { flex: 1; min-height: 0; display: flex; gap: 10px; }
+
+/* Nút đóng tròn: 44px, dấu nhân nét mực. */
+.nst-camp-close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #0b0d14cc;
+  box-shadow: inset 0 0 0 1.5px var(--line-hi), 0 2px 8px #000a;
+  color: var(--silver);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.nst-camp-close svg { width: 20px; height: 20px; }
+.nst-camp-close:hover { color: #fff; box-shadow: inset 0 0 0 1.5px var(--silver), 0 2px 8px #000a; }
+.nst-camp-close:focus-visible { outline: 2px solid var(--silver); outline-offset: 2px; }
+
+/* ---------------- Viên thuốc tài nguyên ---------------- */
+.nst-camp-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.nst-camp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 10px 0 3px;
+  border-radius: 999px;
+  background: #07080ccc;
+  box-shadow: inset 0 0 0 1px var(--line), 0 1px 4px #0008;
+  font: 700 13px/1 var(--num);
+  font-variant-numeric: tabular-nums;
+  color: var(--paper);
+  white-space: nowrap;
+}
+.nst-camp-pill-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #ffffff10;
+  color: var(--c, var(--silver));
+}
+.nst-camp-pill-icon svg { width: 14px; height: 14px; }
+.nst-camp-pill.gold { --c: var(--gold); }
+.nst-camp-pill.crystal { --c: var(--crystal); }
+.nst-camp-pill.shard { --c: var(--shard); }
+/* Số đổi thì nháy nhẹ (thêm lớp .flash rồi gỡ). */
+.nst-camp-pill.flash { animation: nst-camp-flash 0.7s ease-out; }
+@keyframes nst-camp-flash {
+  0% { box-shadow: inset 0 0 0 1.5px var(--c, var(--silver)), 0 0 12px var(--c, var(--silver)); transform: scale(1.08); }
+  100% { box-shadow: inset 0 0 0 1px var(--line), 0 1px 4px #0008; transform: none; }
+}
+/* Viên thuốc nhỏ dùng trong dòng chữ (giá, phần thưởng). */
+.nst-camp-cost {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font: 700 12.5px/1 var(--num);
+  color: var(--c, var(--paper));
+  white-space: nowrap;
+}
+.nst-camp-cost svg { width: 13px; height: 13px; }
+.nst-camp-cost.gold { --c: var(--gold); }
+.nst-camp-cost.crystal { --c: var(--crystal); }
+.nst-camp-cost.shard { --c: var(--shard); }
+.nst-camp-cost.short { color: var(--crimson-hi); }
+
+/* ---------------- Nút tròn có biểu tượng và nhãn ---------------- */
+.nst-camp-rbtn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  min-width: 52px;
+}
+.nst-camp-rbtn-disc {
+  width: var(--sz, 50px);
+  height: var(--sz, 50px);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 35%, #232736, #0d0f16 75%);
+  box-shadow: inset 0 0 0 1.5px var(--line-hi), inset 0 0 0 4px #00000066, 0 3px 10px #000c;
+  color: var(--paper);
+  transition: transform 0.12s, box-shadow 0.15s;
+}
+.nst-camp-rbtn-disc svg { width: 56%; height: 56%; }
+.nst-camp-rbtn:hover .nst-camp-rbtn-disc { box-shadow: inset 0 0 0 1.5px var(--silver), inset 0 0 0 4px #00000066, 0 3px 12px #000; }
+.nst-camp-rbtn:active .nst-camp-rbtn-disc { transform: scale(0.94); }
+.nst-camp-rbtn:focus-visible { outline: none; }
+.nst-camp-rbtn:focus-visible .nst-camp-rbtn-disc { outline: 2px solid var(--silver); outline-offset: 2px; }
+.nst-camp-rbtn-label {
+  font: 700 12.5px/1.1 var(--title);
+  color: var(--paper);
+  text-shadow: 0 1px 2px #000, 0 0 6px #000;
+  white-space: nowrap;
+}
+/* Chấm báo đỏ ở góc trên phải của nút. */
+.nst-camp-dot {
+  position: absolute;
+  top: 0;
+  right: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--crimson-hi);
+  box-shadow: 0 0 0 2px var(--ink), 0 0 8px #e0384a;
+  display: none;
+}
+.nst-camp-dot.on { display: block; animation: nst-camp-dot 1.6s ease-in-out infinite; }
+@keyframes nst-camp-dot { 50% { box-shadow: 0 0 0 2px var(--ink), 0 0 14px #ff5a6a; } }
+
+/* ---------------- Thẻ nền mực ---------------- */
+.nst-camp-card {
+  border-radius: 18px;
+  background: linear-gradient(180deg, #161923ee, #0d0f16f2);
+  box-shadow: inset 0 0 0 1px var(--line), 0 4px 14px #0009;
+  padding: 10px 12px;
+}
+.nst-camp-card-title {
+  font: 800 15.5px/1.25 var(--title);
+  letter-spacing: 0.02em;
+  color: var(--paper);
+}
+.nst-camp-label {
+  font: 700 12.5px/1.3 var(--title);
+  letter-spacing: 0.02em;
+  color: var(--silver-dim);
+}
+.nst-camp-text {
+  font: 400 12.5px/1.45 var(--body);
+  color: var(--paper);
+}
+.nst-camp-muted { color: var(--silver-dim); }
+
+/* ---------------- Nút viên thuốc ---------------- */
+.nst-camp-btn {
+  min-height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  font: 800 15px/1 var(--title);
+  letter-spacing: 0.02em;
+  color: var(--paper);
+  background: var(--crimson);
+  box-shadow: inset 0 0 0 2px var(--blood), inset 0 0 0 4px #e8c9c066, 0 4px 12px #000b;
+  cursor: pointer;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.nst-camp-btn:hover { background: #c81a33; }
+.nst-camp-btn:focus-visible { outline: 2px solid var(--silver); outline-offset: 2px; }
+.nst-camp-btn svg { width: 18px; height: 18px; }
+.nst-camp-btn.ghost {
+  background: #0b0d14cc;
+  box-shadow: inset 0 0 0 1.5px var(--line-hi), 0 2px 8px #0009;
+}
+.nst-camp-btn.ghost:hover { box-shadow: inset 0 0 0 1.5px var(--silver), 0 2px 8px #0009; background: #161923; }
+.nst-camp-btn.danger { background: #3a0710; box-shadow: inset 0 0 0 1.5px var(--crimson-hi), 0 2px 8px #0009; }
+.nst-camp-btn.danger.armed { background: var(--crimson-hi); }
+.nst-camp-btn.small { min-height: 36px; padding: 0 14px; font-size: 13px; }
+.nst-camp-btn:disabled,
+.nst-camp-btn.off { opacity: 0.45; cursor: default; filter: grayscale(0.6); }
+
+/* ---------------- Ô chọn kiểu viên thuốc (segmented) ---------------- */
+.nst-camp-seg {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 999px;
+  background: #07080ccc;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.nst-camp-seg button {
+  min-height: 38px;
+  min-width: 56px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font: 700 13px/1 var(--title);
+  color: var(--silver);
+  cursor: pointer;
+}
+.nst-camp-seg button.on { background: var(--crimson); color: var(--paper); box-shadow: inset 0 0 0 1.5px #e8c9c055; }
+.nst-camp-seg button:focus-visible { outline: 2px solid var(--silver); outline-offset: 1px; }
+
+/* Công tắc tròn bật tắt. */
+.nst-camp-switch {
+  position: relative;
+  width: 56px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.nst-camp-switch::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 11px;
+  height: 22px;
+  border-radius: 999px;
+  background: #07080c;
+  box-shadow: inset 0 0 0 1.5px var(--line-hi);
+  transition: background 0.15s;
+}
+.nst-camp-switch::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 15px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--silver-dim);
+  transition: transform 0.15s, background 0.15s;
+}
+.nst-camp-switch.on::before { background: var(--crimson); box-shadow: inset 0 0 0 1.5px #e8c9c055; }
+.nst-camp-switch.on::after { transform: translateX(26px); background: var(--paper); }
+.nst-camp-switch:focus-visible { outline: 2px solid var(--silver); outline-offset: 1px; border-radius: 999px; }
+
+/* ---------------- Màu độ hiếm ---------------- */
+/* Đặt lớp nst-camp-rar-<độ hiếm> lên phần tử: --rar là màu viền và chữ. */
+.nst-camp-rar-common { --rar: var(--r-common); }
+.nst-camp-rar-fine { --rar: var(--r-fine); }
+.nst-camp-rar-rare { --rar: var(--r-rare); }
+.nst-camp-rar-epic { --rar: var(--r-epic); }
+.nst-camp-rar-legend { --rar: var(--r-legend); }
+.nst-camp-rar-text { color: var(--rar, var(--paper)); }
+/* Ô đồ tròn theo độ hiếm: biểu tượng ô ở giữa, viền màu độ hiếm. */
+.nst-camp-item {
+  position: relative;
+  width: var(--sz, 44px);
+  height: var(--sz, 44px);
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--rar, #888) 30%, #161923), #0b0d14 78%);
+  box-shadow: inset 0 0 0 2px var(--rar, var(--line-hi)), 0 2px 6px #000a;
+  color: var(--rar, var(--paper));
+}
+.nst-camp-item svg { width: 54%; height: 54%; }
+.nst-camp-item.salvaged { opacity: 0.5; filter: grayscale(0.5); }
+
+/* ---------------- Cuộn gọn ---------------- */
+.nst-camp-scroll { overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #c9ccd344 transparent; }
+.nst-camp-scroll::-webkit-scrollbar { width: 4px; height: 4px; }
+.nst-camp-scroll::-webkit-scrollbar-thumb { background: #c9ccd344; border-radius: 4px; }
+
+/* Thông báo ngắn nổi ở giữa dưới. */
+.nst-camp-toast {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--safe-b) + 14px);
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #0b0d14f0;
+  box-shadow: inset 0 0 0 1px var(--line-hi), 0 4px 12px #000c;
+  font: 600 13px/1.3 var(--body);
+  color: var(--paper);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+  z-index: 20;
+  white-space: nowrap;
+}
+.nst-camp-toast.on { opacity: 1; }
+.nst-camp-toast.bad { box-shadow: inset 0 0 0 1.5px var(--crimson-hi), 0 4px 12px #000c; }
+
+/* Trăng khuyết chấm sao dùng trong trại (khớp .nst-star của màn kết quả). */
+.nst-camp-moons { display: inline-flex; gap: 2px; }
+.nst-camp-moons svg { width: 14px; height: 14px; }
+.nst-camp-moons path { fill: #2a2e3b; stroke: #7d808a; stroke-width: 2; }
+.nst-camp-moons .on path { fill: var(--crimson-hi); stroke: #ffb3bb; }
+
+/* ---------------- Màn thấp ---------------- */
+@media (max-height: 400px) {
+  .nst-camp-title { font-size: 18px; }
+  .nst-camp-sub, .nst-camp-text { font-size: 12px; }
+  .nst-camp-kicker, .nst-camp-label { font-size: 11px; }
+  .nst-camp-rbtn-label { font-size: 11px; }
+  .nst-camp-head { margin-bottom: 4px; }
+}

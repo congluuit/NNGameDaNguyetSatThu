@@ -1,0 +1,351 @@
+/*
+ * Màn Rương, phần hình và diễn: sân khấu rương (chest/art.ts chestStageHtml) dùng ở màn chờ (.idle) và lớp diễn
+ * (.in-reveal), lớp diễn kết quả (chest/reveal.ts), lá đồ lật.
+ * Sân khấu: --glow là màu sáng hiện tại (đỏ máu, rồi leo theo độ hiếm khi nạp). Lớp trạng thái:
+ *   has-art   ảnh rương đã nạp (chưa có thì hiện ấn tròn SVG dự phòng)
+ *   charging  đang nạp: khe nắp sáng dồn dập, tia sáng rõ hơn
+ *   opened    hiện ảnh rương mở
+ *   burst     vừa bật nắp: tia sáng mạnh nhất
+ *   backdrop  rương lùi ra sau làm nền cho lưới lá
+ * Không dùng transform để căn vị trí trên phần tử có hoạt ảnh (juice dùng translate, scale, rotate rời).
+ */
+
+/* ---------------- Sân khấu rương ---------------- */
+.nst-ch-stage {
+  --glow: #e0384a;
+  --glow-soft: rgba(224, 56, 74, 0.45);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  isolation: isolate;
+  pointer-events: none;
+}
+.nst-ch-stage .nst-ch-box { pointer-events: auto; }
+
+/* Tia sáng xoay: khối lớn đối xứng quanh tâm rương, mặt nạ tròn nên xoay không lộ góc. */
+.nst-ch-rays {
+  position: absolute;
+  inset: -34% -6% -18% -6%;
+  z-index: -2;
+  background: repeating-conic-gradient(from 0deg, var(--glow) 0deg 4deg, transparent 4deg 13deg);
+  -webkit-mask: radial-gradient(closest-side, #000 6%, #0009 34%, transparent 70%);
+  mask: radial-gradient(closest-side, #000 6%, #0009 34%, transparent 70%);
+  opacity: 0.2;
+  animation: nst-ch-spin 48s linear infinite;
+  transition: opacity 0.4s ease-out;
+}
+@keyframes nst-ch-spin { to { rotate: 360deg; } }
+
+.nst-ch-halo {
+  position: absolute;
+  inset: 0 4% 0;
+  z-index: -1;
+  background: radial-gradient(closest-side at 50% 58%, var(--glow-soft), transparent 78%);
+  opacity: 0.75;
+  animation: nst-ch-halopulse 3.2s ease-in-out infinite;
+  transition: opacity 0.35s ease-out, scale 0.35s ease-out;
+}
+@keyframes nst-ch-halopulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 0.9; }
+}
+
+/* Bệ sáng dưới chân rương. */
+.nst-ch-pedestal {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: 0;
+  height: 18%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--glow-soft), transparent);
+  box-shadow: inset 0 0 0 1px var(--glow-soft);
+  opacity: 0.9;
+}
+
+/* Rương: hai ảnh chồng nhau cùng khung (đáy chân trùng nhau), đổi bằng lớp opened. */
+.nst-ch-box {
+  position: relative;
+  flex: none;
+  height: 92%;
+  aspect-ratio: 512 / 534;
+  margin-bottom: 2%;
+  cursor: pointer;
+  filter: drop-shadow(0 6px 8px #000c) drop-shadow(0 0 5px var(--glow-soft));
+  animation: nst-ch-seam 2.6s ease-in-out infinite;
+}
+@keyframes nst-ch-seam {
+  0%, 100% { filter: drop-shadow(0 6px 8px #000c) drop-shadow(0 0 4px var(--glow-soft)); }
+  50% { filter: drop-shadow(0 6px 8px #000c) drop-shadow(0 0 12px var(--glow-soft)); }
+}
+.nst-ch-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+.nst-ch-stage.has-art .nst-ch-img.closed { display: block; }
+.nst-ch-stage.has-art.opened .nst-ch-img.closed { display: none; }
+.nst-ch-stage.has-art.opened .nst-ch-img.open { display: block; }
+.nst-ch-stage.idle .nst-ch-img,
+.nst-ch-stage.idle .nst-ch-fallback { animation: nst-ch-float 3.4s ease-in-out infinite; }
+@keyframes nst-ch-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -2.5%; }
+}
+
+/* Ấn tròn dự phòng khi ảnh chưa nạp. */
+.nst-ch-fallback {
+  position: absolute;
+  left: 19%;
+  top: 26%;
+  width: 62%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #f2d7c8;
+  background: radial-gradient(circle at 50% 40%, #d21f3a, #8e0d20 58%, #3a0710);
+  box-shadow: inset 0 0 0 2.5px var(--blood), inset 0 0 0 5px #e8c9c066, 0 0 30px #b3122a77, 0 4px 14px #000c;
+}
+.nst-ch-fallback svg { width: 58%; height: 58%; filter: drop-shadow(0 2px 0 #0008); }
+.nst-ch-stage.has-art .nst-ch-fallback { display: none; }
+
+/* Tàn lửa bay lên quanh rương. */
+.nst-ch-embers { position: absolute; inset: 0; z-index: 2; pointer-events: none; transition: opacity 0.3s; }
+.nst-ch-embers i {
+  position: absolute;
+  left: var(--ex);
+  bottom: 12%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffd2a6;
+  box-shadow: 0 0 6px 1px var(--glow);
+  opacity: 0;
+  animation: nst-ch-ember var(--ed) linear var(--edl) infinite;
+}
+.nst-ch-embers i:nth-child(odd) { --ew: -10px; }
+@keyframes nst-ch-ember {
+  0% { translate: 0 0; opacity: 0; }
+  15% { opacity: 1; }
+  100% { translate: var(--ew, 10px) -150px; opacity: 0; }
+}
+
+/* Nạp: khe nắp sáng dồn dập, tia sáng và quầng rõ hơn. */
+.nst-ch-stage.charging .nst-ch-box { animation: nst-ch-charge-seam 0.3s ease-in-out infinite alternate; }
+@keyframes nst-ch-charge-seam {
+  from { filter: drop-shadow(0 6px 8px #000c) drop-shadow(0 0 6px var(--glow-soft)) brightness(1.05); }
+  to { filter: drop-shadow(0 6px 8px #000c) drop-shadow(0 0 22px var(--glow)) brightness(1.3); }
+}
+.nst-ch-stage.charging .nst-ch-rays { opacity: 0.38; animation-duration: 12s; }
+.nst-ch-stage.charging .nst-ch-halo { opacity: 0.95; animation: none; }
+
+/* Bật nắp. */
+.nst-ch-stage.burst .nst-ch-rays { opacity: 0.65; animation-duration: 7s; }
+.nst-ch-stage.burst .nst-ch-halo { opacity: 1; scale: 1.25; animation: none; }
+.nst-ch-stage.opened .nst-ch-box { animation: none; filter: drop-shadow(0 6px 8px #000c) drop-shadow(0 0 16px var(--glow)); }
+
+/* Lùi ra sau làm nền cho lưới lá. */
+.nst-ch-stage.in-reveal .nst-ch-box { transition: none; }
+.nst-ch-stage.in-reveal.backdrop .nst-ch-box { opacity: 0.3; scale: 0.86; transition: opacity 0.55s ease-out, scale 0.55s ease-out; }
+.nst-ch-stage.backdrop .nst-ch-rays { opacity: 0.32; animation-duration: 28s; }
+.nst-ch-stage.backdrop .nst-ch-halo { opacity: 0.55; scale: 1.15; }
+.nst-ch-stage.backdrop .nst-ch-embers { opacity: 0; }
+
+/* ---------------- Lớp diễn kết quả ---------------- */
+.nst-ch-reveal {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  padding: 6px 4px 2px;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 50% 52%, #33101a, #12070c 45%, #07080c 75%);
+  box-shadow: inset 0 0 0 1px var(--line);
+  cursor: pointer;
+  overflow: hidden;
+}
+.nst-ch-reveal.on { display: flex; animation: nst-camp-in 0.2s ease-out; }
+.nst-ch-reveal.ended { cursor: default; }
+.nst-ch.revealing .nst-camp-head-extra { visibility: visible; }
+
+.nst-ch-stage.in-reveal {
+  --S: min(66vh, 340px);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--S);
+  height: var(--S);
+  margin: calc(var(--S) / -2) 0 0 calc(var(--S) / -2);
+  z-index: 0;
+}
+.nst-ch-stage.in-reveal .nst-ch-box { height: 78%; margin-bottom: 6%; cursor: inherit; }
+.nst-ch-stage.in-reveal .nst-ch-rays { inset: -45%; }
+.nst-ch-stage.in-reveal .nst-ch-halo { inset: -12%; }
+
+.nst-ch-rhead { position: relative; z-index: 2; flex: none; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 12px; min-height: 26px; }
+.nst-ch-rtitle { font: 800 16px/1.2 var(--title); letter-spacing: 0.02em; color: var(--paper); text-shadow: 0 2px 6px #000; }
+.nst-ch-rhint { font: 600 12px/1 var(--body); color: var(--silver-dim); animation: nst-story-hint 1.6s ease-in-out infinite; }
+.nst-ch-rhint:empty, .nst-ch-rsum:empty { display: none; }
+.nst-ch-rsum { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
+.nst-ch-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--rar) 18%, #0b0d14);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rar) 60%, transparent);
+  font: 700 12px/1 var(--title);
+  color: var(--rar);
+  animation: nst-camp-in 0.3s ease-out backwards;
+}
+.nst-ch-chip b { font: 800 13px/1 var(--num); color: var(--paper); }
+.nst-ch-chip.salv { --rar: var(--gold); }
+
+.nst-ch-cards {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(150px, 190px);
+  grid-auto-rows: minmax(0, 1fr);
+  justify-content: center;
+  align-content: center;
+  gap: 8px;
+  padding: 0 6px;
+}
+.nst-ch-reveal:not(.ten) .nst-ch-cards { grid-auto-rows: minmax(150px, 210px); }
+.nst-ch-reveal.ten .nst-ch-cards { grid-template-columns: repeat(5, minmax(0, 172px)); grid-auto-rows: minmax(0, 214px); }
+/* Màn rộng: lá to vừa phải, ảnh đồ to theo chiều cao màn để không bị lọt thỏm giữa lá. */
+.nst-ch-reveal.ten .nst-ch-face .nst-camp-item { --sz: clamp(40px, 9vh, 72px); }
+.nst-ch-reveal.ten .nst-ch-face b { font-size: clamp(12px, 1.9vh, 14px); }
+
+.nst-ch-rfoot { position: relative; z-index: 2; flex: none; display: flex; justify-content: center; gap: 12px; visibility: hidden; }
+.nst-ch-reveal.ended .nst-ch-rfoot { visibility: visible; }
+.nst-ch-rfoot .nst-camp-btn { min-width: 150px; gap: 10px; }
+.nst-ch-reveal.ended .nst-ch-done { min-width: 180px; animation: nst-ch-donepulse 1.8s ease-in-out infinite; }
+@keyframes nst-ch-donepulse {
+  0%, 100% { box-shadow: inset 0 0 0 2px var(--blood), inset 0 0 0 4px #e8c9c066, 0 0 8px #e0384a55, 0 4px 12px #000b; }
+  50% { box-shadow: inset 0 0 0 2px var(--blood), inset 0 0 0 4px #e8c9c0aa, 0 0 22px #e0384acc, 0 4px 12px #000b; }
+}
+
+/* ---------------- Lá đồ ---------------- */
+.nst-ch-card { position: relative; perspective: 700px; min-height: 0; }
+.nst-ch-card.pending { visibility: hidden; }
+.nst-ch-flip {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.42s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.nst-ch-card.flipped .nst-ch-flip { transform: rotateY(180deg); }
+.nst-ch-card.instant .nst-ch-flip { transition: none; }
+.nst-ch-back,
+.nst-ch-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.nst-ch-back {
+  color: #e8c9c099;
+  background:
+    radial-gradient(circle at 50% 50%, #8e0d2066, transparent 60%),
+    repeating-linear-gradient(45deg, #5c0914 0 6px, #4a0710 6px 12px);
+  box-shadow: inset 0 0 0 2px #e8c9c044, inset 0 0 0 5px #0b0d1466, 0 3px 10px #000b;
+}
+.nst-ch-back svg { width: 46%; height: 46%; max-height: 70px; }
+.nst-ch-face {
+  transform: rotateY(180deg);
+  gap: 3px;
+  padding: 6px 6px;
+  text-align: center;
+  background: radial-gradient(circle at 50% 28%, color-mix(in srgb, var(--rar) 26%, #161923), #0b0d14 80%);
+  box-shadow: inset 0 0 0 1.5px var(--rar), 0 3px 10px #000b;
+}
+.nst-ch-face .nst-camp-item { --sz: 46px; }
+.nst-ch-face b {
+  max-width: 100%;
+  font: 800 12.5px/1.25 var(--title);
+  color: var(--paper);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.nst-ch-face small { font: 600 11.5px/1.2 var(--body); }
+.nst-ch-face em { font: 400 11px/1.2 var(--body); font-style: normal; color: var(--silver-dim); }
+.nst-ch-face em.nst-ch-salv { color: var(--gold); font-weight: 600; }
+.nst-ch-face .nst-shine { z-index: 2; }
+.nst-ch-card.hi.flipped .nst-ch-face { animation: nst-ch-glow 1.4s ease-out; box-shadow: inset 0 0 0 2px var(--rar), 0 0 18px var(--rar), 0 3px 10px #000b; }
+@keyframes nst-ch-glow { 0% { box-shadow: inset 0 0 0 2px var(--rar), 0 0 46px var(--rar); } }
+.nst-ch-reveal:not(.ten) .nst-ch-face .nst-camp-item { --sz: 64px; }
+.nst-ch-reveal:not(.ten) .nst-ch-face b { font-size: 14px; }
+
+/* Quầng màu độ hiếm phía sau lá đã lật (Thường không có). */
+.nst-ch-card::before {
+  content: "";
+  position: absolute;
+  inset: -14% -18%;
+  border-radius: 40%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--rar) 60%, transparent), color-mix(in srgb, var(--rar) 18%, transparent) 60%, transparent);
+  opacity: 0;
+  transition: opacity 0.5s ease-out;
+  pointer-events: none;
+}
+.nst-ch-card.flipped:not(.nst-camp-rar-common)::before { opacity: 0.55; }
+.nst-ch-card.hi.flipped::before { opacity: 0.9; animation: nst-ch-halo 2.4s ease-in-out infinite; }
+.nst-ch-card.instant::before { transition: none; }
+@keyframes nst-ch-halo {
+  0%, 100% { scale: 0.96; opacity: 0.7; }
+  50% { scale: 1.06; opacity: 1; }
+}
+
+/* Lá hiếm úp chờ lật: mặt lưng ánh màu độ hiếm, thở chậm (người chơi biết "có hàng"). */
+.nst-ch-card.hint .nst-ch-back { animation: nst-ch-hint 0.9s ease-in-out infinite alternate; }
+@keyframes nst-ch-hint {
+  from { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--rar) 50%, transparent), 0 0 8px color-mix(in srgb, var(--rar) 40%, transparent); }
+  to { box-shadow: inset 0 0 0 2.5px var(--rar), 0 0 20px var(--rar); }
+}
+/* Lá hiếm nạp sáng trước khi lật. */
+.nst-ch-card.charge .nst-ch-back { animation: nst-ch-charge 0.54s ease-in forwards; }
+@keyframes nst-ch-charge {
+  from { box-shadow: inset 0 0 0 2px var(--rar), 0 0 14px var(--rar); filter: brightness(1); }
+  to {
+    box-shadow: inset 0 0 0 2.5px var(--rar), 0 0 26px var(--rar), 0 0 54px color-mix(in srgb, var(--rar) 60%, transparent);
+    filter: brightness(1.7);
+  }
+}
+
+@media (max-height: 400px) {
+  .nst-ch-face .nst-camp-item { --sz: 40px; }
+  .nst-ch-face b { font-size: 12px; }
+  .nst-ch-face small { font-size: 11px; }
+  .nst-ch-cards { gap: 6px; }
+  .nst-ch-reveal { gap: 6px; }
+  .nst-ch-rtitle { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nst-ch-stage *,
+  .nst-ch-reveal.ended .nst-ch-done,
+  .nst-ch-card.hint .nst-ch-back { animation: none !important; }
+}

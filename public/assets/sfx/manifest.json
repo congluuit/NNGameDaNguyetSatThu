@@ -1,0 +1,1017 @@
+{
+  "version": 1,
+  "format": "ogg",
+  "sampleRate": 44100,
+  "channels": 1,
+  "sounds": {
+    "swing_light": {
+      "files": [
+        "swing_light_1.ogg",
+        "swing_light_2.ogg",
+        "swing_light_3.ogg"
+      ],
+      "durations": [
+        0.201,
+        0.19,
+        0.218
+      ],
+      "peakMs": [
+        76,
+        57,
+        71
+      ],
+      "duration": 0.218,
+      "volume": 0.55,
+      "cooldownMs": 40,
+      "pick": "random",
+      "loop": false,
+      "category": "player"
+    },
+    "swing_heavy": {
+      "files": [
+        "swing_heavy_1.ogg",
+        "swing_heavy_2.ogg",
+        "swing_heavy_3.ogg"
+      ],
+      "durations": [
+        0.437,
+        0.469,
+        0.406
+      ],
+      "peakMs": [
+        165,
+        137,
+        157
+      ],
+      "duration": 0.469,
+      "volume": 0.65,
+      "cooldownMs": 60,
+      "pick": "random",
+      "loop": false,
+      "category": "player"
+    },
+    "hit_flesh": {
+      "files": [
+        "hit_flesh_1.ogg",
+        "hit_flesh_2.ogg",
+        "hit_flesh_3.ogg"
+      ],
+      "durations": [
+        0.204,
+        0.224,
+        0.244
+      ],
+      "peakMs": [
+        7,
+        5,
+        7
+      ],
+      "duration": 0.244,
+      "volume": 0.6,
+      "cooldownMs": 45,
+      "pick": "random",
+      "loop": false,
+      "category": "hit"
+    },
+    "hit_armor": {
+      "files": [
+        "hit_armor_1.ogg",
+        "hit_armor_2.ogg",
+        "hit_armor_3.ogg"
+      ],
+      "durations": [
+        0.52,
+        0.469,
+        0.47
+      ],
+      "peakMs": [
+        6,
+        6,
+        6
+      ],
+      "duration": 0.52,
+      "volume": 0.6,
+      "cooldownMs": 45,
+      "pick": "random",
+      "loop": false,
+      "category": "hit"
+    },
+    "hit_crit": {
+      "files": [
+        "hit_crit_1.ogg",
+        "hit_crit_2.ogg",
+        "hit_crit_3.ogg"
+      ],
+      "durations": [
+        0.854,
+        0.854,
+        0.854
+      ],
+      "peakMs": [
+        39,
+        28,
+        11
+      ],
+      "duration": 0.854,
+      "volume": 1.0,
+      "cooldownMs": 80,
+      "pick": "random",
+      "loop": false,
+      "category": "hit"
+    },
+    "dash": {
+      "files": [
+        "dash_1.ogg",
+        "dash_2.ogg",
+        "dash_3.ogg"
+      ],
+      "durations": [
+        0.419,
+        0.395,
+        0.459
+      ],
+      "peakMs": [
+        189,
+        107,
+        195
+      ],
+      "duration": 0.459,
+      "volume": 0.55,
+      "cooldownMs": 80,
+      "pick": "random",
+      "loop": false,
+      "category": "player"
+    },
+    "skill_crescent": {
+      "files": [
+        "skill_crescent_1.ogg",
+        "skill_crescent_2.ogg",
+        "skill_crescent_3.ogg"
+      ],
+      "durations": [
+        1.066,
+        1.086,
+        1.107
+      ],
+      "peakMs": [
+        75,
+        108,
+        124
+      ],
+      "duration": 1.107,
+      "volume": 0.75,
+      "cooldownMs": 120,
+      "pick": "random",
+      "loop": false,
+      "category": "skill"
+    },
+    "skill_blink": {
+      "files": [
+        "skill_blink_1.ogg",
+        "skill_blink_2.ogg",
+        "skill_blink_3.ogg"
+      ],
+      "durations": [
+        0.506,
+        0.463,
+        0.542
+      ],
+      "peakMs": [
+        167,
+        129,
+        203
+      ],
+      "duration": 0.542,
+      "volume": 0.75,
+      "cooldownMs": 100,
+      "pick": "random",
+      "loop": false,
+      "category": "skill"
+    },
+    "skill_whirl": {
+      "files": [
+        "skill_whirl.ogg"
+      ],
+      "durations": [
+        1.5
+      ],
+      "peakMs": [
+        818
+      ],
+      "duration": 1.5,
+      "volume": 0.6,
+      "cooldownMs": 0,
+      "pick": "loop",
+      "loop": true,
+      "category": "skill"
+    },
+    "ult_start": {
+      "files": [
+        "ult_start.ogg"
+      ],
+      "durations": [
+        3.104
+      ],
+      "peakMs": [
+        578
+      ],
+      "duration": 3.104,
+      "volume": 0.95,
+      "cooldownMs": 500,
+      "pick": "random",
+      "loop": false,
+      "category": "ult"
+    },
+    "ult_end": {
+      "files": [
+        "ult_end.ogg"
+      ],
+      "durations": [
+        2.704
+      ],
+      "peakMs": [
+        296
+      ],
+      "duration": 2.704,
+      "volume": 1.0,
+      "cooldownMs": 500,
+      "pick": "random",
+      "loop": false,
+      "category": "ult"
+    },
+    "mark_apply": {
+      "files": [
+        "mark_apply_1.ogg",
+        "mark_apply_2.ogg",
+        "mark_apply_3.ogg"
+      ],
+      "durations": [
+        0.773,
+        0.725,
+        0.742
+      ],
+      "peakMs": [
+        23,
+        20,
+        6
+      ],
+      "duration": 0.773,
+      "volume": 0.6,
+      "cooldownMs": 60,
+      "pick": "random",
+      "loop": false,
+      "category": "skill"
+    },
+    "mark_execute": {
+      "files": [
+        "mark_execute_1.ogg",
+        "mark_execute_2.ogg",
+        "mark_execute_3.ogg"
+      ],
+      "durations": [
+        0.965,
+        0.906,
+        0.94
+      ],
+      "peakMs": [
+        53,
+        46,
+        27
+      ],
+      "duration": 0.965,
+      "volume": 0.9,
+      "cooldownMs": 70,
+      "pick": "random",
+      "loop": false,
+      "category": "skill"
+    },
+    "enemy_hurt": {
+      "files": [
+        "enemy_hurt_1.ogg",
+        "enemy_hurt_2.ogg",
+        "enemy_hurt_3.ogg"
+      ],
+      "durations": [
+        0.333,
+        0.305,
+        0.339
+      ],
+      "peakMs": [
+        31,
+        83,
+        54
+      ],
+      "duration": 0.339,
+      "volume": 0.55,
+      "cooldownMs": 70,
+      "pick": "random",
+      "loop": false,
+      "category": "enemy"
+    },
+    "enemy_die": {
+      "files": [
+        "enemy_die_1.ogg",
+        "enemy_die_2.ogg",
+        "enemy_die_3.ogg"
+      ],
+      "durations": [
+        1.037,
+        1.013,
+        1.154
+      ],
+      "peakMs": [
+        326,
+        307,
+        422
+      ],
+      "duration": 1.154,
+      "volume": 0.65,
+      "cooldownMs": 60,
+      "pick": "random",
+      "loop": false,
+      "category": "enemy"
+    },
+    "enemy_roar": {
+      "files": [
+        "enemy_roar_1.ogg",
+        "enemy_roar_2.ogg",
+        "enemy_roar_3.ogg"
+      ],
+      "durations": [
+        1.424,
+        1.359,
+        1.454
+      ],
+      "peakMs": [
+        189,
+        346,
+        276
+      ],
+      "duration": 1.454,
+      "volume": 0.75,
+      "cooldownMs": 1500,
+      "pick": "random",
+      "loop": false,
+      "category": "enemy"
+    },
+    "enemy_shoot": {
+      "files": [
+        "enemy_shoot_1.ogg",
+        "enemy_shoot_2.ogg",
+        "enemy_shoot_3.ogg"
+      ],
+      "durations": [
+        0.42,
+        0.417,
+        0.417
+      ],
+      "peakMs": [
+        12,
+        6,
+        12
+      ],
+      "duration": 0.42,
+      "volume": 0.55,
+      "cooldownMs": 70,
+      "pick": "random",
+      "loop": false,
+      "category": "enemy"
+    },
+    "telegraph_warn": {
+      "files": [
+        "telegraph_warn.ogg"
+      ],
+      "durations": [
+        0.905
+      ],
+      "peakMs": [
+        536
+      ],
+      "duration": 0.905,
+      "volume": 0.7,
+      "cooldownMs": 250,
+      "pick": "random",
+      "loop": false,
+      "category": "enemy"
+    },
+    "player_hurt": {
+      "files": [
+        "player_hurt_1.ogg",
+        "player_hurt_2.ogg",
+        "player_hurt_3.ogg"
+      ],
+      "durations": [
+        0.324,
+        0.324,
+        0.324
+      ],
+      "peakMs": [
+        19,
+        57,
+        29
+      ],
+      "duration": 0.324,
+      "volume": 0.75,
+      "cooldownMs": 150,
+      "pick": "random",
+      "loop": false,
+      "category": "player"
+    },
+    "player_die": {
+      "files": [
+        "player_die_1.ogg",
+        "player_die_2.ogg",
+        "player_die_3.ogg"
+      ],
+      "durations": [
+        2.404,
+        2.404,
+        2.404
+      ],
+      "peakMs": [
+        91,
+        83,
+        42
+      ],
+      "duration": 2.404,
+      "volume": 0.9,
+      "cooldownMs": 1000,
+      "pick": "random",
+      "loop": false,
+      "category": "player"
+    },
+    "pickup": {
+      "files": [
+        "pickup_1.ogg",
+        "pickup_2.ogg",
+        "pickup_3.ogg"
+      ],
+      "durations": [
+        0.466,
+        0.504,
+        0.464
+      ],
+      "peakMs": [
+        61,
+        63,
+        62
+      ],
+      "duration": 0.504,
+      "volume": 0.5,
+      "cooldownMs": 40,
+      "pick": "random",
+      "loop": false,
+      "category": "ui"
+    },
+    "ui_click": {
+      "files": [
+        "ui_click_1.ogg",
+        "ui_click_2.ogg",
+        "ui_click_3.ogg"
+      ],
+      "durations": [
+        0.074,
+        0.074,
+        0.074
+      ],
+      "peakMs": [
+        4,
+        5,
+        4
+      ],
+      "duration": 0.074,
+      "volume": 0.45,
+      "cooldownMs": 30,
+      "pick": "random",
+      "loop": false,
+      "category": "ui"
+    },
+    "ui_confirm": {
+      "files": [
+        "ui_confirm_1.ogg",
+        "ui_confirm_2.ogg",
+        "ui_confirm_3.ogg"
+      ],
+      "durations": [
+        0.457,
+        0.479,
+        0.48
+      ],
+      "peakMs": [
+        68,
+        67,
+        67
+      ],
+      "duration": 0.48,
+      "volume": 0.5,
+      "cooldownMs": 60,
+      "pick": "random",
+      "loop": false,
+      "category": "ui"
+    },
+    "ui_back": {
+      "files": [
+        "ui_back_1.ogg",
+        "ui_back_2.ogg",
+        "ui_back_3.ogg"
+      ],
+      "durations": [
+        0.369,
+        0.373,
+        0.349
+      ],
+      "peakMs": [
+        6,
+        6,
+        5
+      ],
+      "duration": 0.373,
+      "volume": 0.45,
+      "cooldownMs": 60,
+      "pick": "random",
+      "loop": false,
+      "category": "ui"
+    },
+    "door_open": {
+      "files": [
+        "door_open_1.ogg",
+        "door_open_2.ogg",
+        "door_open_3.ogg"
+      ],
+      "durations": [
+        1.206,
+        1.346,
+        1.308
+      ],
+      "peakMs": [
+        580,
+        447,
+        631
+      ],
+      "duration": 1.346,
+      "volume": 0.7,
+      "cooldownMs": 300,
+      "pick": "random",
+      "loop": false,
+      "category": "world"
+    },
+    "reward_pick": {
+      "files": [
+        "reward_pick_1.ogg",
+        "reward_pick_2.ogg",
+        "reward_pick_3.ogg"
+      ],
+      "durations": [
+        1.354,
+        1.354,
+        1.354
+      ],
+      "peakMs": [
+        260,
+        250,
+        68
+      ],
+      "duration": 1.354,
+      "volume": 0.7,
+      "cooldownMs": 300,
+      "pick": "random",
+      "loop": false,
+      "category": "ui"
+    },
+    "combo_tier_up": {
+      "files": [
+        "combo_tier_up_1.ogg",
+        "combo_tier_up_2.ogg",
+        "combo_tier_up_3.ogg"
+      ],
+      "durations": [
+        0.804,
+        1.004,
+        1.254
+      ],
+      "peakMs": [
+        173,
+        224,
+        261
+      ],
+      "duration": 1.254,
+      "volume": 0.7,
+      "cooldownMs": 200,
+      "pick": "index",
+      "loop": false,
+      "category": "ui"
+    },
+    "run_victory": {
+      "files": [
+        "run_victory.ogg"
+      ],
+      "durations": [
+        3.104
+      ],
+      "peakMs": [
+        743
+      ],
+      "duration": 3.104,
+      "volume": 0.8,
+      "cooldownMs": 2000,
+      "pick": "random",
+      "loop": false,
+      "category": "ui"
+    },
+    "run_defeat": {
+      "files": [
+        "run_defeat.ogg"
+      ],
+      "durations": [
+        3.304
+      ],
+      "peakMs": [
+        303
+      ],
+      "duration": 3.304,
+      "volume": 0.8,
+      "cooldownMs": 2000,
+      "pick": "random",
+      "loop": false,
+      "category": "ui"
+    },
+    "boss_phase": {
+      "files": [
+        "boss_phase_1.ogg",
+        "boss_phase_2.ogg"
+      ],
+      "durations": [
+        2.184,
+        2.086
+      ],
+      "peakMs": [
+        89,
+        147
+      ],
+      "duration": 2.184,
+      "volume": 0.95,
+      "cooldownMs": 1500,
+      "pick": "random",
+      "loop": false,
+      "category": "enemy"
+    },
+    "room_clear": {
+      "files": [
+        "room_clear_1.ogg",
+        "room_clear_2.ogg"
+      ],
+      "durations": [
+        1.685,
+        1.733
+      ],
+      "peakMs": [
+        216,
+        256
+      ],
+      "duration": 1.733,
+      "volume": 0.6,
+      "cooldownMs": 800,
+      "pick": "random",
+      "loop": false,
+      "category": "ui"
+    },
+    "chest_open": {
+      "files": [
+        "chest_open_1.ogg",
+        "chest_open_2.ogg"
+      ],
+      "durations": [
+        1.275,
+        1.266
+      ],
+      "peakMs": [
+        3,
+        4
+      ],
+      "duration": 1.275,
+      "volume": 0.85,
+      "cooldownMs": 300,
+      "pick": "random",
+      "loop": false,
+      "category": "ui"
+    },
+    "chest_rare": {
+      "files": [
+        "chest_rare.ogg"
+      ],
+      "durations": [
+        2.754
+      ],
+      "peakMs": [
+        825
+      ],
+      "duration": 2.754,
+      "volume": 0.8,
+      "cooldownMs": 500,
+      "pick": "random",
+      "loop": false,
+      "category": "ui"
+    },
+    "memory_unlock": {
+      "files": [
+        "memory_unlock_1.ogg",
+        "memory_unlock_2.ogg"
+      ],
+      "durations": [
+        2.554,
+        2.554
+      ],
+      "peakMs": [
+        327,
+        547
+      ],
+      "duration": 2.554,
+      "volume": 0.65,
+      "cooldownMs": 600,
+      "pick": "random",
+      "loop": false,
+      "category": "ui"
+    },
+    "page_turn": {
+      "files": [
+        "page_turn_1.ogg",
+        "page_turn_2.ogg",
+        "page_turn_3.ogg"
+      ],
+      "durations": [
+        0.497,
+        0.436,
+        0.551
+      ],
+      "peakMs": [
+        243,
+        145,
+        243
+      ],
+      "duration": 0.551,
+      "volume": 0.5,
+      "cooldownMs": 120,
+      "pick": "random",
+      "loop": false,
+      "category": "ui"
+    },
+    "explode": {
+      "files": [
+        "explode_1.ogg",
+        "explode_2.ogg",
+        "explode_3.ogg"
+      ],
+      "durations": [
+        1.073,
+        1.107,
+        1.041
+      ],
+      "peakMs": [
+        31,
+        138,
+        52
+      ],
+      "duration": 1.107,
+      "volume": 0.75,
+      "cooldownMs": 90,
+      "pick": "random",
+      "loop": false,
+      "category": "world"
+    },
+    "crystal_rise": {
+      "files": [
+        "crystal_rise_1.ogg",
+        "crystal_rise_2.ogg",
+        "crystal_rise_3.ogg"
+      ],
+      "durations": [
+        1.1,
+        1.074,
+        1.093
+      ],
+      "peakMs": [
+        134,
+        132,
+        133
+      ],
+      "duration": 1.1,
+      "volume": 0.65,
+      "cooldownMs": 90,
+      "pick": "random",
+      "loop": false,
+      "category": "world"
+    },
+    "water_column": {
+      "files": [
+        "water_column_1.ogg",
+        "water_column_2.ogg",
+        "water_column_3.ogg"
+      ],
+      "durations": [
+        1.314,
+        1.332,
+        1.372
+      ],
+      "peakMs": [
+        361,
+        442,
+        363
+      ],
+      "duration": 1.372,
+      "volume": 0.7,
+      "cooldownMs": 90,
+      "pick": "random",
+      "loop": false,
+      "category": "world"
+    },
+    "shield_block": {
+      "files": [
+        "shield_block_1.ogg",
+        "shield_block_2.ogg",
+        "shield_block_3.ogg"
+      ],
+      "durations": [
+        0.514,
+        0.514,
+        0.514
+      ],
+      "peakMs": [
+        17,
+        4,
+        4
+      ],
+      "duration": 0.514,
+      "volume": 0.65,
+      "cooldownMs": 60,
+      "pick": "random",
+      "loop": false,
+      "category": "hit"
+    },
+    "harpoon_throw": {
+      "files": [
+        "harpoon_throw_1.ogg",
+        "harpoon_throw_2.ogg",
+        "harpoon_throw_3.ogg"
+      ],
+      "durations": [
+        0.45,
+        0.456,
+        0.457
+      ],
+      "peakMs": [
+        148,
+        8,
+        150
+      ],
+      "duration": 0.457,
+      "volume": 0.6,
+      "cooldownMs": 80,
+      "pick": "random",
+      "loop": false,
+      "category": "enemy"
+    },
+    "knife_throw": {
+      "files": [
+        "knife_throw_1.ogg",
+        "knife_throw_2.ogg",
+        "knife_throw_3.ogg"
+      ],
+      "durations": [
+        0.337,
+        0.325,
+        0.333
+      ],
+      "peakMs": [
+        59,
+        116,
+        78
+      ],
+      "duration": 0.337,
+      "volume": 0.55,
+      "cooldownMs": 50,
+      "pick": "random",
+      "loop": false,
+      "category": "enemy"
+    },
+    "cut_in": {
+      "files": [
+        "cut_in_1.ogg",
+        "cut_in_2.ogg"
+      ],
+      "durations": [
+        2.304,
+        1.379
+      ],
+      "peakMs": [
+        532,
+        391
+      ],
+      "duration": 2.304,
+      "volume": 0.9,
+      "cooldownMs": 1200,
+      "pick": "index",
+      "loop": false,
+      "category": "ui"
+    },
+    "ui_stamp": {
+      "files": [
+        "ui_stamp.ogg"
+      ],
+      "durations": [
+        0.744
+      ],
+      "peakMs": [
+        25
+      ],
+      "duration": 0.744,
+      "volume": 0.85,
+      "cooldownMs": 800,
+      "pick": "random",
+      "loop": false,
+      "category": "ui"
+    },
+    "ui_star": {
+      "files": [
+        "ui_star_1.ogg",
+        "ui_star_2.ogg",
+        "ui_star_3.ogg"
+      ],
+      "durations": [
+        1.154,
+        1.154,
+        1.154
+      ],
+      "peakMs": [
+        71,
+        4,
+        7
+      ],
+      "duration": 1.154,
+      "volume": 0.6,
+      "cooldownMs": 120,
+      "pick": "index",
+      "loop": false,
+      "category": "ui"
+    },
+    "reveal_hi": {
+      "files": [
+        "reveal_hi_1.ogg",
+        "reveal_hi_2.ogg"
+      ],
+      "durations": [
+        1.641,
+        2.354
+      ],
+      "peakMs": [
+        331,
+        353
+      ],
+      "duration": 2.354,
+      "volume": 0.8,
+      "cooldownMs": 250,
+      "pick": "index",
+      "loop": false,
+      "category": "ui"
+    },
+    "ui_upgrade": {
+      "files": [
+        "ui_upgrade_1.ogg",
+        "ui_upgrade_2.ogg",
+        "ui_upgrade_3.ogg"
+      ],
+      "durations": [
+        0.463,
+        0.479,
+        0.467
+      ],
+      "peakMs": [
+        4,
+        4,
+        3
+      ],
+      "duration": 0.479,
+      "volume": 0.55,
+      "cooldownMs": 60,
+      "pick": "random",
+      "loop": false,
+      "category": "ui"
+    },
+    "ui_upgrade_max": {
+      "files": [
+        "ui_upgrade_max.ogg"
+      ],
+      "durations": [
+        1.954
+      ],
+      "peakMs": [
+        185
+      ],
+      "duration": 1.954,
+      "volume": 0.8,
+      "cooldownMs": 1000,
+      "pick": "random",
+      "loop": false,
+      "category": "ui"
+    }
+  }
+}

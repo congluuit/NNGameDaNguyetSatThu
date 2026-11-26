@@ -1,0 +1,706 @@
+{
+  "version": 1,
+  "archetypes": {
+    "swarm": {
+      "file": "swarm.glb",
+      "scale": 0.508,
+      "yawOffsetDeg": 0,
+      "height": 1.1,
+      "strikeAt": 0.46,
+      "clips": {
+        "idle": "Idle",
+        "move": "Running_A",
+        "windup": "1H_Melee_Attack_Slice_Diagonal",
+        "strike": "1H_Melee_Attack_Slice_Diagonal",
+        "stagger": "Hit_A",
+        "death": "Death_C_Skeletons",
+        "spawn": "Spawn_Ground_Skeletons"
+      }
+    },
+    "shooter": {
+      "file": "shooter.glb",
+      "scale": 0.646,
+      "yawOffsetDeg": 0,
+      "height": 1.7,
+      "strikeAt": 0.28,
+      "clips": {
+        "idle": "Idle",
+        "move": "Walking_A",
+        "windup": "Spellcast_Shoot",
+        "strike": "Spellcast_Shoot",
+        "stagger": "Hit_A",
+        "death": "Death_C_Skeletons",
+        "spawn": "Spawn_Ground_Skeletons"
+      }
+    },
+    "charger": {
+      "file": "charger.glb",
+      "scale": 0.737,
+      "yawOffsetDeg": 0,
+      "height": 1.7,
+      "strikeAt": 0.57,
+      "clips": {
+        "idle": "Idle",
+        "move": "Running_A",
+        "windup": "1H_Melee_Attack_Jump_Chop",
+        "strike": "1H_Melee_Attack_Jump_Chop",
+        "stagger": "Hit_A",
+        "death": "Death_C_Skeletons",
+        "spawn": "Spawn_Ground_Skeletons"
+      }
+    },
+    "elite": {
+      "file": "elite.glb",
+      "scale": 0.926,
+      "yawOffsetDeg": 0,
+      "height": 2.4,
+      "strikeAt": 0.57,
+      "clips": {
+        "idle": "Idle",
+        "move": "Walking_A",
+        "windup": "1H_Melee_Attack_Chop",
+        "strike": "1H_Melee_Attack_Chop",
+        "stagger": "Hit_A",
+        "death": "Death_C_Skeletons",
+        "spawn": "Spawn_Ground_Skeletons"
+      }
+    },
+    "boss": {
+      "file": "boss.glb",
+      "scale": 1.255,
+      "yawOffsetDeg": 0,
+      "height": 6,
+      "strikeAt": 0.48,
+      "clips": {
+        "idle": "Idle",
+        "move": "Run",
+        "windup": "Attack_1",
+        "strike": "Attack_1",
+        "stagger": "Hit",
+        "death": "Death1",
+        "spawn": "Taunt"
+      },
+      "attackClips": {
+        "sweep": {
+          "windup": "Attack_1",
+          "strike": "Attack_1",
+          "recover": "Attack_1",
+          "strikeAt": 0.48
+        },
+        "rootLine": {
+          "windup": "Attack2",
+          "strike": "Attack2",
+          "recover": "Attack2",
+          "strikeAt": 0.56
+        },
+        "slamRain": {
+          "windup": "Attack3",
+          "strike": "Attack3",
+          "recover": "Attack3",
+          "strikeAt": 0.67
+        },
+        "summon": {
+          "windup": "Taunt",
+          "strike": "Taunt",
+          "recover": "Taunt",
+          "strikeAt": 0.2
+        },
+        "roar": {
+          "windup": "Taunt",
+          "strike": "Taunt",
+          "recover": "Taunt",
+          "strikeAt": 0.2
+        },
+        "thornRing": {
+          "windup": "Attack3",
+          "strike": "Attack3",
+          "recover": "Attack3",
+          "strikeAt": 0.67
+        },
+        "charge": {
+          "windup": "Taunt",
+          "strike": "Run",
+          "recover": "Idle",
+          "strikeAt": 0.5
+        }
+      }
+    },
+    "spore": {
+      "file": "spore.glb",
+      "scale": 0.302,
+      "yawOffsetDeg": 0,
+      "height": 1,
+      "strikeAt": 0.94,
+      "strikeAtUnit": "fraction",
+      "clips": {
+        "idle": "Idle",
+        "move": "Walk",
+        "windup": "Dance",
+        "strike": "Dance",
+        "stagger": "HitRecieve",
+        "death": "Death",
+        "spawn": "Jump"
+      },
+      "tone": {
+        "mul": [
+          0.9,
+          1,
+          0.72
+        ],
+        "emissive": [
+          0.04,
+          0.08,
+          0
+        ]
+      }
+    },
+    "crawler": {
+      "file": "crawler.glb",
+      "scale": 0.466,
+      "yawOffsetDeg": 0,
+      "height": 0.9,
+      "strikeAt": 0.56,
+      "strikeAtUnit": "fraction",
+      "clips": {
+        "idle": "Spider_Idle",
+        "move": "Spider_Walk",
+        "windup": "Spider_Attack",
+        "strike": "Spider_Attack",
+        "stagger": "Spider_Hit",
+        "death": "Spider_Death",
+        "spawn": "Spider_Jump"
+      },
+      "tone": {
+        "mul": [
+          0.7,
+          1,
+          1.1
+        ],
+        "emissive": [
+          0.01,
+          0.09,
+          0.11
+        ]
+      }
+    },
+    "shardling": {
+      "file": "shardling.glb",
+      "scale": 0.458,
+      "yawOffsetDeg": 0,
+      "height": 1.4,
+      "strikeAt": 0.25,
+      "strikeAtUnit": "fraction",
+      "clips": {
+        "idle": "Flying_Idle",
+        "move": "Fast_Flying",
+        "windup": "Punch",
+        "strike": "Punch",
+        "stagger": "HitReact",
+        "death": "Death",
+        "spawn": "Yes"
+      },
+      "tone": {
+        "mul": [
+          0.85,
+          1.2,
+          1.3
+        ],
+        "emissive": [
+          0.04,
+          0.14,
+          0.17
+        ]
+      }
+    },
+    "leaper": {
+      "file": "leaper.glb",
+      "scale": 0.467,
+      "yawOffsetDeg": 0,
+      "height": 1.25,
+      "strikeAt": 0.3,
+      "strikeAtUnit": "fraction",
+      "clips": {
+        "idle": "Idle",
+        "move": "Gallop",
+        "windup": "Gallop_Jump",
+        "strike": "Gallop_Jump",
+        "stagger": "Idle_HitReact_Left",
+        "death": "Death",
+        "spawn": "Jump_ToIdle"
+      },
+      "tone": {
+        "mul": [
+          0.62,
+          0.86,
+          0.95
+        ],
+        "emissive": [
+          0,
+          0.03,
+          0.05
+        ]
+      }
+    },
+    "golem": {
+      "file": "golem.glb",
+      "scale": 0.669,
+      "yawOffsetDeg": 0,
+      "height": 2.6,
+      "strikeAt": 0.43,
+      "strikeAtUnit": "fraction",
+      "clips": {
+        "idle": "Idle",
+        "move": "Walk",
+        "windup": "Attack",
+        "strike": "Attack",
+        "stagger": "HitRecieve",
+        "death": "Death",
+        "spawn": "Rise"
+      },
+      "attackClips": {
+        "slam": {
+          "windup": "Attack",
+          "strike": "Attack",
+          "recover": "Attack",
+          "strikeAt": 0.43
+        },
+        "sweep": {
+          "windup": "Attack",
+          "strike": "Attack",
+          "recover": "Attack",
+          "strikeAt": 0.43
+        }
+      },
+      "tone": {
+        "mul": [
+          0.6,
+          0.84,
+          0.95
+        ],
+        "emissive": [
+          0,
+          0.05,
+          0.07
+        ]
+      }
+    },
+    "geomancer": {
+      "file": "geomancer.glb",
+      "scale": 0.644,
+      "yawOffsetDeg": 0,
+      "height": 1.75,
+      "strikeAt": 0.26,
+      "strikeAtUnit": "fraction",
+      "clips": {
+        "idle": "Idle",
+        "move": "Walking_A",
+        "windup": "Spellcast_Raise",
+        "strike": "Spellcast_Raise",
+        "stagger": "Hit_A",
+        "death": "Death_A",
+        "spawn": "Jump_Land"
+      },
+      "tone": {
+        "mul": [
+          0.55,
+          0.78,
+          0.86
+        ],
+        "emissive": [
+          0,
+          0.04,
+          0.05
+        ]
+      }
+    },
+    "elite2": {
+      "file": "elite2.glb",
+      "scale": 0.993,
+      "yawOffsetDeg": 0,
+      "height": 2.45,
+      "strikeAt": 0.28,
+      "strikeAtUnit": "fraction",
+      "clips": {
+        "idle": "Idle",
+        "move": "Walking_A",
+        "windup": "1H_Melee_Attack_Slice_Horizontal",
+        "strike": "1H_Melee_Attack_Slice_Horizontal",
+        "stagger": "Hit_A",
+        "death": "Death_A",
+        "spawn": "Jump_Land"
+      },
+      "attackClips": {
+        "sweep": {
+          "windup": "1H_Melee_Attack_Slice_Horizontal",
+          "strike": "1H_Melee_Attack_Slice_Horizontal",
+          "recover": "1H_Melee_Attack_Slice_Horizontal",
+          "strikeAt": 0.28
+        },
+        "shardFan": {
+          "windup": "1H_Melee_Attack_Slice_Diagonal",
+          "strike": "1H_Melee_Attack_Slice_Diagonal",
+          "recover": "1H_Melee_Attack_Slice_Diagonal",
+          "strikeAt": 0.46
+        },
+        "leapSlam": {
+          "windup": "Jump_Full_Short",
+          "strike": "Jump_Full_Short",
+          "recover": "Jump_Full_Short",
+          "strikeAt": 0.43
+        }
+      },
+      "tone": {
+        "mul": [
+          0.6,
+          0.86,
+          0.95
+        ],
+        "emissive": [
+          0,
+          0.06,
+          0.07
+        ]
+      }
+    },
+    "boss2": {
+      "file": "boss2.glb",
+      "scale": 1.184,
+      "yawOffsetDeg": 0,
+      "height": 2.65,
+      "strikeAt": 0.5,
+      "strikeAtUnit": "fraction",
+      "clips": {
+        "idle": "Idle",
+        "move": "Running_A",
+        "windup": "Dualwield_Melee_Attack_Chop",
+        "strike": "Dualwield_Melee_Attack_Chop",
+        "stagger": "Hit_B",
+        "death": "Death_B",
+        "spawn": "Jump_Land"
+      },
+      "attackClips": {
+        "slash": {
+          "windup": "Dualwield_Melee_Attack_Slice",
+          "strike": "Dualwield_Melee_Attack_Slice",
+          "recover": "Dualwield_Melee_Attack_Slice",
+          "strikeAt": 0.57
+        },
+        "shadowStep": {
+          "windup": "Dodge_Forward",
+          "strike": "Dodge_Forward",
+          "recover": "Dodge_Forward",
+          "strikeAt": 0.25
+        },
+        "knifeFan": {
+          "windup": "Throw",
+          "strike": "Throw",
+          "recover": "Throw",
+          "strikeAt": 0.56
+        },
+        "dashStrike": {
+          "windup": "Dualwield_Melee_Attack_Stab",
+          "strike": "Dualwield_Melee_Attack_Stab",
+          "recover": "Dualwield_Melee_Attack_Stab",
+          "strikeAt": 0.27
+        },
+        "shadowRain": {
+          "windup": "Spellcast_Raise",
+          "strike": "Spellcast_Raise",
+          "recover": "Spellcast_Raise",
+          "strikeAt": 0.26
+        },
+        "summon": {
+          "windup": "Spellcast_Long",
+          "strike": "Spellcast_Long",
+          "recover": "Spellcast_Long",
+          "strikeAt": 0.95
+        },
+        "roar": {
+          "windup": "Cheer",
+          "strike": "Cheer",
+          "recover": "Cheer",
+          "strikeAt": 0.98
+        }
+      },
+      "tone": {
+        "mul": [
+          0.66,
+          0.6,
+          0.86
+        ],
+        "emissive": [
+          0.13,
+          0.02,
+          0.16
+        ]
+      }
+    },
+    "drowned": {
+      "file": "drowned.glb",
+      "scale": 1.34,
+      "yawOffsetDeg": 0,
+      "height": 1.6,
+      "strikeAt": 0.44,
+      "strikeAtUnit": "fraction",
+      "clips": {
+        "idle": "Idle",
+        "move": "Walk",
+        "windup": "Punch",
+        "strike": "Punch",
+        "stagger": "HitReact",
+        "death": "Death",
+        "spawn": "Rise"
+      },
+      "tone": {
+        "mul": [
+          0.6,
+          0.74,
+          0.62
+        ],
+        "emissive": [
+          0.01,
+          0.03,
+          0.02
+        ]
+      }
+    },
+    "harpooner": {
+      "file": "harpooner.glb",
+      "scale": 0.828,
+      "yawOffsetDeg": 0,
+      "height": 1.8,
+      "strikeAt": 0.56,
+      "strikeAtUnit": "fraction",
+      "clips": {
+        "idle": "Idle",
+        "move": "Walking_A",
+        "windup": "Throw",
+        "strike": "Throw",
+        "stagger": "Hit_A",
+        "death": "Death_A",
+        "spawn": "Jump_Land"
+      },
+      "tone": {
+        "mul": [
+          0.58,
+          0.72,
+          0.66
+        ],
+        "emissive": [
+          0.01,
+          0.03,
+          0.03
+        ]
+      }
+    },
+    "shieldGuard": {
+      "file": "shieldGuard.glb",
+      "scale": 0.714,
+      "yawOffsetDeg": 0,
+      "height": 1.85,
+      "strikeAt": 0.43,
+      "strikeAtUnit": "fraction",
+      "clips": {
+        "idle": "Blocking",
+        "move": "Walking_B",
+        "windup": "Block_Attack",
+        "strike": "Block_Attack",
+        "stagger": "Hit_A",
+        "death": "Death_C_Skeletons",
+        "spawn": "Spawn_Ground_Skeletons"
+      },
+      "tone": {
+        "mul": [
+          0.55,
+          0.7,
+          0.55
+        ],
+        "emissive": [
+          0.01,
+          0.04,
+          0.02
+        ]
+      }
+    },
+    "bloater": {
+      "file": "bloater.glb",
+      "scale": 0.72,
+      "yawOffsetDeg": 0,
+      "height": 1.9,
+      "strikeAt": 0.6,
+      "strikeAtUnit": "fraction",
+      "clips": {
+        "idle": "Idle",
+        "move": "Walk",
+        "windup": "Duck",
+        "strike": "Duck",
+        "stagger": "HitReact",
+        "death": "Death",
+        "spawn": "Jump_Land"
+      },
+      "tone": {
+        "mul": [
+          0.68,
+          0.76,
+          0.5
+        ],
+        "emissive": [
+          0.05,
+          0.05,
+          0
+        ]
+      }
+    },
+    "tidecaller": {
+      "file": "tidecaller.glb",
+      "scale": 0.548,
+      "yawOffsetDeg": 0,
+      "height": 1.5,
+      "strikeAt": 0.5,
+      "strikeAtUnit": "fraction",
+      "clips": {
+        "idle": "Idle",
+        "move": "Walk",
+        "windup": "Jump",
+        "strike": "Jump",
+        "stagger": "HitRecieve",
+        "death": "Death",
+        "spawn": "Yes"
+      },
+      "tone": {
+        "mul": [
+          0.62,
+          0.8,
+          0.82
+        ],
+        "emissive": [
+          0,
+          0.04,
+          0.06
+        ]
+      }
+    },
+    "elite3": {
+      "file": "elite3.glb",
+      "scale": 1.126,
+      "yawOffsetDeg": 0,
+      "height": 2.7,
+      "strikeAt": 0.27,
+      "strikeAtUnit": "fraction",
+      "clips": {
+        "idle": "Idle",
+        "move": "Walking_A",
+        "windup": "1H_Melee_Attack_Stab",
+        "strike": "1H_Melee_Attack_Stab",
+        "stagger": "Hit_A",
+        "death": "Death_A",
+        "spawn": "Jump_Land"
+      },
+      "attackClips": {
+        "sweep": {
+          "windup": "1H_Melee_Attack_Slice_Horizontal",
+          "strike": "1H_Melee_Attack_Slice_Horizontal",
+          "recover": "1H_Melee_Attack_Slice_Horizontal",
+          "strikeAt": 0.28
+        },
+        "thrust": {
+          "windup": "1H_Melee_Attack_Stab",
+          "strike": "1H_Melee_Attack_Stab",
+          "recover": "1H_Melee_Attack_Stab",
+          "strikeAt": 0.27
+        },
+        "tideSlam": {
+          "windup": "1H_Melee_Attack_Chop",
+          "strike": "1H_Melee_Attack_Chop",
+          "recover": "1H_Melee_Attack_Chop",
+          "strikeAt": 0.57
+        }
+      },
+      "tone": {
+        "mul": [
+          0.58,
+          0.7,
+          0.6
+        ],
+        "emissive": [
+          0.01,
+          0.04,
+          0.03
+        ]
+      }
+    },
+    "boss3": {
+      "file": "boss3.glb",
+      "scale": 2.026,
+      "yawOffsetDeg": 0,
+      "height": 5,
+      "strikeAt": 0.39,
+      "strikeAtUnit": "fraction",
+      "clips": {
+        "idle": "2H_Melee_Idle",
+        "move": "Walking_C",
+        "windup": "2H_Melee_Attack_Slice",
+        "strike": "2H_Melee_Attack_Slice",
+        "stagger": "Hit_B",
+        "death": "Death_B",
+        "spawn": "Jump_Land"
+      },
+      "attackClips": {
+        "sweep": {
+          "windup": "2H_Melee_Attack_Slice",
+          "strike": "2H_Melee_Attack_Slice",
+          "recover": "2H_Melee_Attack_Slice",
+          "strikeAt": 0.39
+        },
+        "tideLine": {
+          "windup": "2H_Melee_Attack_Chop",
+          "strike": "2H_Melee_Attack_Chop",
+          "recover": "2H_Melee_Attack_Chop",
+          "strikeAt": 0.53
+        },
+        "quakeRain": {
+          "windup": "2H_Melee_Attack_Spin",
+          "strike": "2H_Melee_Attack_Spin",
+          "recover": "2H_Melee_Attack_Spin",
+          "strikeAt": 0.57
+        },
+        "bellRing": {
+          "windup": "Spellcast_Raise",
+          "strike": "Spellcast_Raise",
+          "recover": "Spellcast_Raise",
+          "strikeAt": 0.26
+        },
+        "charge": {
+          "windup": "Cheer",
+          "strike": "Running_B",
+          "recover": "2H_Melee_Idle",
+          "strikeAt": 0.5
+        },
+        "summon": {
+          "windup": "Spellcast_Long",
+          "strike": "Spellcast_Long",
+          "recover": "Spellcast_Long",
+          "strikeAt": 0.89
+        },
+        "roar": {
+          "windup": "Cheer",
+          "strike": "Cheer",
+          "recover": "Cheer",
+          "strikeAt": 0.98
+        }
+      },
+      "tone": {
+        "mul": [
+          0.5,
+          0.6,
+          0.55
+        ],
+        "emissive": [
+          0.02,
+          0.05,
+          0.05
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,508 @@
+/*
+ * HUD lượt chơi Phase 2: chỉ báo phòng, giới thiệu stage, chuyển phòng, mũi tên cửa, thanh boss,
+ * bảng phần thưởng, danh sách đã nhặt, màn kết quả. Cùng bản sắc mực tàu, ấn triện đỏ, bạc.
+ * Biến màu (--crimson, --silver...) khai báo ở .nst-hud trong hud.css.
+ */
+.nst-hud {
+  --cat-variant: #e08a3a;
+  --cat-orb: #52a6ea;
+  --cat-stat: #6dbb73;
+  --amber: #e9b65a;
+}
+.cat-variant { --cat: var(--cat-variant); }
+.cat-orb { --cat: var(--cat-orb); }
+.cat-stat { --cat: var(--cat-stat); }
+
+.nst-banner.elite .nst-banner-title { color: var(--amber); }
+
+/* ---------------- Chỉ báo phòng (viên thuốc góc trên phải) ---------------- */
+.nst-room {
+  position: absolute;
+  top: 8px;
+  right: 42px;
+  height: 26px;
+  padding: 0 11px 0 9px;
+  box-sizing: border-box;
+  display: none;
+  align-items: center;
+  gap: 7px;
+  border-radius: 999px;
+  background: #0b0d14b8;
+  border: 1px solid #c9ccd355;
+  box-shadow: 0 2px 6px #0008;
+  font: 700 13px var(--title);
+  color: var(--silver);
+  white-space: nowrap;
+}
+.nst-room.on { display: flex; }
+.nst-room b { font: 800 14px var(--num); color: var(--paper); }
+.nst-room-mark { display: none; width: 14px; height: 14px; }
+.nst-room-mark svg { width: 100%; height: 100%; display: block; }
+.nst-room.elite { border-color: #e9b65aaa; }
+.nst-room.elite .nst-room-mark { display: block; color: var(--amber); }
+.nst-room.boss { border-color: #e0384acc; box-shadow: 0 0 10px #b3122a66, 0 2px 6px #0008; }
+.nst-room.boss .nst-room-mark { display: block; color: var(--crimson-hi); }
+.nst-room-dots { display: flex; gap: 4px; }
+.nst-room-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2a2e3c;
+  box-shadow: inset 0 0 0 1px #7d808a;
+}
+.nst-room-dots i.on { background: var(--crimson-hi); box-shadow: 0 0 5px #e0384aaa; }
+.nst-room.pulse { animation: nst-room-pulse 0.6s ease-out; }
+@keyframes nst-room-pulse {
+  0% { transform: scale(1.18); filter: brightness(1.8); }
+  100% { transform: none; filter: none; }
+}
+
+/* ---------------- Giới thiệu stage ---------------- */
+/* Sát mép trên, ngay dưới hàng khung máu: không che nhân vật và quái giữa sân. Rộng để mỗi trait gọn một, hai dòng. */
+.nst-intro {
+  position: absolute;
+  left: 50%;
+  top: 56px;
+  transform: translateX(-50%);
+  width: min(540px, 70vw);
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  padding: 6px 18px 10px;
+  background: radial-gradient(ellipse at center, #0b0d14b8 35%, #0b0d1400 72%);
+}
+.nst-intro-kicker { color: var(--crimson-hi); text-shadow: 0 1px 2px #000; }
+.nst-intro-name {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--paper);
+  text-shadow: 0 2px 0 #000, 0 0 16px #000;
+  margin: 0 0 6px;
+}
+.nst-intro-traits { display: grid; gap: 5px; }
+.nst-intro-trait { font-size: 12px; line-height: 1.35; color: var(--silver); text-shadow: 0 1px 2px #000; }
+.nst-intro-trait b {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: var(--crimson);
+  color: var(--paper);
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px #e8c9c066;
+}
+
+/* ---------------- Chuyển phòng ---------------- */
+.nst-roomfade {
+  position: absolute;
+  inset: 0;
+  background: #05060a;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* ---------------- Mũi tên chỉ cửa ---------------- */
+.nst-door {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  display: none;
+  pointer-events: none;
+  z-index: 1;
+}
+.nst-door.on { display: block; }
+.nst-door-glyph {
+  position: absolute;
+  left: -17px;
+  top: -17px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #0b0d14c8;
+  box-shadow: inset 0 0 0 2px #e0384acc, 0 0 12px #b3122a88;
+  color: var(--crimson-hi);
+}
+.nst-door-glyph svg { width: 62%; height: 62%; }
+.nst-door.on .nst-door-glyph { animation: nst-door-beat 0.9s ease-in-out infinite alternate; }
+@keyframes nst-door-beat { to { box-shadow: inset 0 0 0 2px #ff6a78, 0 0 20px #e0384a; } }
+
+/* ---------------- Thanh máu boss ---------------- */
+.nst-boss {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  /* Không chạm khung máu và nút cài đặt bên trái (khoảng 296px tính từ mép), đối xứng sang phải. */
+  width: clamp(220px, calc(100% - 592px), 380px);
+  display: none;
+}
+/*
+ * Màn hẹp: giữa khung máu và góc phải không đủ chỗ cho thanh boss căn giữa. Lúc đánh boss, viên "Phòng"
+ * nhường chỗ (thanh boss đã cho biết đây là phòng cuối), thanh boss chạy từ sau nút cài đặt tới mép phải.
+ */
+@media (max-width: 800px) {
+  .nst-boss { left: 296px; right: 56px; width: auto; transform: none; }
+  .nst-safe:has(.nst-boss.on) .nst-room { display: none; }
+}
+.nst-boss.on { display: block; animation: nst-fade-in 0.4s ease-out; }
+/* Tên boss có nền mực mờ: boss thường đứng ngay dưới thanh, số sát thương bay lên đè vào tên. */
+.nst-boss-head {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 8px;
+  width: fit-content;
+  margin: 0 auto 3px;
+  padding: 1px 16px 2px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--paper);
+  text-shadow: 0 1px 2px #000;
+  background: linear-gradient(90deg, transparent, #05060acc 18%, #05060acc 82%, transparent);
+}
+.nst-boss-phase { color: var(--crimson-hi); }
+.nst-boss-bar {
+  position: relative;
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #07080cdd;
+  box-shadow: inset 0 0 0 1px #7d808a, 0 1px 4px #000c;
+}
+.nst-boss-bar > i { position: absolute; inset: 0; transform-origin: left center; border-radius: 999px; }
+.nst-boss-lag { background: #f2d7c8; }
+.nst-boss-fill { background: linear-gradient(180deg, #e0384a, #8e0d20 70%, #5c0914); }
+.nst-boss-bar > .nst-boss-half {
+  left: 50%;
+  right: auto;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 0;
+  background: #ece4d4cc;
+  box-shadow: 0 0 2px #000;
+}
+.nst-boss-armor {
+  height: 4px;
+  margin: 2px 8% 0;
+  border-radius: 999px;
+  background: #0008;
+  overflow: hidden;
+  visibility: hidden;
+}
+.nst-boss-armor.on { visibility: visible; }
+.nst-boss-armor > i { display: block; height: 100%; background: #dfe3ea; transform-origin: left center; }
+.nst-boss.enraged .nst-boss-fill { background: linear-gradient(180deg, #ff5a6a, #b3122a 60%, #5c0914); }
+.nst-boss.enraged .nst-boss-bar { box-shadow: inset 0 0 0 1px #e0384a, 0 0 10px #b3122a99; }
+.nst-boss.flash { animation: nst-boss-flash 0.9s ease-out; }
+@keyframes nst-boss-flash {
+  0%, 30%, 60% { filter: brightness(2.2); }
+  15%, 45%, 100% { filter: none; }
+}
+
+/* ---------------- Biểu tượng phần thưởng (ấn tròn) ---------------- */
+.nst-rw-icon {
+  --sz: 48px;
+  width: var(--sz);
+  height: var(--sz);
+  flex: none;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  color: var(--cat, var(--silver));
+  background: radial-gradient(circle at 38% 32%, #2a1016, #12141c 70%);
+  box-shadow: inset 0 0 0 2px var(--cat, var(--silver)), inset 0 0 0 4px #0b0d14, 0 2px 6px #000a;
+}
+.nst-rw-icon svg { width: 60%; height: 60%; }
+.nst-rw-icon.sm { --sz: 32px; }
+.nst-rw-icon.xs { --sz: 26px; }
+
+/* Chấm cấp */
+.nst-lv { display: inline-flex; gap: 4px; vertical-align: middle; }
+.nst-lv i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #1c1f29;
+  box-shadow: inset 0 0 0 1px #7d808a;
+}
+.nst-lv i.old { background: var(--silver); box-shadow: none; }
+.nst-lv i.new { background: var(--cat, var(--crimson-hi)); box-shadow: 0 0 6px var(--cat, var(--crimson-hi)); }
+
+/* ---------------- Bảng chọn phần thưởng ---------------- */
+.nst-reward {
+  position: absolute;
+  inset: 0;
+  display: none;
+  place-items: center;
+  box-sizing: border-box;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  background: radial-gradient(ellipse at center, #0b0d14b0 20%, #000000d8 100%);
+  pointer-events: auto;
+  touch-action: none;
+  z-index: 6;
+}
+.nst-reward.on { display: grid; animation: nst-fade-in 0.25s ease-out; }
+.nst-reward-box { width: min(660px, 96%); }
+.nst-reward-title {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--paper);
+  text-shadow: 0 1px 2px #000;
+  margin-bottom: 10px;
+}
+.nst-reward.rare .nst-reward-title { color: var(--amber); }
+.nst-reward-cards { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 12px; }
+.nst-rw-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 14px 10px 12px;
+  border: 0;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #191c27f4, #0c0e15f4);
+  box-shadow: inset 0 0 0 1.5px var(--cat), inset 0 0 22px #00000080, 0 6px 18px #000c;
+  color: var(--paper);
+  font-family: var(--title);
+  text-align: center;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  transition: transform 0.12s, filter 0.15s, opacity 0.2s;
+  animation: nst-card-in 0.32s ease-out both;
+}
+.nst-rw-card:nth-child(2) { animation-delay: 0.05s; }
+.nst-rw-card:nth-child(3) { animation-delay: 0.1s; }
+@keyframes nst-card-in { from { opacity: 0; transform: translateY(12px) scale(0.96); } }
+.nst-rw-card:hover { filter: brightness(1.12); }
+.nst-rw-card:active { transform: scale(0.97); }
+.nst-rw-card:focus-visible { outline: 2px solid var(--silver); outline-offset: 2px; }
+.nst-rw-key {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font: 700 11px/18px var(--body);
+  color: #0b0d14;
+  background: var(--silver);
+}
+html.nst-touch .nst-rw-key { display: none; }
+.nst-rw-name { font-size: 16.5px; font-weight: 800; letter-spacing: 0.01em; line-height: 1.2; margin-top: 2px; }
+.nst-rw-cat { color: var(--cat); }
+.nst-rw-lvrow { display: flex; align-items: center; gap: 6px; min-height: 14px; }
+.nst-rw-tag {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  padding: 0 7px;
+  border-radius: 999px;
+  color: var(--cat);
+  box-shadow: inset 0 0 0 1px var(--cat);
+  line-height: 15px;
+}
+.nst-rw-desc { font-size: 12.5px; line-height: 1.38; color: var(--silver); }
+.nst-rw-rare {
+  margin-top: auto;
+  font-size: 10.5px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  color: #1a1206;
+  background: var(--amber);
+}
+.nst-reward.locked .nst-rw-card { opacity: 0.32; pointer-events: none; }
+.nst-reward.locked .nst-rw-card.picked {
+  opacity: 1;
+  transform: scale(1.04);
+  box-shadow: inset 0 0 0 2px var(--cat), 0 0 22px var(--cat), 0 6px 18px #000c;
+}
+
+/* ---------------- Danh sách phần thưởng đã nhặt ---------------- */
+.nst-rwlist-btn {
+  position: absolute;
+  top: 38px;
+  right: 6px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: none;
+  place-items: center;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.nst-rwlist-btn.on { display: grid; }
+.nst-rwlist-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 38% 32%, #c8243a, #8e0d20 65%, #4a0610);
+  box-shadow: inset 0 0 0 2px #3a0610, inset 0 0 0 3.5px #efcfc5aa, 0 2px 6px #000c;
+  font: 900 13px var(--num);
+  color: var(--paper);
+}
+.nst-rwlist-btn.open .nst-rwlist-dot { filter: brightness(1.3); }
+.nst-rwlist {
+  position: absolute;
+  top: 84px;
+  right: 8px;
+  width: min(300px, 62vw);
+  max-height: calc(100% - 96px);
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 8px 8px 4px;
+  display: none;
+  border-radius: 18px;
+  background: #0b0d14ee;
+  box-shadow: inset 0 0 0 1px #c9ccd333, 0 6px 18px #000c;
+  pointer-events: auto;
+  z-index: 3;
+  overscroll-behavior: contain;
+}
+.nst-rwlist.on { display: block; animation: nst-fade-in 0.18s ease-out; }
+.nst-rwlist-title { color: var(--silver-dim); text-align: center; margin-bottom: 4px; }
+.nst-rwlist-item { display: flex; gap: 8px; align-items: flex-start; padding: 5px 2px; border-top: 1px solid #ffffff10; }
+.nst-rwlist-item:first-child { border-top: 0; }
+.nst-rwlist-body { min-width: 0; flex: 1; }
+.nst-rwlist-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; }
+.nst-rwlist-cat { color: var(--cat); margin-left: auto; }
+.nst-rwlist-desc { font-size: 11.5px; line-height: 1.35; color: var(--silver); }
+
+/* ---------------- Màn kết quả ---------------- */
+.nst-result {
+  position: absolute;
+  inset: 0;
+  display: none;
+  place-items: center;
+  box-sizing: border-box;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  background: radial-gradient(ellipse at center, #07080ceb 35%, #000000f6);
+  pointer-events: auto;
+  touch-action: none;
+  z-index: 7;
+}
+.nst-result.on { display: grid; animation: nst-fade-in 0.5s ease-out; }
+.nst-result.defeat { background: radial-gradient(ellipse at center, #22050ced 35%, #000000f6); }
+.nst-result-box { width: min(620px, 94%); text-align: center; }
+.nst-result-stage { color: var(--silver-dim); }
+.nst-result-title {
+  font-size: 46px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  color: var(--paper);
+  text-shadow: 0 3px 0 #000, 0 0 24px #b3122a88;
+}
+.nst-result.defeat .nst-result-title { color: var(--crimson-hi); text-shadow: 0 3px 0 #000; }
+.nst-result-sub { font-size: 14px; color: var(--silver); letter-spacing: 0.02em; margin: 2px 0 6px; }
+.nst-result .nst-fell { margin-bottom: 8px; }
+.nst-result-sub b { font: 900 18px var(--num); color: var(--paper); }
+.nst-stars { display: flex; justify-content: center; gap: 14px; margin: 4px 0 8px; }
+.nst-star { width: 118px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.nst-star svg { width: 38px; height: 38px; }
+.nst-star path { fill: #1c1f29; stroke: #7d808a; stroke-width: 1.5; }
+.nst-star span { font-size: 11px; line-height: 1.3; color: var(--silver-dim); }
+.nst-star.on path { fill: var(--crimson-hi); stroke: #ffb3bb; }
+.nst-star.on svg { filter: drop-shadow(0 0 8px #e0384a); animation: nst-star-in 0.5s ease-out both; animation-delay: calc(0.35s + var(--i, 0) * 0.22s); }
+.nst-star.on span { color: var(--paper); }
+@keyframes nst-star-in {
+  from { transform: scale(2.2) rotate(-25deg); opacity: 0; }
+  70% { transform: scale(0.92); opacity: 1; }
+}
+.nst-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin: 6px auto 8px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: #ffffff08;
+  box-shadow: inset 0 0 0 1px #c9ccd322;
+}
+.nst-stat b { display: block; font: 900 17px var(--num); color: var(--paper); }
+.nst-stat span { color: var(--silver); }
+.nst-result-rewards { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-bottom: 8px; }
+.nst-result-actions .nst-btn { min-height: 44px; }
+
+/* ---------------- Điện thoại ngang (màn thấp) ---------------- */
+@media (max-height: 460px) {
+  .nst-intro { top: 44px; }
+  .nst-intro-name { font-size: 22px; margin-bottom: 4px; }
+  .nst-boss-head { font-size: 14px; }
+  .nst-boss-bar { height: 10px; }
+  /* Thua trên màn thấp: bỏ hàng biểu tượng ân thưởng để chừa chỗ cho dòng nguyên nhân và mẹo. */
+  .nst-result.defeat .nst-result-rewards { display: none; }
+  .nst-reward-title { font-size: 12px; margin-bottom: 6px; }
+  .nst-reward-cards { gap: 8px; }
+  .nst-rw-card { padding: 10px 8px 9px; gap: 4px; border-radius: 18px; }
+  .nst-rw-card .nst-rw-icon { --sz: 42px; }
+  .nst-rw-name { font-size: 14.5px; }
+  .nst-rw-desc { font-size: 11.5px; line-height: 1.32; }
+  .nst-result-title { font-size: 32px; }
+  .nst-stars { gap: 8px; margin: 2px 0 4px; }
+  .nst-star svg { width: 30px; height: 30px; }
+  .nst-star span { font-size: 10px; }
+  .nst-stats { padding: 5px 8px; margin: 4px auto 6px; }
+  .nst-stat b { font-size: 15px; }
+  .nst-stat span { font-size: 9.5px; }
+  .nst-result-rewards { margin-bottom: 6px; }
+  .nst-result-actions .nst-btn { padding: 9px 30px; font-size: 16px; }
+}
+@media (max-height: 380px) {
+  .nst-result-stage { display: none; }
+  .nst-rw-card .nst-rw-icon { --sz: 38px; }
+}
+
+/*
+ * Chữ mô tả và nhãn nhỏ: dùng font đọc (Be Vietnam Pro) thay cho chữ có chân, cỡ tối thiểu 12px
+ * (11px ở màn thấp), màu sáng hơn để người chơi đọc được ngay giữa trận.
+ */
+.nst-rw-desc,
+.nst-rwlist-desc,
+.nst-intro-trait,
+.nst-star span,
+.nst-stat span,
+.nst-rw-cat,
+.nst-rwlist-cat,
+.nst-boss-phase,
+.nst-intro-kicker,
+.nst-result-stage,
+.nst-rwlist-title {
+  font-family: var(--body);
+}
+.nst-rw-desc { font-size: 13px; line-height: 1.4; font-weight: 400; color: var(--paper); }
+.nst-rwlist-desc { font-size: 12.5px; line-height: 1.4; color: var(--paper); }
+.nst-intro-trait { font-size: 13px; line-height: 1.4; color: var(--paper); }
+.nst-rw-cat { font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em; }
+.nst-rwlist-cat { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; }
+.nst-star span { font-size: 12px; color: var(--silver); }
+.nst-stat span { font-size: 11.5px; letter-spacing: 0; }
+.nst-boss-phase { font-size: 12px; font-weight: 600; letter-spacing: 0.02em; }
+.nst-intro-kicker { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; }
+.nst-result-stage, .nst-rwlist-title { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; }
+@media (max-height: 400px) {
+  .nst-rw-desc { font-size: 12px; line-height: 1.34; }
+  .nst-star span { font-size: 11px; }
+  .nst-stat span { font-size: 11px; }
+}
+.nst-rw-tag, .nst-rw-rare { font-family: var(--body); font-size: 11px; font-weight: 600; letter-spacing: 0.02em; }
+
+/* Khách co-op: không có nút Chơi lại, một dòng giải thích dưới nút Về trại (hiện cả trên điện thoại). */
+.nst-result-hostnote { flex-basis: 100%; font: 500 12.5px/1.3 var(--body); color: var(--silver); }

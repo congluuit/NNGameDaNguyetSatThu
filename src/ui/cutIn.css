@@ -1,0 +1,155 @@
+/* Cut-in boss, tinh anh, nổi giận (cutIn.ts). Nằm trong .nst-hud, không bắt chạm. */
+.nst-cut {
+  --cc: #e0384a;
+  --cc2: #ffb3bb;
+  --ci-ink: #8e0d20;
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: none;
+  overflow: hidden;
+  pointer-events: none;
+}
+.nst-cut.on { display: block; }
+.nst-cut.elite { --cc: #e9a13a; --cc2: #ffe2a8; --ci-ink: #6b3d08; }
+.nst-cut.enrage { --cc: #ff3b4e; --cc2: #ffc2c8; --ci-ink: #a50e22; }
+
+.nst-cut-vig {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 58%, transparent 35%, color-mix(in srgb, var(--ci-ink) 45%, #000) 120%),
+    linear-gradient(180deg, transparent 40%, #000a 100%);
+}
+.nst-cut.elite .nst-cut-vig { background: linear-gradient(180deg, transparent 45%, #0008 100%); }
+.nst-cut-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: min(9vh, 60px);
+  background: #000;
+  translate: 0 -100%;
+}
+.nst-cut-bar.t { top: 0; }
+.nst-cut-bar.b { bottom: 0; translate: 0 100%; }
+.nst-cut.elite .nst-cut-bar { display: none; }
+
+/* Đường giữa của dải: mọi phần tử canh theo đường này. */
+.nst-cut-band { position: absolute; left: 0; right: 0; top: 60%; height: 0; }
+.nst-cut-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  margin-top: 30px;
+  transform-origin: left center;
+  scale: 0 1;
+  background: linear-gradient(90deg, transparent, var(--cc) 10%, #fff 50%, var(--cc) 90%, transparent);
+  box-shadow: 0 0 8px var(--cc), 0 0 24px var(--cc);
+}
+.nst-cut-group {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Chân dung: khung xiên, nhuộm đỏ phía dưới, ẩn khi không có ảnh. */
+.nst-cut-portrait {
+  position: relative;
+  display: none;
+  width: 150px;
+  height: 172px;
+  clip-path: polygon(16% 0, 100% 0, 84% 100%, 0 100%);
+  background: #000;
+}
+.nst-cut-portrait.has { display: block; }
+.nst-cut-img {
+  position: absolute;
+  inset: 0;
+  background: center / cover no-repeat;
+  filter: contrast(1.15) saturate(1.15);
+}
+.nst-cut-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, transparent 45%, color-mix(in srgb, var(--ci-ink) 80%, transparent)),
+    linear-gradient(90deg, color-mix(in srgb, var(--cc) 35%, transparent), transparent 30%);
+  mix-blend-mode: multiply;
+}
+.nst-cut-portrait::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  clip-path: inherit;
+  box-shadow: inset 0 0 0 3px var(--cc);
+}
+
+.nst-cut-text { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.nst-cut-emblem {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 340px;
+  height: 240px;
+  margin: -120px 0 0 -170px;
+  z-index: -1;
+  color: var(--ci-ink);
+  opacity: 0.92;
+  filter: drop-shadow(0 0 16px color-mix(in srgb, var(--cc) 40%, transparent));
+}
+.nst-cut-emblem svg { width: 100%; height: 100%; }
+
+.nst-cut-kicker,
+.nst-cut-sub {
+  font: 700 11px/1.2 var(--body, sans-serif);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--cc2);
+  text-shadow: 0 1px 0 #000, 0 0 8px #000;
+  white-space: nowrap;
+}
+.nst-cut-kicker { margin-bottom: 4px; opacity: 0.85; }
+.nst-cut-sub { margin-top: 2px; color: #e8dccb; opacity: 0.8; }
+
+.nst-cut-tag { position: relative; padding: 3px 26px 4px; margin-bottom: -2px; }
+.nst-cut-tag svg { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--cc); }
+.nst-cut-tag span {
+  position: relative;
+  font: 800 15px/1.2 var(--title, sans-serif);
+  color: #fff;
+  -webkit-text-stroke: 0.16em #0008;
+  paint-order: stroke fill;
+}
+
+.nst-cut-name {
+  font: 800 50px/1.08 var(--title, serif);
+  color: #f7dcc6;
+  white-space: nowrap;
+  -webkit-text-stroke: var(--ink-stroke, 0.2em) #000;
+  paint-order: stroke fill;
+  text-shadow: 0 0.06em 0 #000, 0 0 28px color-mix(in srgb, var(--cc) 70%, transparent);
+}
+.nst-cut.enrage .nst-cut-name { color: #ffd0d4; }
+.nst-cut.elite .nst-cut-name { font-size: 40px; color: #fbe6c2; }
+
+@media (max-height: 430px) {
+  .nst-cut-band { top: 57%; }
+  .nst-cut-name { font-size: 38px; }
+  .nst-cut.elite .nst-cut-name { font-size: 32px; }
+  .nst-cut-portrait { width: 116px; height: 134px; }
+  .nst-cut-emblem { width: 280px; height: 196px; margin: -98px 0 0 -140px; }
+  .nst-cut-line { margin-top: 24px; }
+}
+@media (max-width: 560px) {
+  .nst-cut-portrait { display: none !important; }
+  .nst-cut-name { font-size: 34px; }
+}

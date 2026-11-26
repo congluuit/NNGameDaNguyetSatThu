@@ -1,0 +1,186 @@
+/* Màn hướng dẫn PWA và lớp nhắc xoay ngang (src/pwa/guide.ts). */
+
+.nst-pwa,
+.nst-rotate {
+  position: fixed;
+  inset: 0;
+  pointer-events: auto;
+  color: #e8c9c0;
+  font-family: var(--body);
+  background:
+    radial-gradient(circle at 50% 30%, rgba(224, 56, 74, 0.18), transparent 60%),
+    linear-gradient(180deg, #11131c 0%, #0b0d14 55%, #07080c 100%);
+}
+
+.nst-pwa {
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+}
+
+.nst-pwa__box {
+  width: min(560px, 100%);
+  margin: auto;
+  text-align: center;
+}
+
+.nst-pwa__title {
+  margin: 0 0 12px;
+  font: 800 clamp(26px, 6vmin, 44px) / 1.2 var(--title);
+  -webkit-text-stroke: var(--ink-stroke) #000;
+  paint-order: stroke fill;
+  color: #f2d7c8;
+  text-shadow: 0 0 18px rgba(224, 56, 74, 0.55), 0 2px 0 #000;
+  letter-spacing: 0.02em;
+}
+
+.nst-pwa__start,
+.nst-pwa__steps {
+  margin: 0 auto;
+  padding-left: 1.4em;
+  text-align: left;
+  line-height: 1.5;
+}
+
+.nst-pwa__start {
+  max-width: 30em;
+  font-size: clamp(15px, 3.6vmin, 18px);
+  color: #f2d7c8;
+}
+
+.nst-pwa__start li + li,
+.nst-pwa__steps li + li {
+  margin-top: 4px;
+}
+
+.nst-pwa__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 16px 0 14px;
+}
+
+.nst-pwa__btn {
+  min-height: 44px;
+  padding: 10px 22px;
+  border: 1px solid #5c0914;
+  border-radius: 6px;
+  background: #1a0b10;
+  color: #f2d7c8;
+  font: 700 16px / 1.2 var(--title);
+  cursor: pointer;
+}
+
+.nst-pwa__btn--main {
+  border-color: #e0384a;
+  background: linear-gradient(180deg, #b3122a, #8e0d20);
+  color: #fff;
+  box-shadow: 0 0 16px rgba(224, 56, 74, 0.4);
+}
+
+.nst-pwa__btn[hidden],
+.nst-pwa__install[hidden] {
+  display: none;
+}
+
+.nst-pwa__install {
+  max-width: 30em;
+  margin: 0 auto;
+  padding: 10px 14px 12px;
+  border: 1px solid rgba(201, 204, 211, 0.18);
+  border-radius: 8px;
+  background: rgba(7, 8, 12, 0.55);
+  font-size: 14px;
+  color: #c9ccd3;
+}
+
+.nst-pwa__install-head {
+  margin: 0 0 6px;
+  font-weight: 600;
+  color: #e0384a;
+}
+
+/* Lớp nhắc xoay ngang: chỉ hiện khi máy cảm ứng cầm dọc, nằm trên mọi lớp. */
+.nst-rotate {
+  z-index: 10000;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+}
+
+@media (orientation: portrait) {
+  .nst-rotate {
+    display: flex;
+  }
+}
+
+.nst-rotate__title {
+  margin: 0;
+  font: 800 clamp(22px, 6.4vw, 30px) / 1.3 var(--title);
+  color: #f2d7c8;
+}
+
+.nst-rotate__sub {
+  max-width: 24em;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #c9ccd3;
+}
+
+.nst-pwa__phone {
+  width: 96px;
+  height: 96px;
+  color: #e0384a;
+  animation: nst-rotate-phone 2.4s ease-in-out infinite;
+}
+
+.nst-pwa__phone svg {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes nst-rotate-phone {
+  0%,
+  20% {
+    transform: rotate(0deg);
+  }
+  55%,
+  80% {
+    transform: rotate(-90deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nst-pwa__phone {
+    animation: none;
+    transform: rotate(-90deg);
+  }
+}
+
+/* Dòng báo đang tải lại vì có bản mới (src/pwa/update.ts). */
+.nst-update-note {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  background: rgba(7, 8, 12, 0.82);
+  color: #ece4d4;
+  font: 600 15px/1.3 var(--body, system-ui, sans-serif);
+  letter-spacing: 0.02em;
+}

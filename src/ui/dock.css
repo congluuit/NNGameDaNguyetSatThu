@@ -1,0 +1,214 @@
+/*
+ * Cụm ô chiêu dạng ấn triện. Trên máy tính là hàng hiển thị ở giữa dưới (không bấm được),
+ * trên cảm ứng là cụm nút bấm góc phải dưới. Vị trí từng ô do skillDock.ts tính.
+ */
+.nst-dock {
+  position: absolute;
+  top: env(safe-area-inset-top, 0px);
+  right: env(safe-area-inset-right, 0px);
+  bottom: env(safe-area-inset-bottom, 0px);
+  left: env(safe-area-inset-left, 0px);
+  pointer-events: none;
+  z-index: 2;
+  font-family: var(--title);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.nst-seal {
+  position: absolute;
+  width: var(--d, 56px);
+  height: var(--d, 56px);
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  color: #f3e9dc;
+  pointer-events: none;
+  touch-action: none;
+  rotate: var(--rot, 0deg);
+  transition: scale 0.08s, filter 0.15s;
+}
+html.nst-touch .nst-seal { pointer-events: auto; }
+.nst-seal svg { width: 58%; height: 58%; position: relative; z-index: 1; filter: drop-shadow(0 1px 0 #0008); }
+.nst-seal.down { scale: 0.9; filter: brightness(1.3); }
+
+/* Ô vuông kiểu ấn triện đỏ, viền khắc kép, góc hơi méo như dấu đóng tay. */
+.nst-seal.square {
+  background: radial-gradient(circle at 35% 30%, #c8243a, #8e0d20 70%, #5c0914);
+  border-radius: 10% 14% 9% 13%;
+  box-shadow: inset 0 0 0 2px #3a0610, inset 0 0 0 4px #efcfc5aa, inset 0 0 0 6px #8e0d20,
+    0 3px 8px #000c;
+}
+.nst-seal.round {
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #c8243a, #8e0d20 65%, #4a0610);
+  box-shadow: inset 0 0 0 3px #3a0610, inset 0 0 0 6px #efcfc5aa, inset 0 0 0 9px #8e0d20,
+    0 4px 12px #000d;
+}
+.nst-seal.ink {
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #2a2e3c, #11131b 70%);
+  box-shadow: inset 0 0 0 2px #c9ccd3aa, inset 0 0 0 4px #0b0d14, 0 3px 8px #000c;
+  color: #e6e8ee;
+}
+
+/* Hồi chiêu: lớp mực tối quét theo chiều kim đồng hồ, kèm số giây. */
+.nst-cd {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 2;
+  background: conic-gradient(#05060acc calc(var(--cd, 0) * 1turn), transparent 0);
+  pointer-events: none;
+}
+.nst-cdt {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  font: 800 calc(var(--d, 56px) * 0.38) var(--num);
+  color: #fff;
+  -webkit-text-stroke: 1.5px #000;
+  paint-order: stroke fill;
+}
+.nst-seal.cooling svg { opacity: 0.45; }
+.nst-seal.cooling { filter: saturate(0.35); }
+.nst-seal.flash { animation: nst-seal-flash 0.45s ease-out; }
+@keyframes nst-seal-flash {
+  0% { filter: brightness(2.2); scale: 1.12; }
+  100% { filter: none; scale: 1; }
+}
+
+.nst-key {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  z-index: 4;
+  min-width: 18px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  font: 800 11px/18px var(--num);
+  text-align: center;
+  color: #0b0d14;
+  background: #c9ccd3;
+  border-radius: 3px;
+  box-shadow: 0 1px 3px #000c;
+}
+.nst-label {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 8px;
+  font-size: 11px;
+  white-space: nowrap;
+  color: #c9ccd3;
+  text-shadow: 0 1px 2px #000;
+  font-family: var(--title);
+  font-weight: 700;
+  rotate: calc(var(--rot, 0deg) * -1);
+}
+html.nst-touch .nst-key,
+html.nst-touch .nst-label { display: none; }
+
+/* Số lần lướt: chấm hình thoi trên đỉnh ô lướt */
+.nst-pips {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 5px;
+  z-index: 4;
+}
+/* Cảm ứng: chấm xếp dọc bên trái ô lướt, tránh đụng ô skill phía trên. */
+html.nst-touch .nst-pips {
+  top: 50%;
+  left: -14px;
+  flex-direction: column;
+  transform: translateY(-50%);
+}
+.nst-pips i {
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  background: #2a2e3c;
+  border: 1px solid #c9ccd3;
+  box-shadow: 0 1px 2px #000;
+}
+.nst-pips i.on { background: #e8e8ee; box-shadow: 0 0 6px #fff8; }
+/* Nhiều lần lướt (phần thưởng Liên Ảnh Bộ): chấm nhỏ và sát hơn để 4 chấm vẫn vừa cạnh ô. */
+.nst-pips[data-n="3"],
+.nst-pips[data-n="4"] { gap: 3px; }
+.nst-pips[data-n="4"] i { width: 7px; height: 7px; }
+.nst-seal.empty { filter: brightness(0.55); }
+
+/* Ô chiêu cuối: trăng Huyết Nguyệt */
+.nst-seal.moon { border-radius: 50%; }
+.nst-seal.moon .nst-moon { width: 100%; height: 100%; filter: none; }
+.nst-moon-track { fill: #0b0d14cc; stroke: #c9ccd355; stroke-width: 3; }
+.nst-moon-ring {
+  fill: none;
+  stroke: #c9ccd3;
+  stroke-width: 4;
+  stroke-dasharray: var(--ring, 0) 100;
+  stroke-linecap: round;
+}
+.nst-seal.moon.ready .nst-moon-ring { stroke: #ff4d5e; }
+.nst-seal.moon.ready { animation: nst-moon-ready 1.1s ease-in-out infinite alternate; }
+@keyframes nst-moon-ready {
+  from { filter: drop-shadow(0 0 4px #e0384a); }
+  to { filter: drop-shadow(0 0 16px #ff2a40) brightness(1.15); }
+}
+.nst-seal.moon.active .nst-moon-ring { stroke: #ffd0d0; }
+.nst-seal.moon.active { filter: drop-shadow(0 0 12px #ff2a40); }
+.nst-seal.moon .nst-cdt { font-size: calc(var(--d, 56px) * 0.3); }
+
+/* ---------------- Cần ảo (chỉ hiện ở chế độ cảm ứng) ---------------- */
+.nst-stick-zone {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  display: none;
+  pointer-events: auto;
+  touch-action: none;
+  z-index: 1;
+}
+html.nst-touch .nst-stick-zone { display: block; }
+.nst-stick-base,
+.nst-stick-knob {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.nst-stick-base {
+  width: 104px;
+  height: 104px;
+  margin: -52px 0 0 -52px;
+  border: 2px solid #c9ccd355;
+  background: radial-gradient(circle, #0b0d1455 40%, #0b0d1499 70%, transparent 72%);
+  box-shadow: inset 0 0 0 10px #c9ccd30f;
+  opacity: 0.35;
+  transition: opacity 0.15s;
+}
+.nst-stick-knob {
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  background: radial-gradient(circle at 38% 32%, #c8243a, #8e0d20 65%, #4a0610);
+  box-shadow: inset 0 0 0 2px #3a0610, inset 0 0 0 4px #efcfc5aa, 0 3px 8px #000c;
+  opacity: 0.35;
+  transition: opacity 0.15s;
+}
+.nst-stick-zone.active .nst-stick-base,
+.nst-stick-zone.active .nst-stick-knob { opacity: 0.95; transition: none; }
+
+/* Bố cục điện thoại: mọi nút tròn, thẳng hàng trên cung, hơi trong để không che trận. */
+html.nst-touch .nst-seal.square { border-radius: 50%; rotate: 0deg; }
+html.nst-touch .nst-seal { opacity: 0.92; }

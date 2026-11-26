@@ -1,0 +1,237 @@
+/* Màn chọn ải. Hai cột: trái là đường đi các stage và quà mốc sao, phải là chi tiết stage và nút Xuất chinh. */
+.nst-st .nst-camp-body { gap: 10px; }
+.nst-st-left { flex: 1 1 54%; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.nst-st-detail { flex: 0 0 44%; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; }
+
+/* ---------------- Đường đi các stage ---------------- */
+.nst-st-map { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 6px 12px 10px; }
+.nst-st-path {
+  display: flex;
+  align-items: flex-start;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 6px 4px 2px;
+  scroll-snap-type: x proximity;
+}
+.nst-st-link {
+  flex: 1 0 26px;
+  height: 3px;
+  margin-top: 30px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(90deg, #7d808a 0 6px, transparent 6px 10px);
+  opacity: 0.6;
+}
+.nst-st-link.open { background: linear-gradient(90deg, var(--crimson), var(--crimson-hi)); opacity: 1; box-shadow: 0 0 6px #e0384a88; }
+.nst-st-node {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  scroll-snap-align: center;
+}
+.nst-st-disc {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  background: radial-gradient(circle at 50% 35%, #262a3a, #0d0f16 75%);
+  box-shadow: inset 0 0 0 2px var(--line-hi), inset 0 0 0 5px #00000066, 0 3px 10px #000b;
+  color: var(--paper);
+  transition: transform 0.12s, box-shadow 0.15s;
+}
+.nst-st-disc b { font: 800 22px/1 var(--num); }
+.nst-st-disc small { font: 600 11px/1.2 var(--body); color: var(--silver-dim); }
+.nst-st-disc svg { width: 24px; height: 24px; color: var(--silver-dim); }
+.nst-st-node.cleared .nst-st-disc { box-shadow: inset 0 0 0 2px #e0384a99, inset 0 0 0 5px #00000066, 0 3px 10px #000b; }
+.nst-st-node.on .nst-st-disc {
+  background: radial-gradient(circle at 50% 38%, #d21f3a, #8e0d20 62%, #4a0710);
+  box-shadow: inset 0 0 0 2px var(--blood), inset 0 0 0 4.5px #e8c9c077, 0 0 18px #b3122a99;
+  transform: scale(1.06);
+}
+.nst-st-node.on .nst-st-disc small { color: #f2d7c8; }
+.nst-st-node.locked .nst-st-disc { background: #0b0d14; box-shadow: inset 0 0 0 1.5px #7d808a55; }
+.nst-st-node.locked.on .nst-st-disc { box-shadow: inset 0 0 0 2px var(--silver-dim), 0 0 10px #c9ccd333; background: #141720; }
+.nst-st-node:focus-visible { outline: none; }
+.nst-st-node:focus-visible .nst-st-disc { outline: 2px solid var(--silver); outline-offset: 2px; }
+.nst-st-blurb {
+  font: 400 12.5px/1.45 var(--body);
+  color: var(--silver);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---------------- Quà mốc sao ---------------- */
+.nst-st-ms { flex: none; display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; }
+.nst-st-mshead { display: flex; align-items: center; justify-content: space-between; }
+.nst-st-mscount { display: inline-flex; align-items: center; gap: 4px; font: 600 13px/1 var(--body); color: var(--silver); }
+.nst-st-mscount b { font: 800 15px/1 var(--num); color: var(--paper); }
+.nst-st-mstrack { position: relative; height: 46px; margin: 0 20px 0 6px; }
+.nst-st-msbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 20px;
+  height: 6px;
+  border-radius: 999px;
+  background: #07080c;
+  box-shadow: inset 0 0 0 1px var(--line);
+  overflow: hidden;
+}
+.nst-st-msbar > i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--blood), var(--crimson-hi)); }
+.nst-st-msnode {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.nst-st-msdisc {
+  width: 34px;
+  height: 34px;
+  margin-top: 6px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #141720;
+  box-shadow: inset 0 0 0 1.5px var(--line-hi), 0 2px 6px #000a;
+  color: var(--silver-dim);
+}
+.nst-st-msdisc svg { width: 20px; height: 20px; }
+.nst-st-msnode b {
+  position: absolute;
+  top: -3px;
+  right: -2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line-hi);
+  font: 700 11px/18px var(--num);
+  color: var(--paper);
+}
+.nst-st-msnode.ready .nst-st-msdisc { background: var(--crimson); color: var(--paper); box-shadow: inset 0 0 0 1.5px #e8c9c088, 0 0 12px #e0384a; animation: nst-camp-dot 1.6s ease-in-out infinite; }
+.nst-st-msnode.claimed .nst-st-msdisc { background: #2a0b12; color: var(--crimson-hi); box-shadow: inset 0 0 0 1.5px #e0384a77; }
+.nst-st-msnode.on .nst-st-msdisc { outline: 2px solid var(--silver); outline-offset: 2px; }
+.nst-st-msfoot { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 38px; }
+.nst-st-msinfo { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.nst-st-mstitle { font: 700 12.5px/1.2 var(--title); color: var(--silver); }
+.nst-st-msrew { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.nst-st-msitem { font: 600 12.5px/1 var(--body); white-space: nowrap; }
+.nst-st-msdone, .nst-st-msneed { flex: none; display: inline-flex; align-items: center; gap: 4px; font: 600 12px/1.2 var(--body); color: var(--silver-dim); text-align: right; }
+.nst-st-msdone { color: var(--crimson-hi); }
+.nst-st-msdone svg { width: 16px; height: 16px; }
+.nst-st-claim { flex: none; }
+
+/* ---------------- Chi tiết stage ---------------- */
+.nst-st-info { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 4px; padding-right: 2px; }
+.nst-st-name { font: 800 17px/1.2 var(--title); color: var(--paper); letter-spacing: 0.02em; }
+.nst-st-rec, .nst-st-lock { display: flex; align-items: center; gap: 6px; font: 400 12.5px/1.3 var(--body); color: var(--silver); flex-wrap: wrap; }
+.nst-st-rec svg, .nst-st-lock svg { width: 15px; height: 15px; color: var(--silver-dim); flex: none; }
+.nst-st-rec b { font: 700 13px/1 var(--num); color: var(--paper); }
+.nst-st-rec em { font-style: normal; color: var(--silver-dim); margin-left: auto; }
+.nst-st-lock { color: var(--paper); }
+.nst-st-sec { margin-top: 4px; font: 700 12px/1.2 var(--title); letter-spacing: 0.04em; text-transform: uppercase; color: var(--silver-dim); }
+.nst-st-trait { font: 400 12.5px/1.4 var(--body); color: var(--paper); }
+.nst-st-trait b { font-weight: 700; color: #f2c6c0; }
+.nst-st-star { display: flex; align-items: center; gap: 6px; font: 400 12.5px/1.35 var(--body); color: var(--silver); }
+.nst-st-star.on { color: var(--paper); }
+.nst-st-drop { font: 400 12.5px/1.4 var(--body); color: var(--paper); }
+.nst-st-go { flex: none; width: 100%; min-height: 46px; font-size: 16px; }
+.nst-st-go svg { width: 20px; height: 20px; }
+
+@media (max-height: 400px) {
+  .nst-st .nst-camp-body { gap: 8px; }
+  .nst-st-left { gap: 6px; }
+  .nst-st-map { padding: 4px 10px 6px; gap: 4px; }
+  .nst-st-disc { width: 54px; height: 54px; }
+  .nst-st-disc b { font-size: 19px; }
+  .nst-st-link { margin-top: 26px; }
+  .nst-st-blurb { font-size: 12px; -webkit-line-clamp: 2; }
+  .nst-st-ms { padding: 6px 10px; }
+  .nst-st-mstrack { height: 42px; }
+  .nst-st-msdisc { width: 30px; height: 30px; margin-top: 6px; }
+  .nst-st-msbar { top: 18px; }
+  .nst-st-detail { padding: 8px 10px; gap: 6px; }
+  .nst-st-name { font-size: 16px; }
+  .nst-st-trait, .nst-st-star, .nst-st-drop, .nst-st-rec { font-size: 12px; }
+  .nst-st-sec { font-size: 11px; margin-top: 2px; }
+  .nst-st-go { min-height: 44px; }
+}
+
+/* ---------------- Chuyển chương (Phase 4) ---------------- */
+.nst-st-left { touch-action: pan-y; }
+.nst-st-chs { display: flex; gap: 6px; padding: 2px; border-radius: 999px; background: #07080ccc; box-shadow: inset 0 0 0 1px var(--line); }
+.nst-st-ch {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  cursor: pointer;
+  color: var(--silver);
+}
+.nst-st-ch b { font: 800 16px/1 var(--num); }
+.nst-st-ch.on { background: radial-gradient(circle at 50% 38%, #d21f3a, #8e0d20 70%); color: var(--paper); box-shadow: inset 0 0 0 1.5px #e8c9c077, 0 0 10px #b3122a88; }
+.nst-st-ch.locked b { opacity: 0.45; }
+.nst-st-ch i {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line-hi);
+  color: var(--silver-dim);
+}
+.nst-st-ch i svg { width: 10px; height: 10px; }
+.nst-st-ch.locked.on { background: #1d2130; box-shadow: inset 0 0 0 1.5px var(--silver-dim); }
+.nst-st-ch:focus-visible { outline: 2px solid var(--silver); outline-offset: 1px; }
+
+.nst-st-map { position: relative; }
+.nst-st-map.slide-l { animation: nst-st-slide-l 0.28s ease-out; }
+.nst-st-map.slide-r { animation: nst-st-slide-r 0.28s ease-out; }
+@keyframes nst-st-slide-l { from { opacity: 0.2; transform: translateX(28px); } }
+@keyframes nst-st-slide-r { from { opacity: 0.2; transform: translateX(-28px); } }
+.nst-st-map.locked .nst-st-path { display: none; }
+.nst-st-chlock { display: none; }
+.nst-st-map.locked .nst-st-chlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px 6px;
+  text-align: center;
+}
+.nst-st-chlock-icon { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #141720; box-shadow: inset 0 0 0 1.5px var(--line-hi), 0 3px 10px #000b; color: var(--silver); }
+.nst-st-chlock-icon svg { width: 22px; height: 22px; }
+.nst-st-chlock b { font: 800 15px/1.25 var(--title); color: var(--paper); letter-spacing: 0.02em; }
+.nst-st-chlock span:last-child { font: 400 12.5px/1.35 var(--body); color: var(--silver); }
+.nst-st-map.locked .nst-st-blurb { order: 2; text-align: center; color: var(--silver-dim); }
+.nst-st-map.locked .nst-st-chlock { order: 1; }
+@media (max-height: 400px) {
+  .nst-st-chs { gap: 4px; }
+}

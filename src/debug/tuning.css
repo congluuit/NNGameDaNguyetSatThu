@@ -1,0 +1,110 @@
+/* Bảng chỉnh trực tiếp. Không dùng thư viện, nền mực tối, nhấn đỏ thẫm. */
+.nst-tune-toggle {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 8px);
+  right: calc(env(safe-area-inset-right, 0px) + 8px);
+  z-index: 1001;
+  font: 600 11px system-ui, sans-serif;
+  color: #c9ccd3;
+  background: #0b0d14b0;
+  border: 1px solid #c9ccd344;
+  border-radius: 4px;
+  padding: 5px 8px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.nst-tune-toggle:hover { color: #fff; border-color: #c9ccd3aa; }
+.nst-tune-fps {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 36px);
+  right: calc(env(safe-area-inset-right, 0px) + 8px);
+  z-index: 1001;
+  font: 600 11px/1.4 ui-monospace, Consolas, monospace;
+  color: #9fe0b0;
+  background: #000a;
+  padding: 3px 6px;
+  border-radius: 3px;
+  pointer-events: none;
+  white-space: pre;
+}
+.nst-tune {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(360px, 94vw);
+  z-index: 1000;
+  box-sizing: border-box;
+  padding: calc(env(safe-area-inset-top, 0px) + 40px) calc(env(safe-area-inset-right, 0px) + 10px)
+    calc(env(safe-area-inset-bottom, 0px) + 12px) 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #0d0f16f2;
+  border-left: 1px solid #3a2a2c;
+  box-shadow: -6px 0 18px #000a;
+  color: #e8e2d6;
+  font: 12px/1.35 system-ui, sans-serif;
+  touch-action: pan-y;
+  display: none;
+}
+.nst-tune.on { display: block; }
+.nst-tune h2 {
+  font: 700 13px "Palatino Linotype", "Times New Roman", serif;
+  letter-spacing: 0.08em;
+  color: #e0384a;
+  margin: 14px 0 6px;
+}
+.nst-tune h2:first-child { margin-top: 0; }
+.nst-tune .row {
+  display: grid;
+  grid-template-columns: minmax(70px, 1fr) 1.4fr 62px;
+  gap: 6px;
+  align-items: center;
+  margin: 2px 0;
+}
+.nst-tune .row label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #c9ccd3; }
+.nst-tune .row.changed label { color: #ffb347; }
+.nst-tune input[type="range"] { width: 100%; accent-color: #b3122a; margin: 0; }
+.nst-tune input[type="number"],
+.nst-tune input[type="text"],
+.nst-tune select {
+  width: 100%;
+  box-sizing: border-box;
+  background: #161923;
+  color: #e8e2d6;
+  border: 1px solid #343744;
+  border-radius: 3px;
+  padding: 2px 4px;
+  font: 12px system-ui, sans-serif;
+}
+.nst-tune .str { grid-column: 2 / 4; color: #7d808a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nst-tune details { margin: 2px 0 2px 4px; border-left: 1px solid #262935; padding-left: 6px; }
+.nst-tune details.table { margin-left: 0; border-left-color: #5c0914; }
+.nst-tune summary { cursor: pointer; color: #e8e2d6; padding: 2px 0; user-select: none; }
+.nst-tune details.table > summary { font-weight: 700; color: #f2c6c0; }
+.nst-tune .hint { color: #7d808a; font-size: 11px; margin: 2px 0 6px; }
+.nst-tune .btns { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0; }
+.nst-tune button {
+  font: 600 12px system-ui, sans-serif;
+  color: #e8e2d6;
+  background: #20222b;
+  border: 1px solid #343744;
+  border-radius: 4px;
+  padding: 5px 9px;
+  cursor: pointer;
+}
+.nst-tune button:hover { border-color: #b3122a; }
+.nst-tune button.on { background: #5c0914; border-color: #e0384a; }
+.nst-tune button.main { background: #8e0d20; border-color: #e0384a; }
+.nst-tune .check { display: flex; align-items: center; gap: 6px; margin: 3px 0; cursor: pointer; }
+.nst-tune .check input { accent-color: #b3122a; }
+.nst-tune .na { opacity: 0.45; }
+.nst-tune .line { display: flex; gap: 6px; align-items: center; margin: 4px 0; }
+.nst-tune .line > * { flex: 1; }
+.nst-tune .line > label { flex: none; color: #c9ccd3; }
+.nst-tune .msg { color: #9fe0b0; min-height: 15px; font-size: 11px; }
+.nst-tune .hidden { display: none; }
+
+/* Nút mở bảng chỉnh: chấm tròn nhỏ, không chiếm chỗ. */
+.nst-tune-toggle { width: 26px; height: 26px; padding: 0; border-radius: 50%; font-size: 0; opacity: 0.6; }
+.nst-tune-toggle::before { content: ""; display: block; width: 8px; height: 8px; margin: auto; border-radius: 50%; background: #c9ccd3; }

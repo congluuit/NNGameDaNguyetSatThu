@@ -1,0 +1,11 @@
+{
+  // Kiểm tra riêng phần luật chơi: không có lib DOM, không có type nào ngoài ES.
+  // Nếu sim hoặc data lỡ dùng window, document, performance... thì lệnh typecheck sẽ báo lỗi.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2022"],
+    "types": []
+  },
+  "include": ["src/sim", "src/data"],
+  "exclude": ["src/**/*.test.ts"]
+}

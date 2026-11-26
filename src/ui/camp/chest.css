@@ -1,0 +1,97 @@
+/*
+ * Màn Rương ở trạng thái chờ. Trái: sân khấu rương (chestFx.css) và hai nút mở. Phải: thẻ tên, lời tả,
+ * bảo hiểm, tỉ lệ (cuộn được khi màn thấp). Lớp diễn kết quả phủ lên cả thân màn (chestFx.css).
+ */
+.nst-ch .nst-camp-body { position: relative; }
+.nst-ch-have { height: 30px; font-size: 14px; }
+
+.nst-ch-left { flex: 1 1 56%; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.nst-ch-left .nst-ch-stage { flex: 1 1 0; min-height: 0; }
+/* Khung ảnh chừa sẵn chỗ trên cho nắp mở: ở màn chờ cho rương to hơn khung, phần trống phía trên tràn ra ngoài. */
+.nst-ch-left .nst-ch-box { height: 106%; margin-bottom: 0; }
+
+.nst-ch-side { flex: 1 1 44%; min-width: 0; max-width: 420px; max-height: 100%; align-self: center; display: flex; flex-direction: column; gap: 6px; padding: 10px 14px 12px; }
+
+.nst-ch-tabs { display: none; gap: 6px; flex-wrap: wrap; }
+.nst-ch-tabs.on { display: flex; }
+.nst-ch-tabs button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #07080ccc;
+  box-shadow: inset 0 0 0 1px var(--line);
+  font: 700 13px/1 var(--title);
+  color: var(--silver);
+  cursor: pointer;
+}
+.nst-ch-tabs button.on { background: var(--crimson); color: var(--paper); }
+
+.nst-ch-name { font: 800 19px/1.2 var(--title); letter-spacing: 0.02em; color: var(--paper); text-shadow: 0 0 14px #e0384a66; }
+.nst-ch-desc {
+  font: 400 12.5px/1.45 var(--body);
+  color: var(--silver);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.nst-ch-opened { font: 600 12px/1.2 var(--body); color: var(--silver-dim); }
+
+/* Bảo hiểm Sử thi: còn ít rương thì thanh và viền sáng tím. */
+.nst-ch-pity { flex: none; display: flex; flex-direction: column; gap: 4px; padding: 8px 12px; border-radius: 14px; background: #07080c99; box-shadow: inset 0 0 0 1px var(--line); }
+.nst-ch-pity.hot { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--r-epic) 70%, transparent), 0 0 14px color-mix(in srgb, var(--r-epic) 30%, transparent); }
+.nst-ch-pityhead { display: flex; justify-content: space-between; align-items: center; }
+.nst-ch-pityhead b { font: 700 13px/1 var(--num); color: var(--paper); font-variant-numeric: tabular-nums; }
+.nst-ch-pitybar { display: block; height: 7px; border-radius: 999px; background: #07080c; box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+.nst-ch-pitybar > i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5b2f80, var(--r-epic) 70%, #e8d4ff);
+  background-size: 200% 100%;
+  box-shadow: 0 0 8px var(--r-epic);
+  animation: nst-ch-pityflow 2.4s linear infinite;
+}
+@keyframes nst-ch-pityflow { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+.nst-ch-pitytext { font: 600 12.5px/1.3 var(--body); color: var(--rar); }
+
+/* Nút mở: nằm dưới rương, nút Mở 10 to hơn. */
+.nst-ch-buy { flex: none; display: flex; gap: 10px; justify-content: center; }
+.nst-ch-buy .nst-camp-btn { flex: 1 1 0; min-width: 0; max-width: 240px; gap: 10px; padding: 0 14px; }
+.nst-ch-buy .nst-camp-btn[data-count="10"] { flex-grow: 1.25; min-height: 48px; box-shadow: inset 0 0 0 2px var(--blood), inset 0 0 0 4px #e8c9c066, 0 0 18px #e0384a55, 0 4px 12px #000b; }
+.nst-ch-open .nst-camp-cost { font-size: 13.5px; padding: 3px 8px 3px 6px; border-radius: 999px; background: #0b0d1499; }
+.nst-ch-open .nst-camp-cost svg { width: 14px; height: 14px; }
+
+/* Tỉ lệ: thanh chia màu và bảng hai cột. */
+.nst-ch-rates { display: flex; flex-direction: column; gap: 5px; }
+.nst-ch-ratebar { display: flex; gap: 2px; height: 8px; border-radius: 999px; overflow: hidden; background: #07080c; }
+.nst-ch-ratebar > i { display: block; min-width: 4px; background: var(--rar); box-shadow: 0 0 6px var(--rar); }
+.nst-ch-ratelist { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 8px; }
+.nst-ch-rate {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 0 8px;
+  border-radius: 9px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--rar) 16%, transparent), transparent 80%);
+  font: 600 12.5px/1 var(--body);
+}
+.nst-ch-rate i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--rar); box-shadow: 0 0 6px var(--rar); }
+.nst-ch-rate span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nst-ch-rate b { font: 700 13px/1 var(--num); color: var(--paper); font-variant-numeric: tabular-nums; }
+.nst-ch-note { font: 400 12px/1.45 var(--body); color: var(--silver); }
+.nst-ch-note.bad { color: #ffb3bb; }
+
+@media (max-height: 400px) {
+  .nst-ch-side { padding: 8px 12px 10px; gap: 5px; }
+  .nst-ch-name { font-size: 17px; }
+  .nst-ch-desc { font-size: 12px; -webkit-line-clamp: 2; }
+  .nst-ch-pity { padding: 6px 10px; gap: 3px; }
+  .nst-ch-rate { min-height: 24px; font-size: 12px; }
+  .nst-ch-buy .nst-camp-btn[data-count="10"] { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nst-ch-pitybar > i { animation: none; }
+}

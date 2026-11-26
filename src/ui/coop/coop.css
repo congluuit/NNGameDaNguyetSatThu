@@ -1,0 +1,241 @@
+/*
+ * HUD co-op trong lượt chơi (src/ui/coop/coopHud.ts) và dòng thông báo co-op (src/ui/coop/notices.ts).
+ * Không phần nào bấm được (pointer-events: none), chạm xuyên xuống cần ảo và canvas.
+ * Bảng đồng đội nằm bên trái dưới khung combo, xa cụm nút chiêu góc phải dưới.
+ */
+
+/* ---------------- Bảng đồng đội ---------------- */
+.nst-coop-team {
+  position: absolute;
+  top: 138px;
+  left: var(--st-left, 14px);
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  pointer-events: none;
+}
+.nst-coop-team.on { display: flex; }
+.nst-coop-mate {
+  --pc: #c9ccd3;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 10px 0 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0b0d14cc, #0b0d1488);
+  box-shadow: inset 0 0 0 1px #c9ccd322, 0 1px 4px #0008;
+}
+.nst-coop-mate-seal {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--pc);
+  box-shadow: inset 0 0 0 1.5px #0007, inset 0 0 0 3px #ece4d488, 0 0 6px var(--pc);
+}
+.nst-coop-mate-body { display: flex; flex-direction: column; gap: 3px; width: 96px; }
+.nst-coop-mate-name {
+  font: 700 12.5px/1 var(--title);
+  color: var(--paper);
+  text-shadow: 0 1px 2px #000;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nst-coop-mate-bar {
+  position: relative;
+  height: 5px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #07080c;
+  box-shadow: inset 0 0 0 1px #c9ccd333;
+}
+.nst-coop-mate-bar i {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform-origin: left center;
+  background: linear-gradient(180deg, #e0384a, #8e0d20);
+  transition: transform 0.15s;
+}
+.nst-coop-mate.low .nst-coop-mate-bar i { animation: nst-pulse 0.55s ease-in-out infinite alternate; }
+.nst-coop-mate-state { font: 700 12px/1 var(--title); font-style: normal; color: var(--crimson-hi); }
+.nst-coop-mate-state:empty { display: none; }
+/* Gục: ấn xám, thanh thành tiến độ hồi sinh màu bạc. */
+.nst-coop-mate.down { box-shadow: inset 0 0 0 1px #e0384a88, 0 1px 4px #0008; }
+.nst-coop-mate.down .nst-coop-mate-seal { filter: grayscale(0.8) brightness(0.6); box-shadow: inset 0 0 0 1.5px #0007, inset 0 0 0 3px #e0384aaa; }
+.nst-coop-mate.down .nst-coop-mate-name { color: var(--silver-dim); }
+.nst-coop-mate.down .nst-coop-mate-bar i { background: linear-gradient(90deg, #c9ccd3, #ffffff); transition: none; }
+.nst-coop-mate.gone { opacity: 0.5; }
+
+/* ---------------- Lớp chiếu theo thế giới: tên nổi, vòng hồi sinh ---------------- */
+.nst-coop-layer { position: absolute; inset: 0; display: none; pointer-events: none; overflow: hidden; }
+.nst-coop-layer.on { display: block; }
+.nst-coop-nametag {
+  --pc: #c9ccd3;
+  position: absolute;
+  left: 0;
+  top: 0;
+  translate: -50% -100%;
+  display: none;
+  max-width: 140px;
+  padding: 2px 8px 2px 7px;
+  border-radius: 999px;
+  background: #0b0d14b0;
+  box-shadow: inset 0 -2px 0 var(--pc), 0 1px 3px #0009;
+  font: 700 12.5px/1.3 var(--title);
+  color: var(--paper);
+  text-shadow: 0 1px 2px #000;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nst-coop-nametag.on { display: block; }
+.nst-coop-ring {
+  --pc: #c9ccd3;
+  --p: 0;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  display: none;
+}
+.nst-coop-ring.on { display: block; }
+.nst-coop-ring-disc {
+  position: absolute;
+  left: -27px;
+  top: -27px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: conic-gradient(var(--paper) calc(var(--p) * 360deg), #0b0d1499 0);
+  box-shadow: 0 0 0 2px var(--pc), 0 0 14px var(--pc);
+  animation: nst-coop-ring 1.4s ease-in-out infinite;
+}
+/* Lõi tròn tô màu ấn của người gục, để vòng tiến độ thành một viền dày. */
+.nst-coop-ring-disc > i {
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--pc) 55%, #0b0d14), #0b0d14ee 75%);
+  box-shadow: inset 0 0 0 1px #0008;
+}
+@keyframes nst-coop-ring { 50% { box-shadow: 0 0 0 2px var(--pc), 0 0 24px var(--pc); } }
+.nst-coop-ring.near .nst-coop-ring-disc { animation-duration: 0.5s; }
+.nst-coop-ring-name,
+.nst-coop-ring-hint {
+  position: absolute;
+  left: 0;
+  translate: -50% 0;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px #000, 0 0 6px #000;
+}
+.nst-coop-ring-name { bottom: 31px; font: 700 12.5px/1.2 var(--title); color: var(--paper); }
+.nst-coop-ring-hint {
+  top: 33px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #0b0d14cc;
+  box-shadow: inset 0 0 0 1px #c9ccd344;
+  font: 600 12px/1.2 var(--body);
+  color: var(--paper);
+}
+.nst-coop-ring-hint:empty { display: none; }
+.nst-coop-ring.near .nst-coop-ring-hint { box-shadow: inset 0 0 0 1.5px var(--pc); }
+/* Ngoài khung nhìn: vòng nhỏ bám mép, không có gợi ý. */
+.nst-coop-ring.edge .nst-coop-ring-disc { left: -17px; top: -17px; width: 34px; height: 34px; }
+.nst-coop-ring.edge .nst-coop-ring-disc > i { inset: 5px; }
+.nst-coop-ring.edge .nst-coop-ring-name { bottom: 20px; font-size: 11.5px; }
+.nst-coop-ring.edge .nst-coop-ring-hint { display: none; }
+
+/* ---------------- Mình gục: biểu ngữ giữa dưới, không chặn bấm ---------------- */
+/* Nằm dưới nhân vật, trên dòng thông báo: không che đồng đội đang tới cứu, không đè biểu ngữ phòng ở trên. */
+.nst-coop-down {
+  position: absolute;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 64px);
+  transform: translateX(-50%);
+  width: min(340px, 44vw);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 18px 12px;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 50% 0%, #5c0914cc, #0b0d14ee 70%);
+  box-shadow: inset 0 0 0 1px #e0384a66, 0 6px 20px #000c;
+  pointer-events: none;
+  text-align: center;
+}
+.nst-coop-down.on { display: flex; animation: nst-fade-in 0.4s ease-out; }
+.nst-coop-down-title { font: 800 24px/1.15 var(--title); letter-spacing: 0.02em; color: var(--crimson-hi); text-shadow: 0 2px 0 #000; }
+.nst-coop-down-sub { font: 500 13px/1.35 var(--body); color: var(--paper); text-shadow: 0 1px 2px #000; }
+.nst-coop-down-bar {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  margin-top: 4px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #07080c;
+  box-shadow: inset 0 0 0 1px #c9ccd344;
+}
+.nst-coop-down-bar i {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #c9ccd3, #fff);
+}
+.nst-coop-down.reviving .nst-coop-down-bar { box-shadow: inset 0 0 0 1px #ffffffaa, 0 0 10px #ffffff55; }
+
+@media (max-height: 460px) {
+  .nst-coop-team { top: 118px; gap: 4px; }
+  .nst-coop-mate { height: 28px; }
+  .nst-coop-down { bottom: calc(env(safe-area-inset-bottom, 0px) + 56px); padding: 7px 16px 9px; gap: 2px; }
+  .nst-coop-down-title { font-size: 21px; }
+}
+
+/* ---------------- Dòng thông báo co-op ---------------- */
+/* Trại lửa: giữa trên. Lượt chơi: giữa dưới, giữa cần ảo và cụm nút chiêu. */
+.nst-coop-notes {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--safe-t) + 12px);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: min(420px, 46vw);
+  pointer-events: none;
+  z-index: 30;
+}
+html.nst-mode-run .nst-coop-notes { top: auto; bottom: calc(var(--safe-b) + 16px); flex-direction: column-reverse; }
+/* Mình gục: biểu ngữ chiếm giữa dưới, dòng báo lên giữa trên (dưới hàng khung máu). */
+html.nst-mode-run.nst-coop-downed .nst-coop-notes { top: calc(var(--safe-t) + 92px); bottom: auto; flex-direction: column; }
+.nst-coop-note {
+  max-width: 100%;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #0b0d14f0;
+  box-shadow: inset 0 0 0 1px var(--line-hi), 0 4px 12px #000c;
+  font: 600 13px/1.3 var(--body);
+  color: var(--paper);
+  text-align: center;
+  animation: nst-coop-note-in 0.25s ease-out;
+  transition: opacity 0.3s;
+}
+.nst-coop-note.bad { box-shadow: inset 0 0 0 1.5px var(--crimson-hi), 0 4px 12px #000c; }
+.nst-coop-note.out { opacity: 0; }
+@keyframes nst-coop-note-in { from { opacity: 0; transform: translateY(-6px); } }
+@media (max-height: 400px) {
+  .nst-coop-note { font-size: 12px; padding: 6px 12px; }
+}
+
+/* Ghi chú trong màn cài đặt lúc chơi chung. */
+.nst-coop-setnote { display: none; margin-top: 2px; font: 600 12px/1.3 var(--body); color: var(--crimson-hi); }
+.nst-coop-setnote.on { display: block; }

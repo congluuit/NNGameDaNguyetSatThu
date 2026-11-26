@@ -1,0 +1,390 @@
+/* Màn cây Nguyệt Ấn (tiền tố nst-sg-). Khung chung ở ../equipment/kit.css. */
+
+/* ---------------- Bảng vẽ ----------------
+ * Vị trí nút tính bằng px trong board.ts (layout.ts). Cỡ đĩa nút là --nd, nút gốc là --nc, đặt trên .nst-sg-field.
+ */
+.nst-sg-board {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 42% 48% at 50% 54%, #5c09143d 0, transparent 70%),
+    linear-gradient(180deg, #121520d9, #090a10e6);
+}
+/* Vòng ấn vẽ tay (sigil_board) sau các nút, tâm trùng nút gốc, quay rất chậm. Cỡ và tâm đặt bằng JS. */
+.nst-sg-seal {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  translate: -50% -50%;
+  opacity: 0.3;
+  background: radial-gradient(circle closest-side, #ff5a6a 0 30%, #c9ccd3 60%);
+  -webkit-mask: var(--nst-art-board) center / contain no-repeat;
+  mask: var(--nst-art-board) center / contain no-repeat;
+  animation: nst-sg-turn 240s linear infinite;
+  pointer-events: none;
+}
+.nst-art-board .nst-sg-seal { display: block; }
+@keyframes nst-sg-turn { to { rotate: 1turn; } }
+.nst-sg-field { --nd: 42px; --nc: 54px; position: absolute; inset: 4px 6px 10px; }
+.nst-sg-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.nst-sg-lines line { stroke-linecap: round; transition: stroke 0.2s; }
+/* Đường chưa mở: nét liền rất mờ, không gạch đứt cho đỡ rối mắt. */
+.nst-sg-lines line.locked { stroke: #c9ccd31c; stroke-width: 1.5; }
+.nst-sg-lines line.open { stroke: color-mix(in srgb, var(--bc) 42%, #2a2e3b); stroke-width: 2; }
+.nst-sg-lines line.lit { stroke: var(--bc); stroke-width: 3; filter: drop-shadow(0 0 3px var(--bc)); }
+.nst-sg-lines line.flow { display: none; }
+.nst-sg-lines line.flow.lit {
+  display: inline;
+  stroke: color-mix(in srgb, var(--bc) 35%, #fff);
+  stroke-width: 1.6;
+  stroke-dasharray: 3 13;
+  filter: none;
+  opacity: 0.85;
+  animation: nst-sg-flow 1.5s linear infinite;
+}
+@keyframes nst-sg-flow { to { stroke-dashoffset: -16; } }
+
+/* Gợi ý mờ ở giữa mép dưới (khoảng trống giữa nhánh Máu và Hồi phục), ẩn khi đang chọn nút. */
+.nst-sg-bhint {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  translate: -50% 0;
+  width: max-content;
+  max-width: 40%;
+  margin: 0;
+  text-align: center;
+  text-wrap: balance;
+  font: 600 11.5px/1.35 var(--body);
+  color: var(--silver-dim);
+  opacity: 0.75;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.nst-sg-board.picked .nst-sg-bhint { opacity: 0; }
+
+/* Nút: vùng chạm tối thiểu 44px, đĩa cỡ --nd, vòng tiến độ quanh đĩa, nhãn cấp nằm dưới đĩa. */
+.nst-sg-node {
+  --d: var(--nd);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(44px, calc(var(--d) + 8px));
+  height: max(44px, calc(var(--d) + 8px));
+  transform: translate(-50%, -50%);
+  padding: 0;
+  border: 0;
+  background: none;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 1;
+}
+.nst-sg-disc {
+  position: relative;
+  width: var(--d);
+  height: var(--d);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 34%, color-mix(in srgb, var(--bc) 22%, #1a1d28), #0b0d14 78%);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--bc) 45%, transparent), 0 3px 8px #000c;
+  color: color-mix(in srgb, var(--bc) 75%, #888);
+  transition: transform 0.12s, box-shadow 0.2s;
+}
+.nst-sg-glyph { position: relative; width: calc(var(--d) * 0.52); height: calc(var(--d) * 0.52); }
+.nst-art-glyphs .nst-sg-glyph { width: calc(var(--d) * 0.68); height: calc(var(--d) * 0.68); }
+.nst-sg-glyph svg { width: 100%; height: 100%; }
+.nst-sg-ring { position: absolute; inset: -4px; width: calc(100% + 8px); height: calc(100% + 8px); pointer-events: none; }
+.nst-sg-ring circle { fill: none; stroke-width: 3; }
+.nst-sg-ring .trk { stroke: #c9ccd31f; }
+.nst-sg-ring .arc { stroke: var(--bc); stroke-linecap: round; transition: stroke-dasharray 0.2s; }
+/* Vòng nở ra khi nút lên cấp (board.ts chạy bằng Web Animations). */
+.nst-sg-burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--d);
+  height: var(--d);
+  margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2);
+  border-radius: 50%;
+  border: 2px solid var(--bc);
+  box-shadow: 0 0 12px var(--bc), inset 0 0 8px var(--bc);
+  opacity: 0;
+  pointer-events: none;
+}
+.nst-sg-lv {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + var(--d) / 2 - 4px);
+  transform: translateX(-50%);
+  height: 15px;
+  padding: 0 5px;
+  border-radius: 8px;
+  background: #0b0d14;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bc) 55%, transparent);
+  font: 700 10.5px/15px var(--num);
+  font-variant-numeric: tabular-nums;
+  color: var(--paper);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.nst-sg-lv:empty { display: none; }
+.nst-sg-node:active .nst-sg-disc { transform: scale(0.93); }
+
+/* Chưa mở: tối, viền và ký hiệu ánh rất nhẹ màu nhánh để vẫn đọc ra nhánh nào. */
+.nst-sg-node.locked .nst-sg-disc {
+  background: #0b0d14d9;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--bc) 22%, #c9ccd31a);
+  color: color-mix(in srgb, var(--bc) 30%, #c9ccd333);
+}
+.nst-sg-node.locked .nst-sg-ring { display: none; }
+.nst-sg-node.has .nst-sg-disc {
+  color: var(--bc);
+  background: radial-gradient(circle at 50% 34%, color-mix(in srgb, var(--bc) 34%, #1a1d28), #0b0d14 80%);
+}
+.nst-sg-node.max .nst-sg-disc {
+  color: #fff;
+  background: radial-gradient(circle at 50% 34%, color-mix(in srgb, var(--bc) 60%, #1a1d28), color-mix(in srgb, var(--bc) 18%, #0b0d14) 82%);
+  box-shadow: inset 0 0 0 2px var(--bc), 0 0 14px color-mix(in srgb, var(--bc) 70%, transparent), 0 3px 8px #000c;
+}
+.nst-sg-node.max .nst-sg-lv { background: var(--bc); color: #0b0d14; }
+/* Nâng được ngay: nhịp sáng nhẹ. */
+.nst-sg-node.can .nst-sg-disc { animation: nst-sg-pulse 1.8s ease-in-out infinite; }
+@keyframes nst-sg-pulse {
+  50% { box-shadow: inset 0 0 0 2px var(--bc), 0 0 16px color-mix(in srgb, var(--bc) 80%, transparent), 0 3px 8px #000c; }
+}
+.nst-sg-node.sel { z-index: 2; }
+.nst-sg-node.sel .nst-sg-disc::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2px solid var(--paper);
+  box-shadow: 0 0 10px #ece4d488;
+}
+
+/* Nút gốc: trăng khuyết đỏ, lớn hơn. */
+.nst-sg-node.core { --d: var(--nc); }
+.nst-sg-node.core .nst-sg-glyph { color: var(--crimson-hi); filter: drop-shadow(0 0 6px #e0384a99); }
+
+/* ---------------- Thẻ cạnh ---------------- */
+.nst-sg-side {
+  position: relative;
+  flex: none;
+  width: 236px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.nst-sg-side.has { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--bc) 60%, transparent), 0 4px 14px #0009; }
+.nst-sg-desel {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--silver);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 1;
+}
+.nst-sg-desel svg { width: 16px; height: 16px; }
+.nst-sg-side:not(.has) .nst-sg-desel,
+.nst-sg-side:not(.has) .nst-sg-acts { display: none; }
+.nst-sg-sbody { flex: 1; min-height: 0; padding: 12px 14px 10px; }
+.nst-sg-acts { flex: none; display: flex; padding: 8px 10px 10px; border-top: 1px solid var(--line); }
+
+/* Tổng quan (chưa chọn nút): đầu thẻ, danh sách nhánh một cột, hiệu quả cả cây, dẫn truyện. */
+.nst-sg-intro { display: flex; flex-direction: column; gap: 6px; }
+.nst-sg-ihead { display: flex; align-items: center; gap: 10px; margin-bottom: 2px; }
+.nst-sg-itext { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.nst-sg-itext .nst-sg-bar { flex: none; height: 4px; margin-top: 2px; }
+.nst-sg-itext .nst-sg-bar i { background: var(--crimson-hi); }
+.nst-sg-prog { font: 600 12px/1.3 var(--body); color: var(--silver); }
+.nst-sg-crest {
+  position: relative;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px 16px 12px 15px;
+  display: grid;
+  place-items: center;
+  background: var(--crimson);
+  box-shadow: inset 0 0 0 2px var(--blood), inset 0 0 0 4px #e8c9c077, 0 4px 12px #000b;
+  color: var(--paper);
+}
+.nst-sg-crest svg { width: 26px; height: 26px; }
+.nst-sg-crest .nst-art-glyph { inset: 5px; }
+.nst-sg-sname { font: 800 16px/1.25 var(--title); color: var(--paper); text-shadow: 0 1px 0 #000; }
+.nst-sg-sec {
+  margin-top: 6px;
+  font: 700 11px/1.2 var(--body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--silver-dim);
+}
+.nst-sg-brs { display: flex; flex-direction: column; }
+.nst-sg-br {
+  position: relative;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  column-gap: 9px;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 6px 0 4px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+/* Vạch tiến độ mảnh dưới mỗi dòng nhánh: nền mờ (before), phần đã khắc màu nhánh dài theo --p (after). */
+.nst-sg-br::before,
+.nst-sg-br::after {
+  content: "";
+  position: absolute;
+  left: 35px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 1px;
+  pointer-events: none;
+}
+.nst-sg-br::before { right: 6px; background: #c9ccd317; }
+.nst-sg-br::after { width: calc((100% - 41px) * var(--p, 0) / 100); background: var(--bc); }
+.nst-sg-br:hover { background: #ffffff0b; }
+.nst-sg-br:active { transform: scale(0.98); }
+.nst-sg-bric { position: relative; width: 22px; height: 22px; color: var(--bc); }
+.nst-sg-bric svg { width: 100%; height: 100%; }
+.nst-sg-bric .nst-art-glyph { inset: -2px; }
+.nst-sg-brnm {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 600 13px/1.2 var(--body);
+  color: var(--paper);
+}
+.nst-sg-brn { font: 700 12px/1 var(--num); font-variant-numeric: tabular-nums; color: var(--paper); white-space: nowrap; }
+.nst-sg-brn i { font-style: normal; font-weight: 600; color: var(--silver-dim); }
+.nst-sg-br.full .nst-sg-brn { color: var(--bc); }
+/* Nhánh còn nút khắc được ngay: chấm sáng màu nhánh trước số. */
+.nst-sg-br.can .nst-sg-brn::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 6px 1px 0;
+  border-radius: 50%;
+  background: var(--bc);
+  box-shadow: 0 0 6px var(--bc);
+  vertical-align: middle;
+}
+.nst-sg-sum { margin: 0; display: flex; flex-direction: column; }
+.nst-sg-sum div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px;
+  border-bottom: 1px solid #c9ccd312;
+}
+.nst-sg-sum div:last-child { border-bottom: 0; }
+.nst-sg-sum dt { min-width: 0; font: 400 12.5px/1.3 var(--body); color: var(--silver); }
+.nst-sg-sum dd { margin: 0; font: 700 13px/1.3 var(--num); font-variant-numeric: tabular-nums; color: var(--paper); white-space: nowrap; }
+.nst-sg-none { margin: 0; padding: 2px 4px; font: 400 12.5px/1.4 var(--body); color: var(--silver-dim); }
+.nst-sg-lore { margin: 8px 0 0; font: italic 400 12px/1.5 var(--body); color: var(--silver-dim); }
+
+/* Chi tiết nút đang chọn. */
+.nst-sg-dhead { display: flex; align-items: center; gap: 10px; padding-right: 34px; }
+.nst-sg-dorb {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--bc);
+  background: radial-gradient(circle at 50% 34%, color-mix(in srgb, var(--bc) 30%, #1a1d28), #0b0d14 80%);
+  box-shadow: inset 0 0 0 2px var(--bc), 0 3px 8px #000c;
+}
+.nst-sg-dorb svg { width: 24px; height: 24px; }
+.nst-sg-dorb .nst-art-glyph { inset: 7px; }
+.nst-sg-dorb.core { color: var(--crimson-hi); }
+.nst-sg-dtext { min-width: 0; }
+.nst-sg-branch { font: 600 12.5px/1.35 var(--body); color: var(--bc); }
+.nst-sg-lvrow { display: flex; align-items: center; gap: 8px; margin-top: 10px; font: 600 13px/1.3 var(--body); }
+.nst-sg-lvrow b { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nst-sg-lvrow b.bump { animation: nst-sg-bump 0.35s ease-out; color: var(--bc); }
+@keyframes nst-sg-bump { 0% { transform: scale(1.25); } 100% { transform: none; } }
+.nst-sg-bar { flex: 1; height: 6px; border-radius: 3px; background: #c9ccd31f; overflow: hidden; }
+.nst-sg-bar i { display: block; height: 100%; border-radius: 3px; background: var(--bc); transition: width 0.2s; }
+.nst-sg-fx {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #07080c80;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+/* Tên chỉ số một dòng riêng, dưới là số đang cho và cấp kế, để thẻ hẹp không bẻ đôi tên. */
+.nst-sg-fxrow { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; row-gap: 2px; font: 400 13px/1.3 var(--body); color: var(--silver); }
+.nst-sg-fxrow .k { flex: 1 0 100%; min-width: 0; }
+.nst-sg-fxrow .v { font: 700 16px/1.2 var(--num); font-variant-numeric: tabular-nums; color: var(--paper); white-space: nowrap; }
+.nst-sg-fxrow .v.bump { display: inline-block; animation: nst-sg-bump 0.35s ease-out; color: var(--bc); }
+.nst-sg-fxrow .nx { font: 600 12px/1.3 var(--body); color: var(--good); white-space: nowrap; }
+.nst-sg-per { margin-top: 3px; font: 400 12px/1.3 var(--body); color: var(--silver-dim); }
+.nst-sg-req {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  margin: 8px 0 0;
+  font: 400 12.5px/1.4 var(--body);
+  color: #ffb0b8;
+}
+.nst-sg-req svg { flex: none; width: 15px; height: 15px; margin-top: 1px; }
+.nst-sg-cost {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font: 400 12.5px/1.3 var(--body);
+  color: var(--silver);
+}
+.nst-sg-cost .nst-eq-cost { font-size: 14px; }
+
+/* ---------------- Màn hẹp, màn thấp, màn lớn ---------------- */
+@media (max-width: 800px) {
+  .nst-sg-side { width: 216px; }
+  .nst-sg-sbody { padding: 10px 12px 8px; }
+}
+@media (max-height: 400px) {
+  .nst-sg-crest { width: 38px; height: 38px; }
+  .nst-sg-sname { font-size: 15px; }
+  .nst-sg-br { min-height: 34px; }
+  .nst-sg-bhint { font-size: 11px; bottom: 6px; }
+  .nst-sg-lvrow { margin-top: 8px; }
+  .nst-sg-fx, .nst-sg-cost { margin-top: 8px; }
+}
+@media (min-width: 1100px) and (min-height: 600px) {
+  .nst-sg-side { width: 290px; }
+  .nst-sg-bhint { font-size: 12.5px; bottom: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nst-sg-node.can .nst-sg-disc { animation: none; box-shadow: inset 0 0 0 2px var(--bc), 0 0 12px color-mix(in srgb, var(--bc) 70%, transparent); }
+  .nst-sg-seal, .nst-sg-lines line.flow.lit { animation: none; }
+}

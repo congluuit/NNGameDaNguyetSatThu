@@ -1,0 +1,137 @@
+/* Bộ juice dùng chung: lớp phủ hạt, chữ bay, chớp màn, hào quang độ hiếm, vệt sáng lướt. */
+
+/* ---------------- Lớp phủ ---------------- */
+.nst-juice {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+}
+.nst-juice-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nst-juice-flash { position: absolute; inset: 0; opacity: 0; mix-blend-mode: screen; }
+
+/* Chữ bay: số dày viền mực đen. */
+.nst-juice-float {
+  position: absolute;
+  white-space: nowrap;
+  font: 800 19px/1 "Be Vietnam Pro", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  color: var(--fc, #7be08f);
+  text-shadow:
+    2px 0 0 #07080c, -2px 0 0 #07080c, 0 2px 0 #07080c, 0 -2px 0 #07080c,
+    1.5px 1.5px 0 #07080c, -1.5px 1.5px 0 #07080c, 1.5px -1.5px 0 #07080c, -1.5px -1.5px 0 #07080c,
+    0 0 12px color-mix(in srgb, var(--fc, #7be08f) 70%, transparent);
+}
+.nst-juice-float.big { font-size: 26px; }
+
+/* Khối bay (flyTo): tròn, viền và quầng màu, hình SVG ở giữa tô theo màu đó. */
+.nst-juice-fly {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--fc, #ece4d4);
+  background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--fc, #ece4d4) 35%, #161923), #0b0d14 80%);
+  box-shadow: inset 0 0 0 2px var(--fc, #ece4d4), 0 0 16px var(--fc, #ece4d4), 0 0 34px color-mix(in srgb, var(--fc, #ece4d4) 50%, transparent);
+}
+.nst-juice-fly svg { width: 60%; height: 60%; }
+.nst-juice-float.gold { --fc: #f0c060; }
+
+/* ---------------- Hào quang độ hiếm ---------------- */
+.nst-aura-host { position: relative; isolation: isolate; }
+.nst-aura {
+  position: absolute;
+  inset: -32%;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--ac) 60%, transparent) 26%, color-mix(in srgb, var(--ac) 22%, transparent) 46%, transparent 68%);
+  animation: nst-aura-breathe 2.6s ease-in-out infinite;
+}
+.nst-aura.epic { --ac: #b77be6; }
+.nst-aura.legend { --ac: #e9a13a; inset: -44%; animation-duration: 2.2s; }
+/* Đốm sáng nhấp nháy quanh ô. */
+.nst-aura::after {
+  content: "";
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 16% 30%, #fff 0 1.1px, transparent 2px),
+    radial-gradient(circle at 84% 24%, #fff 0 0.9px, transparent 1.8px),
+    radial-gradient(circle at 74% 84%, #fff 0 1.2px, transparent 2.1px),
+    radial-gradient(circle at 26% 80%, #fff 0 0.8px, transparent 1.6px);
+  animation: nst-twinkle 1.7s ease-in-out infinite alternate;
+}
+/* Tia sáng xoay chậm phía sau (Huyền thoại). */
+.nst-rays {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--ac) 75%, #fff) 0deg 5deg, transparent 5deg 24deg);
+  -webkit-mask: radial-gradient(circle, transparent 28%, #000 36%, transparent 70%);
+  mask: radial-gradient(circle, transparent 28%, #000 36%, transparent 70%);
+  opacity: 0.75;
+  animation: nst-rays-spin 10s linear infinite;
+}
+@keyframes nst-aura-breathe {
+  0%, 100% { opacity: 0.5; scale: 0.9; }
+  50% { opacity: 1; scale: 1.05; }
+}
+@keyframes nst-twinkle {
+  0% { opacity: 0.15; scale: 0.92; }
+  100% { opacity: 1; scale: 1.04; }
+}
+@keyframes nst-rays-spin { to { rotate: 360deg; } }
+
+/* Vệt sáng lướt chéo qua ô, nằm trên biểu tượng. Ô chứa phải có bo góc (vệt cắt theo bo góc). */
+.nst-shine {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+.nst-shine::before {
+  content: "";
+  position: absolute;
+  top: -30%;
+  bottom: -30%;
+  left: 0;
+  width: 36%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  transform: translateX(-170%) skewX(-18deg);
+  animation: nst-shine 3.4s ease-in-out infinite;
+  animation-delay: var(--jd, 0s);
+}
+.nst-shine.slow::before { animation-duration: 6s; opacity: 0.55; }
+@keyframes nst-shine {
+  0% { transform: translateX(-170%) skewX(-18deg); }
+  30%, 100% { transform: translateX(400%) skewX(-18deg); }
+}
+
+/* Huy hiệu cấp đạt tối đa (ô đồ màn Trang bị): nền vàng, chữ mực, vệt sáng lướt. */
+.nst-eq-lv.max {
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffe29a, #e9a13a 55%, #b8701c);
+  box-shadow: inset 0 0 0 1.2px #fff6, 0 0 8px #f0c06099;
+  color: #2a1606;
+}
+.nst-eq-lv.max::after {
+  content: "";
+  position: absolute;
+  inset: -40% auto -40% 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, #fffc, transparent);
+  transform: translateX(-150%) skewX(-20deg);
+  animation: nst-shine 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nst-aura, .nst-aura::after, .nst-rays, .nst-shine::before, .nst-eq-lv.max::after { animation: none; }
+  .nst-shine { display: none; }
+}

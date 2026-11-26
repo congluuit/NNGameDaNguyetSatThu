@@ -1,0 +1,32 @@
+/* Ảnh vẽ tay (art.ts): món đồ (equip_icons) và ký hiệu nút ấn (sigil_glyphs).
+ * Ảnh chỉ bật khi <html> có lớp nst-art-* (ảnh đã nạp). Thẻ ảnh đứng ngay trước SVG dự phòng, ảnh bật thì ẩn SVG.
+ */
+.nst-art-item {
+  display: none;
+  position: absolute;
+  inset: 10%;
+  background: var(--nst-art-items) no-repeat;
+  background-size: 600% 300%;
+  background-position: calc(var(--ax) * 20%) calc(var(--ay) * 50%);
+  filter: drop-shadow(0 2px 1.5px #000d);
+  pointer-events: none;
+}
+.nst-art-items .nst-art-item { display: block; }
+.nst-art-items .nst-art-item + svg { display: none; }
+.nst-art-glyph {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  -webkit-mask: var(--nst-art-glyphs) no-repeat;
+  mask: var(--nst-art-glyphs) no-repeat;
+  -webkit-mask-size: 600% 300%;
+  mask-size: 600% 300%;
+  -webkit-mask-position: calc(var(--gx) * 20%) calc(var(--gy) * 50%);
+  mask-position: calc(var(--gx) * 20%) calc(var(--gy) * 50%);
+  pointer-events: none;
+}
+.nst-art-glyphs .nst-art-glyph { display: block; }
+.nst-art-glyphs .nst-art-glyph + svg { display: none; }
+/* Ô đồ tròn dùng chung (.nst-camp-item: Codex, màn kết quả, rương): ảnh món nằm trong vòng màu độ hiếm. */
+.nst-art-items .nst-camp-item .nst-art-item { inset: 9%; }

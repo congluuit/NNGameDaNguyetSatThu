@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thử trại lửa</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #07080c; color: #e8e2d6; font: 12px system-ui, sans-serif; }
+      #view { display: block; width: 100%; height: 100%; outline: none; touch-action: none; }
+      #panel { position: fixed; left: 8px; bottom: 8px; width: 170px; background: rgba(12, 13, 18, 0.86); border: 1px solid #3a2a2c; border-radius: 8px; padding: 6px; }
+      #panel.hidden { display: none; }
+      #panel button { display: block; width: 100%; margin: 2px 0; padding: 4px 6px; text-align: left; background: #20222b; color: inherit; border: 1px solid #343744; border-radius: 5px; cursor: pointer; }
+      #stats { margin-top: 4px; white-space: pre; font: 10px monospace; color: #9aa; }
+      /* Khung giả lập giao diện trại lửa (theo src/ui/camp/shell.css ở màn thấp) để soát bố cục (?ui=0 để tắt). */
+      .mock { position: fixed; pointer-events: none; border: 1px dashed rgba(230, 200, 190, 0.45); background: rgba(20, 8, 10, 0.35); }
+      .mock.res { left: 14px; top: 8px; width: 300px; height: 84px; border-radius: 6px; }
+      .mock.btn { width: 52px; height: 52px; border-radius: 50%; }
+      .mock.sortie { width: 86px; height: 86px; border-radius: 50%; }
+      /* Dấu đầu nhân vật phụ (vị trí npcScreenPos), ?marks=0 để tắt. */
+      .mark { position: fixed; pointer-events: none; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #e0384a; box-shadow: 0 0 0 2px #f5dcd4; display: none; }
+      .mark span { position: absolute; left: 12px; top: -4px; font: 10px monospace; color: #f5dcd4; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <canvas id="view" tabindex="0"></canvas>
+    <div id="mock"></div>
+    <div id="panel">
+      <div id="buttons"></div>
+      <div id="stats"></div>
+    </div>
+    <script type="module" src="/src/render/dev/campDemo.ts"></script>
+  </body>
+</html>

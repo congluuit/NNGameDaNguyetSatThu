@@ -1,0 +1,236 @@
+/*
+ * Khung chung của màn Trang bị và màn Nguyệt Ấn (tiền tố nst-eq-). Tự đứng được, không cần camp.css:
+ * token màu khai báo lại trên gốc màn, cùng giá trị với hud.css và camp.css. Token font ở src/ui/typography.css.
+ * Tiêu đề và nút dùng --title, con số dùng --num, chữ đọc dùng --body. Cỡ chữ đọc tối thiểu 12px (11px ở màn thấp).
+ */
+.nst-eq-screen {
+  --ink: #0b0d14;
+  --ink-2: #141720;
+  --ink-3: #1d2130;
+  --crimson: #b3122a;
+  --crimson-hi: #e0384a;
+  --blood: #5c0914;
+  --silver: #c9ccd3;
+  --silver-dim: #a2a5ae;
+  --paper: #ece4d4;
+  --gold: #e9b65a;
+  --shard: #ff6b7a;
+  --good: #7fdc8c;
+  --bad: #ff7272;
+  --line: #c9ccd326;
+  --line-hi: #c9ccd355;
+  --panel: linear-gradient(180deg, #151822e6, #0b0d14eb);
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: none;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: calc(env(safe-area-inset-top, 0px) + 6px) calc(env(safe-area-inset-right, 0px) + 10px)
+    calc(env(safe-area-inset-bottom, 0px) + 8px) calc(env(safe-area-inset-left, 0px) + 10px);
+  /* Nền tối mờ: hai mép đậm, giữa dưới nhạt hơn để vẫn thấy ánh lửa trại phía sau. */
+  background:
+    radial-gradient(ellipse 46% 60% at 50% 78%, #0b0d1466, transparent 75%),
+    linear-gradient(90deg, #07080ce6 0%, #07080cbf 38%, #07080cbf 62%, #07080ce6 100%);
+  color: var(--paper);
+  font-family: var(--body);
+  pointer-events: auto;
+  touch-action: none;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.nst-eq-screen.on { display: flex; animation: nst-eq-in 0.22s ease-out; }
+@keyframes nst-eq-in { from { opacity: 0; transform: translateY(6px); } }
+.nst-eq-screen *,
+.nst-eq-screen *::before,
+.nst-eq-screen *::after { box-sizing: border-box; }
+:where(.nst-eq-screen button) {
+  font-family: var(--body);
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.nst-eq-screen svg { display: block; }
+.nst-eq-screen button:focus-visible { outline: 2px solid var(--silver); outline-offset: 2px; }
+
+/* ---------------- Hàng tiêu đề ---------------- */
+.nst-eq-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-bottom: 6px;
+}
+/* Ấn triện đỏ có trăng khuyết bạc, đứng trước tiêu đề. */
+.nst-eq-seal {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px 10px 7px 9px;
+  background: var(--crimson);
+  box-shadow: inset 0 0 0 1.5px var(--blood), inset 0 0 0 3px #e8c9c077, 0 2px 6px #000a;
+  color: var(--paper);
+  display: grid;
+  place-items: center;
+}
+.nst-eq-seal svg { width: 20px; height: 20px; }
+.nst-eq-title {
+  margin: 0;
+  font: 800 21px/1.15 var(--title);
+  letter-spacing: 0.02em;
+  color: var(--paper);
+  text-shadow: 0 2px 0 #000;
+  white-space: nowrap;
+}
+.nst-eq-headmid { flex: 1; min-width: 0; display: flex; align-items: center; }
+.nst-eq-pills { display: flex; gap: 6px; flex: none; }
+.nst-eq-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 11px 0 4px;
+  border-radius: 999px;
+  background: #07080cd9;
+  box-shadow: inset 0 0 0 1px var(--line-hi), 0 1px 4px #0008;
+  font: 700 13px/1 var(--num);
+  font-variant-numeric: tabular-nums;
+  color: var(--paper);
+  white-space: nowrap;
+}
+.nst-eq-pill-ic {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #ffffff12;
+  color: var(--c, var(--silver));
+}
+.nst-eq-pill-ic svg { width: 15px; height: 15px; }
+.nst-eq-pill.gold { --c: var(--gold); }
+.nst-eq-pill.shard { --c: var(--shard); }
+.nst-eq-pill.bag { --c: var(--silver); }
+.nst-eq-pill.full b { color: var(--bad); }
+
+.nst-eq-close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #0b0d14d9;
+  box-shadow: inset 0 0 0 1.5px var(--line-hi), 0 2px 8px #000a;
+  color: var(--silver);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.nst-eq-close svg { width: 18px; height: 18px; }
+.nst-eq-close:hover { color: #fff; box-shadow: inset 0 0 0 1.5px var(--silver), 0 2px 8px #000a; }
+.nst-eq-close:active { transform: scale(0.94); }
+
+.nst-eq-body { position: relative; flex: 1; min-height: 0; display: flex; gap: 10px; }
+
+/* Bảng nền mực dùng chung. */
+.nst-eq-panel {
+  border-radius: 22px;
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--line), 0 4px 14px #0009;
+}
+
+/* Giá nhỏ trong nút. */
+.nst-eq-cost {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font: 700 12.5px/1 var(--num);
+  color: var(--c, var(--paper));
+  white-space: nowrap;
+}
+.nst-eq-cost svg { width: 14px; height: 14px; }
+.nst-eq-cost.gold { --c: var(--gold); }
+.nst-eq-cost.shard { --c: var(--shard); }
+.nst-eq-cost.short { --c: var(--bad); }
+
+/* Nút viên thuốc trong thẻ chi tiết. */
+.nst-eq-btn {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 999px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font: 800 14px/1.1 var(--title);
+  color: var(--paper);
+  background: #1d2130;
+  box-shadow: inset 0 0 0 1.5px var(--line-hi), 0 3px 10px #000a;
+  cursor: pointer;
+  touch-action: none;
+  white-space: nowrap;
+}
+.nst-eq-btn:active,
+.nst-eq-btn.held { transform: scale(0.97); }
+.nst-eq-btn.main {
+  background: linear-gradient(180deg, #c0162f, #800b1c);
+  box-shadow: inset 0 0 0 2px var(--blood), inset 0 0 0 3.5px #e8c9c055, 0 3px 10px #000b;
+}
+.nst-eq-btn.danger { background: #2a0810; box-shadow: inset 0 0 0 1.5px #e0384a99, 0 3px 10px #000a; }
+.nst-eq-btn.armed { background: var(--crimson-hi); box-shadow: inset 0 0 0 2px #ffd0d5, 0 0 14px #e0384a99; }
+.nst-eq-btn.dim { opacity: 0.45; filter: grayscale(0.5); }
+.nst-eq-btn.hide { display: none; }
+
+/* Thông báo ngắn. */
+.nst-eq-toast {
+  position: absolute;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+  transform: translate(-50%, 6px);
+  max-width: 80%;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: #0b0d14f2;
+  box-shadow: inset 0 0 0 1.5px var(--line-hi), 0 4px 14px #000c;
+  font: 600 13px/1.3 var(--body);
+  color: var(--paper);
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s, transform 0.18s;
+  z-index: 30;
+}
+.nst-eq-toast.on { opacity: 1; transform: translate(-50%, 0); }
+.nst-eq-toast.bad { box-shadow: inset 0 0 0 1.5px var(--crimson-hi), 0 4px 14px #000c; }
+.nst-eq-toast.good { box-shadow: inset 0 0 0 1.5px var(--good), 0 4px 14px #000c; }
+
+/* Cuộn gọn. */
+.nst-eq-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: #c9ccd344 transparent;
+}
+.nst-eq-scroll::-webkit-scrollbar { width: 4px; }
+.nst-eq-scroll::-webkit-scrollbar-thumb { background: #c9ccd344; border-radius: 4px; }
+
+/* Ảnh vẽ món đồ và ký hiệu nút ấn: quy tắc chung nằm ở ../art.css (art.ts tự nạp). */
+
+@media (max-height: 400px) {
+  .nst-eq-title { font-size: 18px; }
+  .nst-eq-head { margin-bottom: 4px; }
+  .nst-eq-btn { min-height: 46px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nst-eq-screen.on { animation: none; }
+}

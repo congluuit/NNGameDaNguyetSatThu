@@ -1,0 +1,316 @@
+{
+  "sources": {
+    "medieval": {
+      "dir": "KayKit-Medieval-Hexagon-Pack-1.0",
+      "grade": {
+        "sat": 0.95,
+        "val": 0.62
+      }
+    },
+    "halloween": {
+      "dir": "KayKit-Halloween-Bits-1.0",
+      "grade": {
+        "sat": 0.85,
+        "val": 0.8
+      }
+    },
+    "survival": {
+      "dir": "kenney-survival/x/Models/GLB format",
+      "grade": {
+        "sat": 0.62,
+        "val": 0.46
+      }
+    },
+    "nature": {
+      "dir": "kenney-nature/x/Models/GLTF format",
+      "grade": {
+        "sat": 0.62,
+        "val": 0.46
+      }
+    }
+  },
+  "warmRule": {
+    "minVal": 0.78,
+    "minSat": 0.3,
+    "hueMin": 22,
+    "hueMax": 62
+  },
+  "pieces": [
+    {
+      "id": "rockA",
+      "src": "medieval",
+      "file": "rock_single_A.gltf",
+      "scale": 4
+    },
+    {
+      "id": "rockB",
+      "src": "medieval",
+      "file": "rock_single_B.gltf",
+      "scale": 4
+    },
+    {
+      "id": "rockD",
+      "src": "medieval",
+      "file": "rock_single_D.gltf",
+      "scale": 4
+    },
+    {
+      "id": "pineB",
+      "src": "medieval",
+      "file": "tree_single_B.gltf",
+      "scale": 6
+    },
+    {
+      "id": "deadLarge",
+      "src": "halloween",
+      "file": "tree_dead_large.gltf",
+      "scale": 1
+    },
+    {
+      "id": "deadMedium",
+      "src": "halloween",
+      "file": "tree_dead_medium.gltf",
+      "scale": 1
+    },
+    {
+      "id": "deadSmall",
+      "src": "halloween",
+      "file": "tree_dead_small.gltf",
+      "scale": 1
+    },
+    {
+      "id": "candles",
+      "src": "halloween",
+      "file": "candle_triple.gltf",
+      "scale": 0.6,
+      "wick": "#61534b",
+      "flame": 0.06
+    },
+    {
+      "id": "stumpK",
+      "src": "survival",
+      "file": "tree-trunk.glb",
+      "scale": 2.6
+    },
+    {
+      "id": "stumpOld",
+      "src": "nature",
+      "file": "stump_old.glb",
+      "scale": 2.2
+    },
+    {
+      "id": "mushRed",
+      "src": "nature",
+      "file": "mushroom_redGroup.glb",
+      "scale": 1.6,
+      "glowMaterials": {
+        "cold": [
+          "colorRed"
+        ]
+      }
+    },
+    {
+      "id": "mushTan",
+      "src": "nature",
+      "file": "mushroom_tanGroup.glb",
+      "scale": 1.6,
+      "glowMaterials": {
+        "cold": [
+          "colorTan"
+        ]
+      }
+    },
+    {
+      "id": "bush",
+      "src": "nature",
+      "file": "plant_bushLarge.glb",
+      "scale": 2.4
+    },
+    {
+      "id": "grass",
+      "src": "nature",
+      "file": "grass_large.glb",
+      "scale": 2.0
+    },
+    {
+      "id": "pineDark",
+      "src": "nature",
+      "file": "tree_pineTallA_detailed.glb",
+      "scale": 5
+    },
+    {
+      "id": "thinDark",
+      "src": "nature",
+      "file": "tree_thin_dark.glb",
+      "scale": 4
+    }
+  ],
+  "npcs": [
+    {
+      "id": "smith",
+      "src": "meshy",
+      "dir": "rigged",
+      "file": "smith.glb",
+      "tex": 1024,
+      "grade": {
+        "sat": 0.95,
+        "val": 0.95
+      },
+      "clips": {
+        "idle": {
+          "anim": "Idle"
+        },
+        "fidget": {
+          "anim": "Confused_Scratch"
+        }
+      }
+    },
+    {
+      "id": "keeper",
+      "src": "meshy",
+      "dir": "rigged",
+      "file": "keeper.glb",
+      "tex": 1024,
+      "grade": {
+        "sat": 0.95,
+        "val": 0.95
+      },
+      "clips": {
+        "idle": {
+          "anim": "Idle_3"
+        },
+        "fidget": {
+          "anim": "Formal_Bow"
+        }
+      }
+    },
+    {
+      "id": "merchant",
+      "src": "meshy",
+      "dir": "rigged",
+      "file": "merchant.glb",
+      "tex": 1024,
+      "grade": {
+        "sat": 0.95,
+        "val": 0.95
+      },
+      "clips": {
+        "idle": {
+          "anim": "Idle_02"
+        },
+        "fidget": {
+          "anim": "Wave_One_Hand"
+        }
+      }
+    }
+  ],
+  "meshy": {
+    "dir": "props",
+    "atlasSize": 2048,
+    "webpQuality": 80,
+    "grade": {
+      "sat": 0.85,
+      "val": 0.9
+    },
+    "pieces": [
+      {
+        "id": "mForge",
+        "file": "forge_7.glb",
+        "tris": 5000,
+        "tex": 1024,
+        "length": 3.0
+      },
+      {
+        "id": "mCart",
+        "file": "cart_12.glb",
+        "tris": 4000,
+        "tex": 1024,
+        "height": 2.3
+      },
+      {
+        "id": "mTent",
+        "file": "tent_8.glb",
+        "tris": 4000,
+        "tex": 1024,
+        "height": 2.3
+      },
+      {
+        "id": "mBanner",
+        "file": "banner_9.glb",
+        "tris": 2500,
+        "tex": 512,
+        "height": 2.7
+      },
+      {
+        "id": "mRack",
+        "file": "wrack_2.glb",
+        "tris": 3000,
+        "tex": 512,
+        "height": 1.7
+      },
+      {
+        "id": "mLantern",
+        "file": "lantern_12.glb",
+        "tris": 2000,
+        "tex": 512,
+        "height": 2.5
+      },
+      {
+        "id": "mChest",
+        "file": "chest_8.glb",
+        "tris": 2500,
+        "tex": 512,
+        "height": 0.75
+      },
+      {
+        "id": "mCrates",
+        "file": "barrel_0.glb",
+        "tris": 3000,
+        "tex": 512,
+        "height": 1.15
+      },
+      {
+        "id": "mAltar",
+        "file": "altar_0.glb",
+        "tris": 3000,
+        "tex": 512,
+        "length": 1.6
+      },
+      {
+        "id": "mFirePit",
+        "file": "campfire_12.glb",
+        "tris": 2500,
+        "tex": 512,
+        "length": 1.7
+      },
+      {
+        "id": "mLog",
+        "file": "log_13.glb",
+        "tris": 1500,
+        "tex": 512,
+        "length": 1.9
+      },
+      {
+        "id": "mFirewood",
+        "file": "firewood_0.glb",
+        "tris": 2500,
+        "tex": 512,
+        "length": 1.5
+      },
+      {
+        "id": "mRock",
+        "file": "rock_19.glb",
+        "tris": 1000,
+        "tex": 512,
+        "length": 1.4
+      },
+      {
+        "id": "mDeadTree",
+        "file": "deadtree_19.glb",
+        "tris": 1400,
+        "tex": 512,
+        "height": 4.6
+      }
+    ]
+  }
+}

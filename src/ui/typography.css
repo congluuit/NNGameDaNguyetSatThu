@@ -1,0 +1,57 @@
+/*
+ * Chữ của game. Một bộ token dùng chung cho mọi màn (HUD trận, trại lửa, trang bị, co-op, truyện,
+ * màn hướng dẫn cài PWA), khai báo một lần ở đây. Các file css khác chỉ dùng token, không tự đặt họ chữ.
+ *
+ * Hai họ chữ, chia theo vai trò:
+ * - var(--title): chữ viết tay nét mực (Shantell Sans). Tiêu đề màn, tên (ải, đồ, quái, NPC), nút,
+ *   nhãn ngắn viết hoa, chữ nổi giữa trận (combo, biểu ngữ, tên boss).
+ * - var(--num): cùng họ viết tay, cho mọi con số (máu, sát thương, tài nguyên, lực chiến, đếm phòng).
+ * - var(--body): chữ đọc (Be Vietnam Pro). Mô tả, hội thoại, ghi chú, đoạn văn dài.
+ *
+ * Viền mực: chữ viết tay nằm trên cảnh 3D hoặc làm tiêu đề có nét đen vẽ dưới mặt chữ, giống nét viền
+ * nhân vật. Dùng var(--ink-stroke) với paint-order để nét nằm ngoài mặt chữ, dày theo cỡ chữ.
+ * Danh sách chữ có viền mực nằm cuối file, thêm màn mới thì thêm bộ chọn vào đó.
+ *
+ * Chữ viết tay không giãn chữ quá 0.04em (dấu tiếng Việt rời khỏi chữ). Độ đậm viết tay: 800 cho tiêu đề
+ * và số, 700 cho nút và nhãn. Shantell Sans dừng ở 800, đặt 900 cũng ra 800.
+ */
+:root {
+  --font-hand: "Shantell Sans Variable", "Be Vietnam Pro", "Arial Black", system-ui, sans-serif;
+  --font-text: "Be Vietnam Pro", system-ui, "Segoe UI", Roboto, sans-serif;
+  --title: var(--font-hand);
+  --num: var(--font-hand);
+  --body: var(--font-text);
+  --ink-stroke: 0.2em;
+  --ink-drop: 0 0.08em 0 #000;
+  /* Độ viết tay của Shantell Sans: 0 là nét chữ in, 100 là viết tay hẳn. Font khác bỏ qua trục này. */
+  font-variation-settings: "INFM" 70;
+}
+
+/* ---------------- Viền mực ---------------- */
+/* Chữ nằm thẳng trên cảnh 3D (HUD trận, trại lửa) và tiêu đề lớn của từng màn. Chữ trong thẻ, viên thuốc
+   có nền riêng thì không cần viền. */
+.nst-banner-title,
+.nst-banner-sub,
+.nst-modal-title,
+.nst-combo-label,
+.nst-combo-tier,
+.nst-combo-mult,
+.nst-intro-name,
+.nst-boss-head,
+.nst-reward-title,
+.nst-result-title,
+.nst-camp-hero,
+.nst-camp-power,
+.nst-camp-title,
+.nst-camp-rbtn-label,
+.nst-npc-name,
+.nst-eq-title,
+.nst-story-title,
+.nst-coop-down-title,
+.nst-coop-nametag,
+.nst-coop-ring-name,
+.nst-coop-mate-name,
+.nst-ink {
+  -webkit-text-stroke: var(--ink-stroke) #000;
+  paint-order: stroke fill;
+}

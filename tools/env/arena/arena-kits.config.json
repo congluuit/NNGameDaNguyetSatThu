@@ -1,0 +1,691 @@
+{
+  "_ghi_chu": "Bảng chọn model cho ba bộ đạo cụ phòng đấu. src là <gói>/<file>, gói: dungeon (KayKit Dungeon Remastered), halloween (KayKit Halloween Bits), nature (Kenney Nature Kit), space (Kenney Space Kit). Màu sRGB 0..1. colors ghi đè màu theo tên vật liệu gốc, tint nhân thêm, glow là các vật liệu tách sang lưới phát sáng. height co đều về chiều cao đích (mét). parts gộp nhiều nguồn vào một khóa (scale, rotY độ, offset). origin keep giữ gốc của file (đuốc, cờ gắn tường). pivotNode giữ điểm xoay ở nút đó (cánh cổng). Món mẫu Meshy nằm trong meshy.pieces của từng chủ đề: key, file (trong --meshy-dl), tris (tam giác đích), tex (cạnh ô atlas), height hoặc width hoặc length (mét), rotY, sink (mét lún xuống sàn), grade (sat, val), glow (luật tách phần tự phát sáng theo màu texture: hueMin, hueMax, minSat, minVal, minY; hoặc all), split (left, right: nửa cánh cổng, gốc ở bản lề), shareTex (dùng chung ô texture của khóa khác).",
+  "themes": {
+    "forest": {
+      "parts": {
+        "wall": {
+          "src": "dungeon/wall.glb",
+          "tint": [
+            0.87,
+            0.96,
+            1.0
+          ]
+        },
+        "wall_broken": {
+          "src": "dungeon/wall_broken.glb",
+          "tint": [
+            0.87,
+            0.96,
+            1.0
+          ]
+        },
+        "barrier_col": {
+          "src": "dungeon/barrier_column.glb",
+          "tint": [
+            0.87,
+            0.96,
+            1.0
+          ]
+        },
+        "torch": {
+          "src": "dungeon/torch_mounted.glb",
+          "origin": "keep",
+          "tint": [
+            1.0,
+            0.99,
+            0.96
+          ]
+        },
+        "banner": {
+          "src": "dungeon/banner_patternA_red.glb",
+          "origin": "keep",
+          "tint": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pebble_a": {
+          "src": "nature/stone_smallA.glb",
+          "colors": {
+            "stone": [
+              0.33,
+              0.35,
+              0.36
+            ]
+          }
+        }
+      },
+      "meshy": {
+        "pieces": [
+          {
+            "key": "tree_a",
+            "file": "deadtree_15.glb",
+            "tris": 900,
+            "tex": 512,
+            "height": 5.07
+          },
+          {
+            "key": "tree_b",
+            "file": "deadtree_8.glb",
+            "tris": 900,
+            "tex": 512,
+            "height": 4.6
+          },
+          {
+            "key": "stump",
+            "file": "stump_18.glb",
+            "tris": 650,
+            "tex": 256,
+            "height": 0.67
+          },
+          {
+            "key": "roots",
+            "file": "roots_2.glb",
+            "tris": 1000,
+            "tex": 256,
+            "length": 2.4
+          },
+          {
+            "key": "rock_a",
+            "file": "mossrock_7.glb",
+            "tris": 600,
+            "tex": 256,
+            "length": 1.02,
+            "grade": {
+              "sat": 0.55,
+              "val": 0.62
+            }
+          },
+          {
+            "key": "rock_c",
+            "file": "mossrock_16.glb",
+            "tris": 600,
+            "tex": 256,
+            "length": 1.07,
+            "grade": {
+              "sat": 0.55,
+              "val": 0.62
+            }
+          },
+          {
+            "key": "rock_tall",
+            "file": "mossrock_1.glb",
+            "tris": 650,
+            "tex": 256,
+            "height": 1.0
+          },
+          {
+            "key": "mushroom_a",
+            "file": "mushroom_3.glb",
+            "tris": 800,
+            "tex": 256,
+            "height": 0.25,
+            "glow": {
+              "hueMin": 60,
+              "hueMax": 175,
+              "minSat": 0.28,
+              "minVal": 0.42,
+              "minY": 0.45
+            }
+          },
+          {
+            "key": "mushroom_c",
+            "file": "mushroom_16.glb",
+            "tris": 800,
+            "tex": 256,
+            "height": 0.25,
+            "glow": {
+              "hueMin": 120,
+              "hueMax": 220,
+              "minSat": 0.15,
+              "minVal": 0.2,
+              "minY": 0.35
+            }
+          },
+          {
+            "key": "bush",
+            "file": "thorn_13.glb",
+            "tris": 650,
+            "tex": 256,
+            "height": 0.36
+          },
+          {
+            "key": "bones",
+            "file": "bones_11.glb",
+            "tris": 700,
+            "tex": 256,
+            "length": 0.9
+          },
+          {
+            "key": "pillar",
+            "file": "pillar_3.glb",
+            "tris": 650,
+            "tex": 512,
+            "height": 4.0
+          },
+          {
+            "key": "pillar_deco",
+            "file": "pillar_16.glb",
+            "tris": 700,
+            "tex": 256,
+            "height": 4.0
+          },
+          {
+            "key": "statue",
+            "file": "statue_0.glb",
+            "tris": 2500,
+            "tex": 256,
+            "length": 3.6,
+            "grade": {
+              "sat": 0.7,
+              "val": 0.72
+            }
+          },
+          {
+            "key": "gate_frame",
+            "file": "ruinarch_18.glb",
+            "tris": 2500,
+            "tex": 512,
+            "width": 5.4
+          },
+          {
+            "key": "gate_left",
+            "file": "woodgate_8.glb",
+            "tris": 2000,
+            "tex": 256,
+            "width": 3.0,
+            "split": "right"
+          },
+          {
+            "key": "gate_right",
+            "file": "woodgate_8.glb",
+            "tris": 2000,
+            "tex": 256,
+            "width": 3.0,
+            "split": "left",
+            "shareTex": "gate_left"
+          }
+        ]
+      }
+    },
+    "crystal": {
+      "parts": {
+        "ridge_tall": {
+          "src": "nature/rock_tallA.glb",
+          "colors": {
+            "dirt": [
+              0.27,
+              0.31,
+              0.36
+            ],
+            "grass": [
+              0.21,
+              0.31,
+              0.35
+            ],
+            "_defaultMat": [
+              0.25,
+              0.28,
+              0.32
+            ]
+          }
+        },
+        "ridge_tall_b": {
+          "src": "nature/rock_tallB.glb",
+          "colors": {
+            "dirt": [
+              0.27,
+              0.31,
+              0.36
+            ],
+            "grass": [
+              0.21,
+              0.31,
+              0.35
+            ],
+            "_defaultMat": [
+              0.25,
+              0.28,
+              0.32
+            ]
+          }
+        },
+        "ridge_low": {
+          "src": "nature/rock_largeD.glb",
+          "colors": {
+            "dirt": [
+              0.27,
+              0.31,
+              0.36
+            ],
+            "grass": [
+              0.21,
+              0.31,
+              0.35
+            ],
+            "_defaultMat": [
+              0.25,
+              0.28,
+              0.32
+            ]
+          }
+        },
+        "ridge_boulder": {
+          "src": "space/meteor_detailed.glb",
+          "colors": {
+            "rockTrack": [
+              0.25,
+              0.28,
+              0.32
+            ]
+          }
+        },
+        "pebble_a": {
+          "src": "nature/rock_smallA.glb",
+          "colors": {
+            "dirt": [
+              0.27,
+              0.3,
+              0.34
+            ],
+            "grass": [
+              0.22,
+              0.3,
+              0.33
+            ]
+          }
+        }
+      },
+      "meshy": {
+        "pieces": [
+          {
+            "key": "shard",
+            "file": "crystal2_1.glb",
+            "tris": 600,
+            "tex": 256,
+            "height": 1.0,
+            "glow": {
+              "hueMin": 150,
+              "hueMax": 250,
+              "minSat": 0.25,
+              "minVal": 0.28
+            }
+          },
+          {
+            "key": "shard_cluster",
+            "file": "crystal2_16.glb",
+            "tris": 1200,
+            "tex": 256,
+            "height": 1.66,
+            "glow": {
+              "hueMin": 150,
+              "hueMax": 250,
+              "minSat": 0.25,
+              "minVal": 0.28
+            }
+          },
+          {
+            "key": "shard_big",
+            "file": "crystal2_0.glb",
+            "tris": 1000,
+            "tex": 512,
+            "height": 2.26,
+            "glow": {
+              "hueMin": 150,
+              "hueMax": 250,
+              "minSat": 0.25,
+              "minVal": 0.28
+            }
+          },
+          {
+            "key": "rock_tall",
+            "file": "stalag_10.glb",
+            "tris": 650,
+            "tex": 256,
+            "height": 1.0
+          },
+          {
+            "key": "rock_tall_b",
+            "file": "stalag_3.glb",
+            "tris": 650,
+            "tex": 256,
+            "height": 0.88
+          },
+          {
+            "key": "spike_a",
+            "file": "stalag_1.glb",
+            "tris": 600,
+            "tex": 256,
+            "height": 0.78
+          },
+          {
+            "key": "spike_b",
+            "file": "stalag_3.glb",
+            "tris": 600,
+            "tex": 256,
+            "height": 0.77,
+            "shareTex": "rock_tall_b"
+          },
+          {
+            "key": "rock_a",
+            "file": "caverock_2.glb",
+            "tris": 600,
+            "tex": 256,
+            "length": 1.02
+          },
+          {
+            "key": "rock_c",
+            "file": "caverock_16.glb",
+            "tris": 600,
+            "tex": 256,
+            "length": 1.07,
+            "grade": {
+              "sat": 0.6,
+              "val": 0.62
+            }
+          },
+          {
+            "key": "boulder",
+            "file": "caverock_13.glb",
+            "tris": 650,
+            "tex": 256,
+            "height": 0.74
+          },
+          {
+            "key": "bone_a",
+            "file": "bones_11.glb",
+            "tris": 700,
+            "tex": 256,
+            "length": 0.9
+          },
+          {
+            "key": "minecart",
+            "file": "minecart_16.glb",
+            "tris": 1500,
+            "tex": 256,
+            "length": 1.6
+          },
+          {
+            "key": "lantern",
+            "file": "minelamp_19.glb",
+            "tris": 800,
+            "tex": 256,
+            "height": 0.55
+          },
+          {
+            "key": "gate_frame",
+            "file": "ruinarch_12.glb",
+            "tris": 2500,
+            "tex": 512,
+            "width": 4.22
+          }
+        ]
+      }
+    },
+    "sunken": {
+      "parts": {
+        "wall": {
+          "src": "dungeon/wall.glb",
+          "tint": [
+            0.72,
+            0.9,
+            0.93
+          ]
+        },
+        "wall_broken": {
+          "src": "dungeon/wall_broken.glb",
+          "tint": [
+            0.72,
+            0.9,
+            0.93
+          ]
+        },
+        "wall_arched": {
+          "src": "dungeon/wall_arched.glb",
+          "tint": [
+            0.72,
+            0.9,
+            0.93
+          ]
+        },
+        "barrier_col": {
+          "src": "dungeon/barrier_column.glb",
+          "tint": [
+            0.72,
+            0.9,
+            0.93
+          ]
+        },
+        "torch": {
+          "src": "dungeon/torch_mounted.glb",
+          "origin": "keep",
+          "tint": [
+            0.87,
+            0.96,
+            0.96
+          ]
+        },
+        "banner": {
+          "src": "dungeon/banner_patternA_red.glb",
+          "origin": "keep",
+          "tint": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "pebble_a": {
+          "src": "nature/stone_smallA.glb",
+          "colors": {
+            "stone": [
+              0.32,
+              0.38,
+              0.39
+            ]
+          }
+        },
+        "seaweed_low": {
+          "src": "nature/plant_flatTall.glb",
+          "colors": {
+            "leafsGreen": [
+              0.13,
+              0.27,
+              0.24
+            ]
+          }
+        }
+      },
+      "meshy": {
+        "pieces": [
+          {
+            "key": "pillar",
+            "file": "pillar_17.glb",
+            "tris": 650,
+            "tex": 256,
+            "height": 4.0
+          },
+          {
+            "key": "pillar_deco",
+            "file": "column_6.glb",
+            "tris": 700,
+            "tex": 256,
+            "height": 4.0,
+            "grade": {
+              "sat": 0.7,
+              "val": 0.68
+            }
+          },
+          {
+            "key": "column",
+            "file": "column_17.glb",
+            "tris": 900,
+            "tex": 256,
+            "height": 1.4,
+            "grade": {
+              "sat": 0.7,
+              "val": 0.68
+            }
+          },
+          {
+            "key": "rubble_large",
+            "file": "ruinwall_7.glb",
+            "tris": 2000,
+            "tex": 256,
+            "length": 8.13
+          },
+          {
+            "key": "arch",
+            "file": "ruinarch_19.glb",
+            "tris": 2000,
+            "tex": 512,
+            "height": 4.41
+          },
+          {
+            "key": "gate_frame",
+            "file": "castlegate_2.glb",
+            "tris": 2500,
+            "tex": 512,
+            "width": 4.22
+          },
+          {
+            "key": "gate_left",
+            "file": "woodgate_11.glb",
+            "tris": 2000,
+            "tex": 256,
+            "width": 3.2,
+            "split": "right"
+          },
+          {
+            "key": "gate_right",
+            "file": "woodgate_11.glb",
+            "tris": 2000,
+            "tex": 256,
+            "width": 3.2,
+            "split": "left",
+            "shareTex": "gate_left"
+          },
+          {
+            "key": "statue_head",
+            "file": "statue_6.glb",
+            "tris": 1500,
+            "tex": 256,
+            "height": 1.0,
+            "grade": {
+              "sat": 0.7,
+              "val": 0.68
+            }
+          },
+          {
+            "key": "statue_column",
+            "file": "knight_17.glb",
+            "tris": 1000,
+            "tex": 512,
+            "height": 1.0
+          },
+          {
+            "key": "statue_broken",
+            "file": "column_11.glb",
+            "tris": 650,
+            "tex": 256,
+            "height": 0.7,
+            "grade": {
+              "sat": 0.7,
+              "val": 0.68
+            }
+          },
+          {
+            "key": "rock_a",
+            "file": "mossrock_18.glb",
+            "tris": 600,
+            "tex": 256,
+            "length": 1.02,
+            "grade": {
+              "sat": 0.5,
+              "val": 0.55
+            }
+          },
+          {
+            "key": "rock_b",
+            "file": "mossrock_16.glb",
+            "tris": 600,
+            "tex": 256,
+            "length": 1.07,
+            "grade": {
+              "sat": 0.55,
+              "val": 0.62
+            }
+          },
+          {
+            "key": "seaweed",
+            "file": "seaweed_0.glb",
+            "tris": 800,
+            "tex": 256,
+            "height": 0.28
+          },
+          {
+            "key": "lily",
+            "file": "seaweed_7.glb",
+            "tris": 800,
+            "tex": 256,
+            "height": 0.18,
+            "glow": {
+              "hueMin": 170,
+              "hueMax": 300,
+              "minSat": 0.25,
+              "minVal": 0.25
+            }
+          },
+          {
+            "key": "bell",
+            "file": "bell_18.glb",
+            "tris": 2500,
+            "tex": 512,
+            "height": 4.41
+          },
+          {
+            "key": "skull",
+            "file": "bones_11.glb",
+            "tris": 700,
+            "tex": 256,
+            "length": 0.9,
+            "grade": {
+              "sat": 0.7,
+              "val": 0.68
+            }
+          },
+          {
+            "key": "chest",
+            "file": "chest_8.glb",
+            "tris": 1000,
+            "tex": 256,
+            "length": 1.1
+          },
+          {
+            "key": "barrel",
+            "file": "barrel_5.glb",
+            "tris": 900,
+            "tex": 256,
+            "height": 1.0
+          },
+          {
+            "key": "boat",
+            "file": "boat_9.glb",
+            "tris": 2000,
+            "tex": 256,
+            "length": 4.0
+          }
+        ]
+      }
+    }
+  },
+  "meshy": {
+    "atlasSize": 1024,
+    "maxAtlases": 2,
+    "webpQuality": 80,
+    "grade": {
+      "sat": 0.75,
+      "val": 0.9
+    }
+  }
+}

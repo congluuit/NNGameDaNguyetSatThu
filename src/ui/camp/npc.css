@@ -1,0 +1,137 @@
+/* Nhân vật phụ ở trại: hàng nút chân dung góc trái dưới và hộp thoại ở đáy màn. */
+.nst-npcs {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: flex;
+  gap: 4px;
+  pointer-events: none;
+}
+.nst-npc {
+  position: relative;
+  width: 66px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.nst-npc-face,
+.nst-talk-face {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  position: relative;
+  background: radial-gradient(circle at 50% 35%, #2b2f40, #0d0f16 75%);
+  /* Vòng ấn vẽ ở lớp ::after để nằm trên ảnh chân dung (bóng inset của chính khung bị ảnh che mất). */
+  --ring: inset 0 0 0 1.5px var(--line-hi), inset 0 0 0 4px #00000066;
+  box-shadow: 0 3px 10px #000c;
+  transition: transform 0.12s, box-shadow 0.15s;
+}
+.nst-npc-face::after,
+.nst-talk-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: var(--ring);
+  pointer-events: none;
+  transition: box-shadow 0.15s;
+}
+.nst-npc-face b,
+.nst-talk-face b { font: 800 20px/1 var(--title); color: #f2d7c8; text-shadow: 0 2px 0 #000; }
+.nst-npc-face img,
+.nst-talk-face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.nst-npc:hover .nst-npc-face { --ring: inset 0 0 0 1.5px var(--silver), inset 0 0 0 4px #00000066; box-shadow: 0 3px 12px #000; }
+.nst-npc:active .nst-npc-face { transform: scale(0.94); }
+.nst-npc:focus-visible { outline: none; }
+.nst-npc:focus-visible .nst-npc-face { outline: 2px solid var(--silver); outline-offset: 2px; }
+.nst-npc.fresh .nst-npc-face { --ring: inset 0 0 0 2px var(--crimson-hi), inset 0 0 0 4px #00000066; box-shadow: 0 0 12px #e0384a88; }
+.nst-npc-name {
+  max-width: 100%;
+  min-height: 2.3em;
+  font: 700 12px/1.15 var(--title);
+  color: var(--paper);
+  text-align: center;
+  text-shadow: 0 1px 2px #000, 0 0 6px #000;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.nst-npc .nst-camp-dot { top: -1px; right: 4px; }
+
+/* ---------------- Hộp thoại ---------------- */
+.nst-talk {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 calc(var(--safe-r) + 14px) calc(var(--safe-b) + 12px) calc(var(--safe-l) + 14px);
+  background: linear-gradient(180deg, transparent 45%, #05060a88 72%, #05060acc 100%);
+  pointer-events: auto;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.nst-talk.on { display: flex; animation: nst-camp-in 0.2s ease-out; }
+.nst-talk-box {
+  position: relative;
+  width: min(720px, 100%);
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 56px 12px 14px;
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 0% 0%, #5c091440, transparent 55%),
+    linear-gradient(180deg, #161923f5, #0b0d14fa);
+  box-shadow: inset 0 0 0 1px var(--line-hi), 0 8px 26px #000;
+}
+.nst-talk-box.hero { flex-direction: row-reverse; padding: 14px 14px 12px 56px; }
+.nst-talk-box.hero .nst-talk-x { right: auto; left: 8px; }
+.nst-talk-box.hero .nst-talk-who { justify-content: flex-end; }
+.nst-talk-box.hero .nst-talk-line { text-align: right; }
+.nst-talk-face { flex: none; width: 84px; height: 84px; margin-top: -32px; --ring: inset 0 0 0 2px var(--line-hi), inset 0 0 0 5px #00000066; box-shadow: 0 4px 14px #000; }
+.nst-talk-face b { font-size: 34px; }
+/* Dạ Liêm: ấn đỏ thẫm (vòng máu và vòng giấy sáng) quanh ảnh hoặc quanh dấu ấn dự phòng. */
+.nst-talk-face.hero {
+  color: var(--paper);
+  background: radial-gradient(circle at 50% 38%, #d21f3a, #8e0d20 62%, #4a0710);
+  --ring: inset 0 0 0 2.5px var(--blood), inset 0 0 0 5px #e8c9c077;
+}
+.nst-talk-face.hero svg { width: 58%; height: 58%; }
+.nst-talk-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.nst-talk-who { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.nst-talk-who b { font: 800 17px/1.2 var(--title); letter-spacing: 0.02em; color: var(--paper); }
+.nst-talk-who small { font: 600 12px/1.2 var(--body); color: var(--silver-dim); letter-spacing: 0.04em; }
+.nst-talk-line { min-height: 2.9em; font: 400 14.5px/1.55 var(--body); color: var(--paper); }
+.nst-talk-line span { opacity: 0; animation: nst-story-word 0.26s ease-out forwards; }
+.nst-talk-line.done span { animation: none; opacity: 1; }
+.nst-talk-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 22px; }
+.nst-talk-box.hero .nst-talk-foot { flex-direction: row-reverse; }
+.nst-talk-hint { font: 600 11.5px/1 var(--body); letter-spacing: 0.1em; color: var(--silver-dim); animation: nst-story-hint 1.8s ease-in-out infinite; }
+.nst-talk-acts { display: flex; gap: 8px; margin-left: auto; }
+.nst-talk-box.hero .nst-talk-acts { margin-left: 0; margin-right: auto; }
+.nst-talk-acts .nst-camp-btn.small { min-height: 40px; }
+.nst-talk.last { cursor: default; }
+.nst-talk-x { position: absolute; top: 8px; right: 8px; }
+
+@media (max-height: 400px) {
+  .nst-npc-face { width: 44px; height: 44px; }
+  .nst-npc-name { font-size: 11px; }
+  .nst-npc { width: 64px; }
+  .nst-talk-box { padding: 10px 54px 10px 12px; gap: 12px; }
+  .nst-talk-box.hero { padding: 10px 12px 10px 54px; }
+  .nst-talk-face { width: 72px; height: 72px; margin-top: -28px; }
+  .nst-talk-who b { font-size: 16px; }
+  .nst-talk-line { font-size: 14px; line-height: 1.5; }
+}

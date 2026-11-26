@@ -1,0 +1,119 @@
+/* Màn kết quả, phần thêm của Phase 3: "Nhận được", nhãn sao mới, hai nút Về trại và Chơi lại. */
+.nst-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 10px;
+}
+.nst-result-actions .nst-modal-key { flex-basis: 100%; margin-top: 0; }
+.nst-btn.ghost {
+  background: #0b0d14cc;
+  box-shadow: inset 0 0 0 1.5px #c9ccd355, 0 4px 14px #000c;
+}
+.nst-btn.ghost:hover { background: #1a1d27; }
+.nst-result .nst-btn { font-family: var(--title); font-size: 16px; letter-spacing: 0.02em; padding: 0 26px; min-height: 44px; }
+
+/* Nhãn "Mới" trên trăng vừa đạt lần đầu. */
+.nst-star { position: relative; }
+.nst-star-new {
+  position: absolute;
+  top: -4px;
+  left: calc(50% + 12px);
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--crimson-hi);
+  color: #fff;
+  font: 700 11.5px/1.4 var(--title);
+  font-style: normal;
+  box-shadow: 0 0 8px #e0384a99;
+}
+
+/* Phần "Nhận được". */
+.nst-loot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 2px auto 8px;
+}
+.nst-loot-label {
+  font: 700 12.5px/1.2 var(--title);
+  letter-spacing: 0.03em;
+  color: var(--silver-dim);
+  text-transform: uppercase;
+}
+.nst-loot-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+}
+.nst-loot-row .nst-camp-item { --sz: 36px; cursor: pointer; pointer-events: auto; }
+/* Vùng chạm 44px cho ô đồ 36px. */
+.nst-loot-row .nst-camp-item::before { content: ""; position: absolute; inset: -4px; }
+.nst-loot-row .nst-camp-item.picked { box-shadow: inset 0 0 0 2px var(--rar), 0 0 0 2px #0b0d14, 0 0 0 3.5px var(--rar), 0 0 12px var(--rar); }
+.nst-loot-first {
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--crimson);
+  box-shadow: inset 0 0 0 1.5px #e8c9c066;
+  font: 700 12.5px/1 var(--title);
+  color: var(--paper);
+  white-space: nowrap;
+}
+.nst-loot-none { font: 400 12.5px var(--body); color: var(--silver); }
+.nst-loot-cap { min-height: 17px; font: 600 12.5px/1.35 var(--body); }
+.nst-loot-salv { font-weight: 400; color: var(--silver); }
+
+@media (max-height: 460px) {
+  .nst-result .nst-btn { font-size: 15px; padding: 0 22px; }
+  .nst-loot { margin: 0 auto 6px; gap: 3px; }
+}
+@media (max-height: 400px) {
+  .nst-result-title { font-size: 28px; line-height: 1.1; }
+  .nst-stars { margin: 0 0 2px; }
+  .nst-star svg { width: 26px; height: 26px; }
+  .nst-stats { margin: 3px auto 5px; padding: 4px 8px; }
+  .nst-result-rewards { margin-bottom: 4px; }
+  .nst-loot-label { font-size: 11px; }
+  .nst-loot-row .nst-camp-item { --sz: 32px; }
+  .nst-loot-cap { font-size: 12px; min-height: 16px; }
+  .nst-result-actions { gap: 6px 10px; }
+}
+
+/* Mảnh ký ức vừa mở: nút viên thuốc dài, chạm để đọc (Phase 4). */
+.nst-loot-mems { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 2px; }
+.nst-loot-mem {
+  min-height: 40px;
+  max-width: 300px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 16px 3px 4px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5c0914dd, #0b0d14cc);
+  box-shadow: inset 0 0 0 1.5px #e0384a77, 0 2px 8px #000a;
+  color: var(--paper);
+  cursor: pointer;
+  pointer-events: auto;
+  text-align: left;
+  animation: nst-loot-mem 1.8s ease-in-out infinite;
+}
+.nst-loot-mem:hover { box-shadow: inset 0 0 0 1.5px var(--crimson-hi), 0 0 12px #e0384a88; }
+@keyframes nst-loot-mem { 50% { box-shadow: inset 0 0 0 1.5px #e0384acc, 0 0 12px #e0384a66; } }
+.nst-loot-memicon { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--crimson); box-shadow: inset 0 0 0 1.5px #e8c9c066; }
+.nst-loot-memicon svg { width: 18px; height: 18px; }
+.nst-loot-memtext { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.nst-loot-memtext small { font: 600 11px/1.2 var(--body); letter-spacing: 0.08em; color: #f2c6c0; }
+.nst-loot-memtext b { font: 700 13px/1.2 var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-height: 400px) {
+  .nst-loot-mem { min-height: 40px; padding-top: 2px; padding-bottom: 2px; }
+  .nst-loot-memicon { width: 30px; height: 30px; }
+}

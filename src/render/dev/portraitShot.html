@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chụp chân dung</title>
+    <style>
+      html, body { margin: 0; background: #07080c; color: #e8e2d6; font: 12px system-ui, sans-serif; }
+      #view { display: block; width: 384px; height: 384px; }
+      #out { display: block; width: 192px; height: 192px; margin-top: 6px; border-radius: 50%; }
+      #shot { display: none; }
+    </style>
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <img id="out" alt="" />
+    <textarea id="shot"></textarea>
+    <script type="module" src="/src/render/dev/portraitShot.ts"></script>
+  </body>
+</html>

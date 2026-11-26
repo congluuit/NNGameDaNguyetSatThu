@@ -1,0 +1,340 @@
+/*
+ * Màn Đồng hành (src/ui/coop/lobby.ts). Dùng khung, thẻ, nút chung của trại (src/ui/camp/camp.css).
+ * Ngang điện thoại (844x390): cột trái vuông chứa mã QR cao hết thân màn (trên 300px để máy khác quét),
+ * cột phải các bước, ô mã, hàng nút, cuộn được nếu chật.
+ */
+.nst-coop .nst-camp-body { flex-direction: column; }
+.nst-coop-view { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.nst-coop-err { font: 600 12.5px/1.35 var(--body); color: var(--crimson-hi); }
+.nst-coop-err:empty { display: none; }
+.nst-coop-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+.nst-coop-btns .nst-camp-btn { flex: 1 1 auto; }
+.nst-coop-btns.col { flex-direction: column; }
+.nst-coop-btns .nst-camp-btn:only-child { flex: 0 1 auto; min-width: 140px; }
+.nst-coop-btns .nst-camp-btn[hidden] { display: none; }
+.nst-coop .nst-camp-btn.busy { opacity: 0.8; }
+.nst-coop .nst-camp-btn.busy svg { display: none; }
+.nst-coop .nst-camp-btn.busy::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #ece4d466;
+  border-top-color: var(--paper);
+  animation: nst-coop-spin 0.8s linear infinite;
+}
+
+/* Vòng quay chờ. */
+.nst-coop-spin {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: 50%;
+  border: 2.5px solid #c9ccd333;
+  border-top-color: var(--crimson-hi);
+  animation: nst-coop-spin 0.9s linear infinite;
+}
+@keyframes nst-coop-spin { to { transform: rotate(360deg); } }
+
+/* ---------------- Chơi đơn: tên và hai lựa chọn ---------------- */
+.nst-coop-home { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; max-width: 760px; width: 100%; margin: 0 auto; }
+.nst-coop-namecard { display: flex; align-items: center; gap: 12px; flex: none; }
+.nst-coop-namecard .nst-camp-label { flex: none; }
+.nst-coop-name,
+.nst-coop-input,
+.nst-coop-code {
+  min-width: 0;
+  border: 0;
+  border-radius: 14px;
+  background: #07080c;
+  box-shadow: inset 0 0 0 1px var(--line-hi);
+  color: var(--paper);
+  user-select: text;
+  -webkit-user-select: text;
+}
+.nst-coop-name { flex: 1; height: 44px; padding: 0 14px; font: 600 15px/1 var(--body); }
+.nst-coop-name:focus,
+.nst-coop-input:focus,
+.nst-coop-code:focus { outline: none; box-shadow: inset 0 0 0 1.5px var(--silver); }
+.nst-coop-name::placeholder,
+.nst-coop-input::placeholder { color: #a2a5ae99; }
+.nst-coop-choices { flex: 1; min-height: 0; display: flex; gap: 10px; }
+.nst-coop-choice {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  border: 0;
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 50% 0%, #5c091455, transparent 70%),
+    linear-gradient(180deg, #161923ee, #0d0f16f2);
+  box-shadow: inset 0 0 0 1px var(--line), 0 4px 14px #0009;
+  cursor: pointer;
+  text-align: center;
+  transition: box-shadow 0.15s, transform 0.12s;
+}
+.nst-coop-choice:hover { box-shadow: inset 0 0 0 1.5px var(--silver), 0 4px 14px #000b; }
+.nst-coop-choice:active { transform: scale(0.98); }
+.nst-coop-choice:focus-visible { outline: 2px solid var(--silver); outline-offset: 2px; }
+.nst-coop-choice-disc {
+  width: 72px;
+  height: 72px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 38%, #d21f3a, #8e0d20 62%, #4a0710);
+  box-shadow: inset 0 0 0 2.5px var(--blood), inset 0 0 0 5px #e8c9c077, 0 0 18px #b3122a66, 0 4px 12px #000c;
+  color: var(--paper);
+}
+.nst-coop-choice-disc svg { width: 54%; height: 54%; }
+.nst-coop-choice[data-act="join"] .nst-coop-choice-disc {
+  background: radial-gradient(circle at 50% 35%, #2a2f40, #0d0f16 75%);
+  box-shadow: inset 0 0 0 2px var(--silver-dim), inset 0 0 0 5px #00000066, 0 4px 12px #000c;
+}
+.nst-coop-choice-text { display: flex; flex-direction: column; gap: 4px; }
+.nst-coop-choice-text b { font: 800 19px/1.2 var(--title); letter-spacing: 0.02em; color: var(--paper); }
+.nst-coop-choice-text span { font: 400 12.5px/1.4 var(--body); color: var(--silver); }
+
+/* ---------------- Cặp cột: QR hoặc camera bên trái, chữ bên phải ---------------- */
+.nst-coop-pair { flex: 1; min-height: 0; display: flex; gap: 12px; justify-content: center; align-items: center; }
+.nst-coop-qrcol {
+  position: relative;
+  flex: none;
+  height: 100%;
+  max-height: 380px;
+  aspect-ratio: 1;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #f3efe6;
+  box-shadow: 0 0 0 1.5px var(--line-hi), 0 4px 16px #000c;
+}
+.nst-coop-qrcol.no-qr { background: linear-gradient(180deg, #161923ee, #0d0f16f2); box-shadow: inset 0 0 0 1px var(--line), 0 4px 14px #0009; }
+.nst-coop-qr { position: absolute; inset: 0; display: grid; place-items: center; }
+.nst-coop-qr svg { width: 100%; height: 100%; }
+.nst-coop-qr .nst-coop-spin { border-color: #0b0d1422; border-top-color: var(--crimson); }
+.nst-coop-qr.fail .nst-coop-spin { display: none; }
+.nst-coop-camidle {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  color: var(--silver-dim);
+  font: 400 12.5px/1.4 var(--body);
+  text-align: center;
+}
+.nst-coop-camidle svg { width: 64px; height: 64px; opacity: 0.6; }
+/* Lớp camera: chồng lên QR khi đang quét. */
+.nst-coop-cam { position: absolute; inset: 0; display: none; background: #000; }
+.nst-coop-view.scanning .nst-coop-cam { display: block; }
+.nst-coop-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.nst-coop-camframe {
+  position: absolute;
+  inset: 16%;
+  border-radius: 14px;
+  box-shadow: 0 0 0 2px #ece4d4cc, 0 0 0 999px #00000055;
+  pointer-events: none;
+}
+.nst-coop-camhint {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  z-index: 1;
+  text-align: center;
+  font: 600 12px/1.3 var(--body);
+  color: var(--paper);
+  text-shadow: 0 1px 3px #000;
+}
+.nst-coop-side {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 520px;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 2px 2px 4px;
+}
+.nst-coop-steps { margin: 0 0 2px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.nst-coop-steps li { display: flex; align-items: flex-start; gap: 8px; font: 400 12.5px/1.4 var(--body); color: var(--paper); }
+.nst-coop-steps b {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--crimson);
+  box-shadow: inset 0 0 0 1.5px #e8c9c055;
+  font: 700 11.5px/1 var(--num);
+  color: var(--paper);
+}
+.nst-coop-coderow { display: flex; gap: 8px; align-items: stretch; }
+.nst-coop-code,
+.nst-coop-input {
+  flex: 1;
+  width: 100%;
+  resize: none;
+  padding: 7px 10px;
+  font: 400 11.5px/1.35 ui-monospace, Consolas, monospace;
+  word-break: break-all;
+}
+.nst-coop-code { height: 58px; color: var(--silver); }
+.nst-coop-input { flex: none; height: 52px; }
+.nst-coop-coderow .nst-camp-btn { flex: none; min-height: 46px; }
+.nst-coop-coderow .nst-camp-btn.off { pointer-events: none; }
+.nst-coop-big { font: 800 17px/1.3 var(--title); letter-spacing: 0.02em; color: var(--paper); margin-bottom: 2px; }
+.nst-coop-wait {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 14px;
+  background: #07080caa;
+  box-shadow: inset 0 0 0 1px var(--line);
+  font: 600 13px/1.3 var(--body);
+  color: var(--silver);
+}
+.nst-coop-wait.off { display: none; }
+
+/* ---------------- Trong phòng ---------------- */
+.nst-coop-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px 0 8px;
+  border-radius: 999px;
+  background: #07080ccc;
+  box-shadow: inset 0 0 0 1px var(--line);
+  font: 600 12.5px/1 var(--body);
+  color: var(--silver);
+  white-space: nowrap;
+}
+.nst-coop-count svg { width: 18px; height: 18px; color: var(--crimson-hi); }
+.nst-coop-count b { font-weight: 600; color: var(--paper); }
+.nst-coop-room { flex: 1; min-height: 0; display: flex; gap: 10px; }
+.nst-coop-members {
+  flex: 1 1 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 8px;
+}
+.nst-coop-member {
+  --pc: var(--silver-dim);
+  position: relative;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 0% 50%, color-mix(in srgb, var(--pc) 22%, transparent), transparent 60%),
+    linear-gradient(180deg, #161923ee, #0d0f16f2);
+  box-shadow: inset 0 0 0 1px var(--line), inset 3px 0 0 var(--pc), 0 4px 14px #0009;
+}
+.nst-coop-member.local { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--pc) 70%, transparent), inset 3px 0 0 var(--pc), 0 4px 14px #0009; }
+.nst-coop-member.empty {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px #c9ccd322;
+  color: var(--silver-dim);
+}
+.nst-coop-seal {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--pc);
+  box-shadow: inset 0 0 0 2px #0006, inset 0 0 0 3.5px #ece4d488, 0 2px 8px #000c;
+  font: 800 18px/1 var(--title);
+  color: #0b0d14;
+}
+.nst-coop-member.empty .nst-coop-seal { background: transparent; box-shadow: inset 0 0 0 1.5px #c9ccd333; color: #c9ccd355; }
+.nst-coop-seal svg { width: 50%; height: 50%; }
+.nst-coop-minfo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.nst-coop-mname {
+  font: 800 15px/1.2 var(--title);
+  letter-spacing: 0.02em;
+  color: var(--paper);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nst-coop-member.empty .nst-coop-mname { font: 600 13px/1.2 var(--body); color: var(--silver-dim); }
+.nst-coop-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.nst-coop-tags:empty { display: none; }
+.nst-coop-tag {
+  font: 700 11.5px/1 var(--title);
+  font-style: normal;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: #07080ccc;
+  box-shadow: inset 0 0 0 1px var(--line-hi);
+  color: var(--silver);
+}
+.nst-coop-tag.host { background: var(--crimson); box-shadow: inset 0 0 0 1px #e8c9c055; color: var(--paper); }
+.nst-coop-mstats { display: flex; gap: 10px; flex-wrap: wrap; font: 400 12px/1.2 var(--body); color: var(--silver-dim); }
+.nst-coop-power b { font: 700 12.5px/1 var(--num); color: var(--paper); font-variant-numeric: tabular-nums; }
+.nst-coop-ping { font-variant-numeric: tabular-nums; color: #8fc79a; }
+.nst-coop-ping:empty { display: none; }
+.nst-coop-ping.slow { color: var(--gold); }
+.nst-coop-kick { flex: none; min-height: 36px; padding: 0 10px; font-size: 12px; }
+.nst-coop-kick svg { width: 14px; height: 14px; }
+.nst-coop-roomside {
+  flex: 0 0 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+.nst-coop-hint { font: 800 15px/1.4 var(--title); letter-spacing: 0.02em; color: var(--paper); }
+
+/* ---------------- Màn thấp (điện thoại ngang) ---------------- */
+@media (max-height: 400px) {
+  .nst-coop-home { gap: 8px; }
+  .nst-coop-namecard { padding: 6px 12px; }
+  .nst-coop-choice { min-height: 0; gap: 8px; padding: 8px; }
+  .nst-coop-choice-disc { width: 60px; height: 60px; }
+  .nst-coop-choice-text b { font-size: 17px; }
+  .nst-coop-choice-text span { font-size: 12px; }
+  .nst-coop-pair { gap: 10px; }
+  .nst-coop-side { gap: 5px; }
+  .nst-coop-steps { gap: 2px; }
+  .nst-coop-steps li { font-size: 12px; line-height: 1.35; }
+  .nst-coop-code { height: 40px; }
+  .nst-coop-input { height: 44px; }
+  .nst-coop-coderow .nst-camp-btn { min-height: 40px; }
+  .nst-coop-big { font-size: 15px; }
+  .nst-coop-member { padding: 6px 10px; gap: 8px; }
+  .nst-coop-seal { width: 38px; height: 38px; font-size: 16px; }
+  .nst-coop-mname { font-size: 14px; }
+  .nst-coop-roomside { flex-basis: 220px; padding: 8px 10px; }
+  .nst-coop-hint { font-size: 14px; }
+}
+
+/* Màn dọc hoặc hẹp: xếp chồng, cuộn cả thân. */
+@media (max-width: 620px) {
+  .nst-coop-view { overflow: auto; }
+  .nst-coop-pair, .nst-coop-room, .nst-coop-choices { flex-direction: column; flex: none; }
+  .nst-coop-qrcol { height: auto; width: min(100%, 320px); align-self: center; }
+  .nst-coop-side { max-width: none; }
+  .nst-coop-roomside { flex-basis: auto; }
+  .nst-coop-members { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
+}
